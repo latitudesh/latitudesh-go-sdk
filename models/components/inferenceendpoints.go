@@ -2,12 +2,9 @@
 
 package components
 
-type InferenceEndpointsMeta struct {
-}
-
 type InferenceEndpoints struct {
-	Data []InferenceEndpoint     `json:"data,omitempty"`
-	Meta *InferenceEndpointsMeta `json:"meta,omitempty"`
+	Data []InferenceEndpoint `json:"data,omitempty"`
+	Meta *PaginationMeta     `json:"meta,omitempty"`
 }
 
 func (i *InferenceEndpoints) GetData() []InferenceEndpoint {
@@ -17,7 +14,7 @@ func (i *InferenceEndpoints) GetData() []InferenceEndpoint {
 	return i.Data
 }
 
-func (i *InferenceEndpoints) GetMeta() *InferenceEndpointsMeta {
+func (i *InferenceEndpoints) GetMeta() *PaginationMeta {
 	if i == nil {
 		return nil
 	}

@@ -1209,3 +1209,13 @@ Based on:
 - [go v1.22.0] .
 ### Releases
 - [Go v1.22.0] https://github.com/latitudesh/latitudesh-go-sdk/releases/tag/v1.22.0 - .
+
+## 2026-11-30 19:00:19
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v1.22.1] .
+### Releases
+- [Go v1.22.1] https://github.com/latitudesh/latitudesh-go-sdk/releases/tag/v1.22.1 - .
