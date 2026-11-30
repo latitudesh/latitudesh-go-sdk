@@ -33,12 +33,12 @@ func TestPlansIntegration(t *testing.T) {
 			// Assert
 			require.NoError(t, err)
 			assert.NotNil(t, result)
-			assert.NotNil(t, result.Object)
-			assert.NotNil(t, result.Object.Data)
-			assert.Greater(t, len(result.Object.Data), 0)
-			assert.Equal(t, "c3.small.x86", *result.Object.Data[0].ID)
-			assert.Equal(t, "c3.small.x86", *result.Object.Data[0].Attributes.Name)
-			assert.Equal(t, "c3-small-x86", *result.Object.Data[0].Attributes.Slug)
+			assert.NotNil(t, result.Plans)
+			assert.NotNil(t, result.Plans.Data)
+			assert.Greater(t, len(result.Plans.Data), 0)
+			assert.Equal(t, "c3.small.x86", *result.Plans.Data[0].ID)
+			assert.Equal(t, "c3.small.x86", *result.Plans.Data[0].Attributes.Name)
+			assert.Equal(t, "c3-small-x86", *result.Plans.Data[0].Attributes.Slug)
 		})
 
 		t.Run("should handle empty plans list", func(t *testing.T) {
@@ -64,8 +64,8 @@ func TestPlansIntegration(t *testing.T) {
 			// Assert
 			require.NoError(t, err)
 			assert.NotNil(t, result)
-			assert.NotNil(t, result.Object)
-			assert.Equal(t, 0, len(result.Object.Data))
+			assert.NotNil(t, result.Plans)
+			assert.Equal(t, 0, len(result.Plans.Data))
 		})
 
 		t.Run("should include plan specifications", func(t *testing.T) {
@@ -82,7 +82,7 @@ func TestPlansIntegration(t *testing.T) {
 
 			// Assert
 			require.NoError(t, err)
-			plan := result.Object.Data[0]
+			plan := result.Plans.Data[0]
 			assert.NotNil(t, plan.Attributes.Specs)
 			assert.NotNil(t, plan.Attributes.Specs.CPU)
 			assert.Equal(t, "Intel Xeon E3", *plan.Attributes.Specs.CPU.Type)
@@ -105,7 +105,7 @@ func TestPlansIntegration(t *testing.T) {
 
 			// Assert
 			require.NoError(t, err)
-			plan := result.Object.Data[0]
+			plan := result.Plans.Data[0]
 			assert.NotNil(t, plan.Attributes.Regions)
 			assert.Greater(t, len(plan.Attributes.Regions), 0)
 			assert.Equal(t, "São Paulo", *plan.Attributes.Regions[0].Name)
@@ -134,8 +134,8 @@ func TestPlansIntegration(t *testing.T) {
 
 			// Assert
 			require.NoError(t, err)
-			assert.Equal(t, 1, len(result.Object.Data))
-			assert.Equal(t, "c3.small.x86", *result.Object.Data[0].Attributes.Name)
+			assert.Equal(t, 1, len(result.Plans.Data))
+			assert.Equal(t, "c3.small.x86", *result.Plans.Data[0].Attributes.Name)
 		})
 
 		t.Run("should filter plans by slug", func(t *testing.T) {
@@ -158,8 +158,8 @@ func TestPlansIntegration(t *testing.T) {
 
 			// Assert
 			require.NoError(t, err)
-			assert.Equal(t, 1, len(result.Object.Data))
-			assert.Equal(t, "c3-small-x86", *result.Object.Data[0].Attributes.Slug)
+			assert.Equal(t, 1, len(result.Plans.Data))
+			assert.Equal(t, "c3-small-x86", *result.Plans.Data[0].Attributes.Slug)
 		})
 
 		t.Run("should filter plans by stock level", func(t *testing.T) {
@@ -183,8 +183,8 @@ func TestPlansIntegration(t *testing.T) {
 
 			// Assert
 			require.NoError(t, err)
-			assert.Greater(t, len(result.Object.Data), 0)
-			assert.Equal(t, components.StockLevelHigh, *result.Object.Data[0].Attributes.Regions[0].StockLevel)
+			assert.Greater(t, len(result.Plans.Data), 0)
+			assert.Equal(t, components.StockLevelHigh, *result.Plans.Data[0].Attributes.Regions[0].StockLevel)
 		})
 	})
 
