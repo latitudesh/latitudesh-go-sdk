@@ -999,3 +999,10 @@ actions:
       after: operations.CreateServerRaid
       before: operations.CreateServerServersRaid
       type: type-name
+  - target: $["paths"]["/storage/access_keys/{username}/{storage_class}"]["delete"]["parameters"][?@.name == "storage_class"]["schema"]
+    update:
+      x-speakeasy-name-override: PathParamStorageClass
+    x-speakeasy-metadata:
+      after: operations.PathParamStorageClass
+      before: operations.StorageClass
+      type: type-name
