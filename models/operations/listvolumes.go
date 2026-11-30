@@ -66,13 +66,10 @@ func (l *ListVolumesRequest) GetStatsTotal() *string {
 	return l.StatsTotal
 }
 
-type ListVolumesMeta struct {
-}
-
 // ListVolumesResponseBody - Success
 type ListVolumesResponseBody struct {
-	Data []components.VolumeData `json:"data,omitempty"`
-	Meta *ListVolumesMeta        `json:"meta,omitempty"`
+	Data []components.VolumeData    `json:"data,omitempty"`
+	Meta *components.PaginationMeta `json:"meta,omitempty"`
 }
 
 func (l *ListVolumesResponseBody) GetData() []components.VolumeData {
@@ -82,7 +79,7 @@ func (l *ListVolumesResponseBody) GetData() []components.VolumeData {
 	return l.Data
 }
 
-func (l *ListVolumesResponseBody) GetMeta() *ListVolumesMeta {
+func (l *ListVolumesResponseBody) GetMeta() *components.PaginationMeta {
 	if l == nil {
 		return nil
 	}

@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 1d2b49ca-e692-4590-b2f5-07027618048a
 management:
-  docChecksum: 9953b69d23e3196c16081909df3e56d3
+  docChecksum: d95bb7bdd2748c85bbd7bd2ae1882e47
   docVersion: "2023-06-01"
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 1.22.0
-  configChecksum: b5e6625b479f395a2e68a36cdee7027f
+  releaseVersion: 1.22.1
+  configChecksum: 8f1f1a0349db3984372610744829efc5
   repoURL: https://github.com/latitudesh/latitudesh-go-sdk.git
   installationURL: https://github.com/latitudesh/latitudesh-go-sdk
 persistentEdits:
-  generation_id: 348e18c8-89b8-4d9e-a0bc-af7117fdc012
-  pristine_commit_hash: 2eeac17fde98d18d2be90bd0222173161aa5cc03
-  pristine_tree_hash: 01a9e33ecc0b54357720dd7bf411c0460f8e7bdb
+  generation_id: 5a31ed50-2683-4d88-a04c-0e6cb8db5f95
+  pristine_commit_hash: 8fb548c6d6d579e7bffb908605c9813fbc470e05
+  pristine_tree_hash: bfd29e40e3684d798c66e64dc38d8c4ad617722d
 features:
   go:
     additionalDependencies: 0.1.0
@@ -844,12 +844,8 @@ trackedFiles:
     pristine_git_object: 12901eb62195eb80b86636cf32ad38e55338fc41
   docs/models/components/filesystems.md:
     id: 5dd30e2eb2c1
-    last_write_checksum: sha1:6ed41393c22d15a9079934913cf5f2f132a73094
-    pristine_git_object: 3471a7b4acf89783f4e241e0debfe2d3ae04ea0a
-  docs/models/components/filesystemsmeta.md:
-    id: eaea71a53044
-    last_write_checksum: sha1:f5ca9c31fd68a03e9bdc2fea32e3a67ba4da58b7
-    pristine_git_object: 1e93d4a2ec51266762f1b61aba8f4293ac671bd2
+    last_write_checksum: sha1:90f9d069463cecf0dbf7d42074024bb2056433e2
+    pristine_git_object: 84c09cf75dc7a5e6aea2f5a1ad1bdd7648b15fdf
   docs/models/components/filesystemstorageclass.md:
     id: 305bbe955b24
     last_write_checksum: sha1:3c9fd1088ca0108e3ef4aecc2514b5bd2cced6b0
@@ -980,16 +976,12 @@ trackedFiles:
     pristine_git_object: 46fd5489dc7b4c0ea7ca467b7b1fc499e83b4e10
   docs/models/components/inferenceendpoints.md:
     id: 4c9cdfc8285d
-    last_write_checksum: sha1:5f1e2718385828634aa315e729ee76f432543da6
-    pristine_git_object: 82c1450e7e6dfd8342be2ece9254c2a7f67b5919
+    last_write_checksum: sha1:8f6d4fe6f8979fac6bc89d6be00a2e10a22a4e2e
+    pristine_git_object: 98fd3163f14fd7788d608c6f0c5d88fde00a405f
   docs/models/components/inferenceendpointsite.md:
     id: cb01e51bb667
     last_write_checksum: sha1:ccec76188a656101e185f19e964929943217af2a
     pristine_git_object: 5558e51d9d40ee009b1672d7c28f97eb8d060f02
-  docs/models/components/inferenceendpointsmeta.md:
-    id: 3eb2e68972a1
-    last_write_checksum: sha1:b245a40f280ab77720ff07458bbf5caaef7f0366
-    pristine_git_object: 4ff182d6048c9655f3ad3995047aec5b417ac185
   docs/models/components/inferenceendpointstatus.md:
     id: ba9fcd366868
     last_write_checksum: sha1:09fd97aea86bdb1467a3b55ba5bf9e0122f913d9
@@ -1768,12 +1760,8 @@ trackedFiles:
     pristine_git_object: df5d923d2be7c931331878162d594b78276c8060
   docs/models/components/objectstorages.md:
     id: 30b61ad43733
-    last_write_checksum: sha1:63b2f45758654eca3e3f0731753bd21a0b8332d4
-    pristine_git_object: 3cdb7a82ec50d85a80e2e27373ffdcf70aa03790
-  docs/models/components/objectstoragesmeta.md:
-    id: a4b9294ed0ce
-    last_write_checksum: sha1:4d63b2744f0a6250ca64074c0b890951a62ed531
-    pristine_git_object: e6dd5ee28b2d73eb5fe0b88db5cb460c34c3872c
+    last_write_checksum: sha1:ad94ce657e73941074bec945e01d1a20a8ef2097
+    pristine_git_object: 72ac0bf5605659fb6008ee25aa2c746949aa0691
   docs/models/components/objectstorageupdatepayload.md:
     id: f997b5e22170
     last_write_checksum: sha1:68aba502d45aec51c9057bc71e4c8de7c3adf1ae
@@ -4954,10 +4942,6 @@ trackedFiles:
     id: 795fe018b996
     last_write_checksum: sha1:cd914ffe79408a44ac0bf5010d3bcf8ca3706479
     pristine_git_object: 9c062b2af9d48002b4bb22057e07f47421bcbafc
-  docs/models/operations/listvolumesmeta.md:
-    id: 09373c9b22a9
-    last_write_checksum: sha1:2dc52082874a348867a0857b5c9d2617dc51df43
-    pristine_git_object: 473ed32ada7d0421386ce8c58feb7cec111b78f0
   docs/models/operations/listvolumesrequest.md:
     id: b1fd9a36df14
     last_write_checksum: sha1:05294e07b79d1118fa7126d44aced9d3aab50f6d
@@ -4968,8 +4952,8 @@ trackedFiles:
     pristine_git_object: 20232630cecce86665b6ac80a7086cb94f0d4150
   docs/models/operations/listvolumesresponsebody.md:
     id: 97d6b33ed5a9
-    last_write_checksum: sha1:d6a541ad3b5fa5e0d0946df082bbdf1bc6c072a9
-    pristine_git_object: 2401308ab8f29f6d5023fe726449f384538f84ed
+    last_write_checksum: sha1:74077263aab20ab59236d19b79106281ce204d31
+    pristine_git_object: 2bd10387136d87c7ee5b029f7aeb34040edd2a3f
   docs/models/operations/lockvirtualmachinerequest.md:
     id: 390096e53569
     last_write_checksum: sha1:3286f261e8db823ffaf90db6911e1cc1f6c25980
@@ -6316,8 +6300,8 @@ trackedFiles:
     pristine_git_object: d4da3b33322abf1556ed8a3666ce9eb655d26bbc
   latitudesh.go:
     id: 6de3069a054f
-    last_write_checksum: sha1:554da1fc05fa73b0f632a181daa4a8814160431c
-    pristine_git_object: 2bc5b193ff43ec1516d8f480cb4d674d83e1243d
+    last_write_checksum: sha1:8040514bf991db82a1b23f0f5fc879f3c338f2d0
+    pristine_git_object: b31bfbeaebeb66a847c6de7e6d313ca2b708356f
   latitudeshprojectssshkeys.go:
     id: 5417ed774d17
     last_write_checksum: sha1:98fadb4114b8e46f9bbdcdd2148e494bf76d351c
@@ -6520,8 +6504,8 @@ trackedFiles:
     pristine_git_object: d1594a5df5f90c94a60be733d48e2da36c4d8492
   models/components/filesystems.go:
     id: 9e3ef99a72d6
-    last_write_checksum: sha1:46e57f0fb81fff2646936ec6637871d09fb71d0c
-    pristine_git_object: eb2608ca917861bd0c31cc92a53ef5b1cccff440
+    last_write_checksum: sha1:ca2a3e38f44c2c0a0c089dc3403cd55ebac84d33
+    pristine_git_object: c51ad0163d1f34c28e2a2394a4400d17514caca9
   models/components/firewall.go:
     id: 269ebf48e177
     last_write_checksum: sha1:00a876b131b760c9704abaed49a4a0420ef03eeb
@@ -6564,8 +6548,8 @@ trackedFiles:
     pristine_git_object: 7913ef838057b3445f425c25ad23f3b4ae79c00f
   models/components/inferenceendpoints.go:
     id: 3452ed977daf
-    last_write_checksum: sha1:f6c74217966efc6ae4cd9760a2a7d6dcbb46f69c
-    pristine_git_object: 28d0137684552539ee48ddde99d5ad6e18fbeabc
+    last_write_checksum: sha1:8143f144004e9cc352e0679a6301c51c3d251c98
+    pristine_git_object: e29cbcfc17ca9944821539b13d2021e415be42c1
   models/components/inferencemodel.go:
     id: 292ef8a25c75
     last_write_checksum: sha1:f3d8e7f86f37453d3a3d01e1bd08a40e884f55e2
@@ -6768,8 +6752,8 @@ trackedFiles:
     pristine_git_object: 925f814748f2962ccaabb6c6c4e6873fb902f613
   models/components/objectstorages.go:
     id: 98260401f4e7
-    last_write_checksum: sha1:ef155085494f9a756c8f8bf969647e6c03240566
-    pristine_git_object: cef81c6f6f483eb493e781f5bd11f4cfe802e2e4
+    last_write_checksum: sha1:196c37d3cfc45d9372eaae7ccf64ed4806ff1829
+    pristine_git_object: 9d199a27a822f205956dbed6f264c952832170b5
   models/components/objectstorageupdatepayload.go:
     id: 105abd223ac5
     last_write_checksum: sha1:9cb4e6c25c244de0ef6dee862aeb86c97f2a8396
@@ -7780,8 +7764,8 @@ trackedFiles:
     pristine_git_object: e0f9ccfcb3421be51e7d04c85c2682e30d8523bb
   models/operations/listvolumes.go:
     id: 654113e46e62
-    last_write_checksum: sha1:57b625242519ce705a4c4dd5cccea0190a3ae74c
-    pristine_git_object: e70445fad4d584368b7a7bcc33432a1417988d1f
+    last_write_checksum: sha1:6e6010eabe8bedd6c292b91b3e3cda8882469d87
+    pristine_git_object: 7e54bbfd18cecd069f0fdc301c300394a47f620e
   models/operations/lockvirtualmachine.go:
     id: 4de118763498
     last_write_checksum: sha1:63fbe3792c5015f4ac8fb763d7fad2e789c9a203
@@ -13693,7 +13677,12 @@ examples:
           application/vnd.api+json: {"data": {"id": "vm_0MoLqJZ0q57pY", "type": "virtual_machines", "attributes": {"name": "my-vm", "created_at": "2026-11-27T16:45:10+00:00", "status": "Starting", "primary_ipv4": null, "operating_system": null, "site": "SYD1024", "billing": "hourly", "user_data": null, "marketplace_app": null, "plan": {"id": "plan_W6Q2D94EqKLpr", "name": "g3.a100.small-1112", "slug": "g3-a100-small-1112"}, "specs": {"vcpu": 14, "ram": "16 GB", "storage": "150 GB", "nic": "1 x 1 Gbps", "gpu": "1 x NVIDIA H100 Tensor Core GPU"}, "tags": [], "team": {"id": "team_zgKlyMy0lWf3Na0p5o5YH1NwQ05R", "name": "3202 Team", "slug": "3202-team", "description": "3202 Team", "address": "Apt. 677 3060 Veola Stream, East Manuelamouth, IN 54109-5800", "currency": {"id": "cur_AW6Q2D9lqKLpr", "code": "BRL", "name": "Brazilian Real", "currency_id": null}, "status": "verified"}, "project": {"id": "proj_8NkvdynP1qeLp", "name": "Awesome Copper Plate n2271", "slug": "awesome-copper-plate-n2271", "description": "Practical Concrete Coat", "billing_type": "Normal", "billing_method": "Normal", "bandwidth_alert": false, "environment": null, "billing": {"subscription_id": null, "type": "Normal", "method": "Normal"}, "stats": {"databases": 0, "ip_addresses": 0, "prefixes": 0, "servers": 0, "storages": 0, "virtual_machines": 1, "vlans": 0}}, "apply_network_on_boot": false, "public_ip_type": null, "vpc": null, "locked": false}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Go SDK Changes:\n* `Latitudesh.ObjectStorage.PostStorageAccessKeys()`: \n  *  `request.Request` **Changed**\n  *  `response.Data.Attributes` **Changed** (Breaking ⚠️)\n* `Latitudesh.ManagedDatabases.CreateManagedDatabase()`: \n  *  `request.Request.Data.Attributes.Recovery` **Changed** (Breaking ⚠️)\n  *  `error.status[403]` **Added**\n* `Latitudesh.VirtualMachineRestores.Get()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.VirtualMachineRestores.List()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.VirtualMachineRestores.ListForBackup()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.VirtualMachineRestores.ListForVirtualMachineBackup()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.VirtualMachineBackups.Get()`: \n  *  `response.Data.Attributes.Progress` **Added**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.VirtualMachineBackups.List()`: \n  *  `response.Data[].Attributes.Progress` **Added**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.VirtualMachineBackups.ListForVirtualMachine()`: \n  *  `response.Data[].Attributes.Progress` **Added**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.BlockStorage.ListVolumes()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.Meta` **Added**\n* `Latitudesh.FilesystemStorage.ListFilesystems()`:  `request` **Changed** (Breaking ⚠️)\n* `Latitudesh.FilesystemStorage.CreateFilesystem()`:  `error.status[503]` **Removed** (Breaking ⚠️)\n* `Latitudesh.Servers.Reinstall()`: \n  *  `request.RequestBody.Data.Attributes.DiskLayout[].Filesystem` **Changed** (Breaking ⚠️)\n* `Latitudesh.Events.List()`:  `response.Data[].Attributes.Properties` **Removed** (Breaking ⚠️)\n* `Latitudesh.ElasticIps.ListElasticIps()`:  `response.Data[].Attributes` **Changed** (Breaking ⚠️)\n* `Latitudesh.ElasticIps.CreateElasticIp()`:  `response.Data.Attributes` **Changed** (Breaking ⚠️)\n* `Latitudesh.ElasticIps.GetElasticIp()`:  `response.Data.Attributes` **Changed** (Breaking ⚠️)\n* `Latitudesh.ElasticIps.UpdateElasticIp()`:  `response.Data.Attributes` **Changed** (Breaking ⚠️)\n* `Latitudesh.Servers.UpdateDeployConfig()`:  `response.Data.Attributes.Bios` **Removed** (Breaking ⚠️)\n* `Latitudesh.Servers.GetDeployConfig()`:  `response.Data.Attributes.Bios` **Removed** (Breaking ⚠️)\n* `Latitudesh.Servers.Create()`: \n  *  `request.Request.Data.Attributes.DiskLayout[].Filesystem` **Changed** (Breaking ⚠️)\n  *  `response.Data.Attributes.Vpc` **Added**\n* `Latitudesh.ObjectStorage.GetStorageBucketMetrics()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.PatchStorageBucketLifecycleRule()`:  `request` **Changed** (Breaking ⚠️)\n* `Latitudesh.Teams.Create()`:  `response` **Changed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.GetStorageBucketLifecycleRule()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.PostStorageBucketLifecycleRules()`:  `request` **Changed** (Breaking ⚠️)\n* `Latitudesh.KubernetesClusters.CreateKubernetesCluster()`: \n  *  `request.Request` **Changed**\n  *  `response.Data` **Changed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.GetStorageBucketLifecycleRules()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.GetStorageBucket()`: \n  *  `request.ExtraFields[objectStorages]` **Added**\n  *  `response.Data.Attributes` **Changed**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.GetStorageBuckets()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.ObjectStorage.GetStorageAccessKeys()`:  `response.Data` **Changed** (Breaking ⚠️)\n* `Latitudesh.Plans.Vm.List()`:  `response.Data[].Attributes.Regions[].Available` **Removed** (Breaking ⚠️)\n* `Latitudesh.PublicNetworks.GetPublicNetworks()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.PublicNetworks.GetPublicNetwork()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `Latitudesh.PublicNetworks.DestroyPublicNetwork()`:  `response.status[202]` **Added** (Breaking ⚠️)\n* `Latitudesh.Teams.Get()`:  `response.Data[].Type` **Added**\n* `Latitudesh.Servers.ScheduleDeletion()`:  `response.Meta` **Added**\n* `Latitudesh.Projects.SshKeys.PostProjectSshKey()`:  `response.Meta` **Added**\n* `Latitudesh.SshKeys.Get()`:  `response.Meta` **Added**\n* `Latitudesh.SshKeys.ModifyProjectKey()`:  `response.Meta` **Added**\n* `Latitudesh.SshKeys.ListAll()`:  `request.Request` **Changed**\n* `Latitudesh.SshKeys.Create()`:  `response.Meta` **Added**\n* `Latitudesh.SshKeys.Retrieve()`:  `response.Meta` **Added**\n* `Latitudesh.SshKeys.Update()`:  `response.Meta` **Added**\n* `Latitudesh.Projects.Create()`:  `response.Meta` **Added**\n* `Latitudesh.Plans.ListStorage()`:  `response.Data[].Attributes.Regions[].Pricing.Map<pricing>.Year` **Added**\n* `Latitudesh.Plans.List()`:  `response.Meta` **Added**\n* `Latitudesh.ObjectStorage.PostStorageBuckets()`: \n  *  `request.Request` **Changed**\n  *  `response.Data.Attributes` **Changed**\n* `Latitudesh.KubernetesClusters.UpdateKubernetesCluster()`:  `request.UpdateKubernetesCluster` **Changed**\n* `Latitudesh.KubernetesClusters.GetKubernetesCluster()`:  `response.Data.Attributes.Nodes[].Version` **Added**\n* `Latitudesh.TeamMembers.PostTeamMembers()`:  `response` **Changed**\n* `Latitudesh.Teams.Update()`:  `response` **Changed**\n* `Latitudesh.Inference.GetInferenceEndpoints()`: **Added**\n* `Latitudesh.ElasticIps.DeleteElasticIpBgpSession()`:  `error` **Changed**\n* `Latitudesh.Clusters.UpdateProjectClusterNodeGroup()`:  `error.status[409]` **Added**\n* `Latitudesh.Regions.Fetch()`:  `response.Meta` **Added**\n* `Latitudesh.Servers.List()`:  `response.Data[].Attributes.Vpc` **Added**\n* `Latitudesh.ElasticIps.GetElasticIpBgpSession()`:  `error.status[404]` **Added**\n* `Latitudesh.Servers.Get()`:  `response.Data.Attributes.Vpc` **Added**\n* `Latitudesh.Servers.Update()`:  `response.Data.Attributes.Vpc` **Added**\n* `Latitudesh.ElasticIps.CreateElasticIpBgpSession()`:  `error` **Changed**\n* `Latitudesh.ElasticIps.ListElasticIpBgpSessions()`:  `error.status[404]` **Added**\n* `Latitudesh.Servers.Lock()`:  `response.Data.Attributes.Vpc` **Added**\n* `Latitudesh.Servers.Unlock()`:  `response.Data.Attributes.Vpc` **Added**\n* `Latitudesh.Projects.Update()`:  `response.Meta` **Added**\n* `Latitudesh.Baselines(preview).CreateBaseline()`: \n  *  `request.Request.Data.Attributes.Bios` **Changed**\n* `Latitudesh.Inference.GetInferenceUsage()`:  `response.ByModel[]` **Changed**\n* `Latitudesh.ApiKeys.UpdateApiKey()`:  `response.Meta` **Added**\n* `Latitudesh.ApiKeys.Update()`:  `response.Meta` **Added**\n* `Latitudesh.UserProfile.Get()`:  `response.Meta` **Added**\n* `Latitudesh.VirtualMachines.Create()`:  `response.Data.Attributes` **Changed**\n* `Latitudesh.VirtualMachines.List()`:  `response.Data[].Attributes` **Changed**\n* `Latitudesh.VirtualMachines.Get()`:  `response.Data.Attributes` **Changed**\n* `Latitudesh.VirtualMachines.UpdateVirtualMachine()`:  `response.Data.Attributes` **Changed**\n* `Latitudesh.ApiKeys.Create()`:  `response.Meta` **Added**\n* `Latitudesh.VirtualMachineBackups.CreateForVirtualMachine()`:  `response.Data.Attributes.Progress` **Added**\n* `Latitudesh.VirtualMachines.UnlockVirtualMachine()`: **Added**\n* `Latitudesh.VirtualMachineBackups.Create()`:  `response.Data.Attributes.Progress` **Added**\n* `Latitudesh.VirtualMachines.LockVirtualMachine()`: **Added**\n* `Latitudesh.VirtualMachineBackups.Delete()`:  `response.Data.Attributes.Progress` **Added**\n* `Latitudesh.ObjectStorage.PatchStorageBuckets()`: **Added**\n* `Latitudesh.Inference.PatchInferenceEndpoint()`: **Added**\n* `Latitudesh.Inference.DeleteInferenceEndpoint()`: **Added**\n* `Latitudesh.Inference.GetInferenceEndpoint()`: **Added**\n* `Latitudesh.PrivateNetworks.List()`:  `response.Data[].Attributes.Site` **Added**\n* `Latitudesh.PrivateNetworks.Create()`:  `response.Data.Attributes.Site` **Added**\n* `Latitudesh.PrivateNetworks.Update()`:  `response.Data.Attributes.Site` **Added**\n* `Latitudesh.PrivateNetworks.Get()`:  `response.Data.Attributes.Site` **Added**\n* `Latitudesh.PrivateNetworks.ListAssignments()`:  `response.Data[].Attributes.ServerId` **Added**\n* `Latitudesh.PrivateNetworks.Assign()`:  `response.Data.Attributes.ServerId` **Added**\n* `Latitudesh.ManagedDatabases.CreateManagedDatabase()`: **Deprecated**\n* `Latitudesh.Inference.PostInferenceEndpoint()`: **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Latitudesh.Inference.GetInferenceEndpoints()`:  `response.Meta.Stats` **Added**
+  * `Latitudesh.ObjectStorage.GetStorageBuckets()`:  `response.Meta.Stats` **Added**
+  * `Latitudesh.FilesystemStorage.ListFilesystems()`:  `response.Meta.Stats` **Added**
+  * `Latitudesh.BlockStorage.ListVolumes()`:  `response.Meta.Stats` **Added**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

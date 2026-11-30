@@ -2,12 +2,9 @@
 
 package components
 
-type FilesystemsMeta struct {
-}
-
 type Filesystems struct {
 	Data []FilesystemData `json:"data,omitempty"`
-	Meta *FilesystemsMeta `json:"meta,omitempty"`
+	Meta *PaginationMeta  `json:"meta,omitempty"`
 }
 
 func (f *Filesystems) GetData() []FilesystemData {
@@ -17,7 +14,7 @@ func (f *Filesystems) GetData() []FilesystemData {
 	return f.Data
 }
 
-func (f *Filesystems) GetMeta() *FilesystemsMeta {
+func (f *Filesystems) GetMeta() *PaginationMeta {
 	if f == nil {
 		return nil
 	}

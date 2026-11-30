@@ -2,12 +2,9 @@
 
 package components
 
-type ObjectStoragesMeta struct {
-}
-
 type ObjectStorages struct {
 	Data []ObjectStorageData `json:"data,omitempty"`
-	Meta *ObjectStoragesMeta `json:"meta,omitempty"`
+	Meta *PaginationMeta     `json:"meta,omitempty"`
 }
 
 func (o *ObjectStorages) GetData() []ObjectStorageData {
@@ -17,7 +14,7 @@ func (o *ObjectStorages) GetData() []ObjectStorageData {
 	return o.Data
 }
 
-func (o *ObjectStorages) GetMeta() *ObjectStoragesMeta {
+func (o *ObjectStorages) GetMeta() *PaginationMeta {
 	if o == nil {
 		return nil
 	}
