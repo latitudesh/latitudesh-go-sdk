@@ -17,6 +17,13 @@ const (
 func (e PatchUserProfileUserProfileType) ToPointer() *PatchUserProfileUserProfileType {
 	return &e
 }
+
+// PatchUserProfileUserProfileTypeValues returns every known PatchUserProfileUserProfileType value in schema order.
+func PatchUserProfileUserProfileTypeValues() []PatchUserProfileUserProfileType {
+	return []PatchUserProfileUserProfileType{
+		PatchUserProfileUserProfileTypeUsers,
+	}
+}
 func (e *PatchUserProfileUserProfileType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,16 @@ const (
 
 func (e PatchUserProfileUserProfileRole) ToPointer() *PatchUserProfileUserProfileRole {
 	return &e
+}
+
+// PatchUserProfileUserProfileRoleValues returns every known PatchUserProfileUserProfileRole value in schema order.
+func PatchUserProfileUserProfileRoleValues() []PatchUserProfileUserProfileRole {
+	return []PatchUserProfileUserProfileRole{
+		PatchUserProfileUserProfileRoleAdministrator,
+		PatchUserProfileUserProfileRoleBilling,
+		PatchUserProfileUserProfileRoleCollaborator,
+		PatchUserProfileUserProfileRoleOwner,
+	}
 }
 func (e *PatchUserProfileUserProfileRole) UnmarshalJSON(data []byte) error {
 	var v string

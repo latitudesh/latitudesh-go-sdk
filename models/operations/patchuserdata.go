@@ -17,6 +17,13 @@ const (
 func (e PatchUserDataUserDataType) ToPointer() *PatchUserDataUserDataType {
 	return &e
 }
+
+// PatchUserDataUserDataTypeValues returns every known PatchUserDataUserDataType value in schema order.
+func PatchUserDataUserDataTypeValues() []PatchUserDataUserDataType {
+	return []PatchUserDataUserDataType{
+		PatchUserDataUserDataTypeUserData,
+	}
+}
 func (e *PatchUserDataUserDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -18,14 +18,20 @@ func (g *GetStorageAccessKeysRequest) GetProject() string {
 	return g.Project
 }
 
-// Standard - Access key metadata. Exact fields depend on the storage provider.
+// Standard - Access key metadata.
 type Standard struct {
-	Name        *string `json:"name,omitempty"`
+	// Access key name.
+	Name *string `json:"name,omitempty"`
+	// Underlying IAM user the key belongs to.
 	Username    *string `json:"username,omitempty"`
 	AccessKeyID *string `json:"access_key_id,omitempty"`
-	Status      *string `json:"status,omitempty"`
-	CreatedAt   *string `json:"created_at,omitempty"`
-	Region      *string `json:"region,omitempty"`
+	// `Active` or `Inactive`.
+	Status *string `json:"status,omitempty"`
+	Region *string `json:"region,omitempty"`
+	// Buckets the key can access.
+	Buckets []string `json:"buckets,omitempty"`
+	// Access level across those buckets: `readonly`, `rw`, `fullaccess`, or `mixed_permissions` when it differs between buckets. Null for a key with no policy.
+	Access *string `json:"access,omitempty"`
 }
 
 func (s *Standard) GetName() *string {
@@ -56,13 +62,6 @@ func (s *Standard) GetStatus() *string {
 	return s.Status
 }
 
-func (s *Standard) GetCreatedAt() *string {
-	if s == nil {
-		return nil
-	}
-	return s.CreatedAt
-}
-
 func (s *Standard) GetRegion() *string {
 	if s == nil {
 		return nil
@@ -70,14 +69,34 @@ func (s *Standard) GetRegion() *string {
 	return s.Region
 }
 
-// HighPerformance - Access key metadata. Exact fields depend on the storage provider.
+func (s *Standard) GetBuckets() []string {
+	if s == nil {
+		return nil
+	}
+	return s.Buckets
+}
+
+func (s *Standard) GetAccess() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Access
+}
+
+// HighPerformance - Access key metadata.
 type HighPerformance struct {
-	Name        *string `json:"name,omitempty"`
+	// Access key name.
+	Name *string `json:"name,omitempty"`
+	// Underlying IAM user the key belongs to.
 	Username    *string `json:"username,omitempty"`
 	AccessKeyID *string `json:"access_key_id,omitempty"`
-	Status      *string `json:"status,omitempty"`
-	CreatedAt   *string `json:"created_at,omitempty"`
-	Region      *string `json:"region,omitempty"`
+	// `Active` or `Inactive`.
+	Status *string `json:"status,omitempty"`
+	Region *string `json:"region,omitempty"`
+	// Buckets the key can access.
+	Buckets []string `json:"buckets,omitempty"`
+	// Access level across those buckets: `readonly`, `rw`, `fullaccess`, or `mixed_permissions` when it differs between buckets. Null for a key with no policy.
+	Access *string `json:"access,omitempty"`
 }
 
 func (h *HighPerformance) GetName() *string {
@@ -108,18 +127,25 @@ func (h *HighPerformance) GetStatus() *string {
 	return h.Status
 }
 
-func (h *HighPerformance) GetCreatedAt() *string {
-	if h == nil {
-		return nil
-	}
-	return h.CreatedAt
-}
-
 func (h *HighPerformance) GetRegion() *string {
 	if h == nil {
 		return nil
 	}
 	return h.Region
+}
+
+func (h *HighPerformance) GetBuckets() []string {
+	if h == nil {
+		return nil
+	}
+	return h.Buckets
+}
+
+func (h *HighPerformance) GetAccess() *string {
+	if h == nil {
+		return nil
+	}
+	return h.Access
 }
 
 // GetStorageAccessKeysData - Access keys grouped by storage class.

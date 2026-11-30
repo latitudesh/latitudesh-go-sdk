@@ -31,6 +31,13 @@ const (
 func (e GetStorageBucketMetricsType) ToPointer() *GetStorageBucketMetricsType {
 	return &e
 }
+
+// GetStorageBucketMetricsTypeValues returns every known GetStorageBucketMetricsType value in schema order.
+func GetStorageBucketMetricsTypeValues() []GetStorageBucketMetricsType {
+	return []GetStorageBucketMetricsType{
+		GetStorageBucketMetricsTypeObjectStorageMetrics,
+	}
+}
 func (e *GetStorageBucketMetricsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -87,6 +94,13 @@ const (
 
 func (e Unit) ToPointer() *Unit {
 	return &e
+}
+
+// UnitValues returns every known Unit value in schema order.
+func UnitValues() []Unit {
+	return []Unit{
+		UnitGb,
+	}
 }
 func (e *Unit) UnmarshalJSON(data []byte) error {
 	var v string

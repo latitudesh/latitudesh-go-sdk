@@ -17,6 +17,13 @@ const (
 func (e CreateSandboxSandboxesPreviewType) ToPointer() *CreateSandboxSandboxesPreviewType {
 	return &e
 }
+
+// CreateSandboxSandboxesPreviewTypeValues returns every known CreateSandboxSandboxesPreviewType value in schema order.
+func CreateSandboxSandboxesPreviewTypeValues() []CreateSandboxSandboxesPreviewType {
+	return []CreateSandboxSandboxesPreviewType{
+		CreateSandboxSandboxesPreviewTypeSandboxes,
+	}
+}
 func (e *CreateSandboxSandboxesPreviewType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -36,7 +43,7 @@ type CreateSandboxSandboxesPreviewAttributes struct {
 	ProjectID string `json:"project_id"`
 	// Name of the sandbox. Generated when omitted
 	Name *string `json:"name,omitempty"`
-	// Container image to run. The runtime default is used when omitted
+	// Container image to run. Defaults to the Latitude sandbox image when omitted
 	Image *string `json:"image,omitempty"`
 	// Environment variables set in the sandbox
 	Environment map[string]string `json:"environment,omitempty"`

@@ -16,6 +16,13 @@ const (
 func (e UpdateLksClusterType) ToPointer() *UpdateLksClusterType {
 	return &e
 }
+
+// UpdateLksClusterTypeValues returns every known UpdateLksClusterType value in schema order.
+func UpdateLksClusterTypeValues() []UpdateLksClusterType {
+	return []UpdateLksClusterType{
+		UpdateLksClusterTypeLksClusters,
+	}
+}
 func (e *UpdateLksClusterType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

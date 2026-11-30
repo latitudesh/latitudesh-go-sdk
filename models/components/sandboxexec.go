@@ -16,6 +16,13 @@ const (
 func (e SandboxExecType) ToPointer() *SandboxExecType {
 	return &e
 }
+
+// SandboxExecTypeValues returns every known SandboxExecType value in schema order.
+func SandboxExecTypeValues() []SandboxExecType {
+	return []SandboxExecType{
+		SandboxExecTypeSandboxExecs,
+	}
+}
 func (e *SandboxExecType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

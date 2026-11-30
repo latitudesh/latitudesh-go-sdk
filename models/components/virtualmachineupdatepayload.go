@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineUpdatePayloadType) ToPointer() *VirtualMachineUpdatePayloadType {
 	return &e
 }
+
+// VirtualMachineUpdatePayloadTypeValues returns every known VirtualMachineUpdatePayloadType value in schema order.
+func VirtualMachineUpdatePayloadTypeValues() []VirtualMachineUpdatePayloadType {
+	return []VirtualMachineUpdatePayloadType{
+		VirtualMachineUpdatePayloadTypeVirtualMachines,
+	}
+}
 func (e *VirtualMachineUpdatePayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,15 @@ const (
 
 func (e VirtualMachineUpdatePayloadBilling) ToPointer() *VirtualMachineUpdatePayloadBilling {
 	return &e
+}
+
+// VirtualMachineUpdatePayloadBillingValues returns every known VirtualMachineUpdatePayloadBilling value in schema order.
+func VirtualMachineUpdatePayloadBillingValues() []VirtualMachineUpdatePayloadBilling {
+	return []VirtualMachineUpdatePayloadBilling{
+		VirtualMachineUpdatePayloadBillingHourly,
+		VirtualMachineUpdatePayloadBillingMonthly,
+		VirtualMachineUpdatePayloadBillingYearly,
+	}
 }
 func (e *VirtualMachineUpdatePayloadBilling) UnmarshalJSON(data []byte) error {
 	var v string

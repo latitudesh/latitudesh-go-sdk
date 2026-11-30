@@ -16,6 +16,13 @@ const (
 func (e ChangeClusterRequirementsType) ToPointer() *ChangeClusterRequirementsType {
 	return &e
 }
+
+// ChangeClusterRequirementsTypeValues returns every known ChangeClusterRequirementsType value in schema order.
+func ChangeClusterRequirementsTypeValues() []ChangeClusterRequirementsType {
+	return []ChangeClusterRequirementsType{
+		ChangeClusterRequirementsTypeClusterRequirements,
+	}
+}
 func (e *ChangeClusterRequirementsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

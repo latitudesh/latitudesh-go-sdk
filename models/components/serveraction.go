@@ -16,6 +16,13 @@ const (
 func (e ServerActionType) ToPointer() *ServerActionType {
 	return &e
 }
+
+// ServerActionTypeValues returns every known ServerActionType value in schema order.
+func ServerActionTypeValues() []ServerActionType {
+	return []ServerActionType{
+		ServerActionTypeActions,
+	}
+}
 func (e *ServerActionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

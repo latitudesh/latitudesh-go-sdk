@@ -16,6 +16,13 @@ const (
 func (e CreatePublicNetworkType) ToPointer() *CreatePublicNetworkType {
 	return &e
 }
+
+// CreatePublicNetworkTypeValues returns every known CreatePublicNetworkType value in schema order.
+func CreatePublicNetworkTypeValues() []CreatePublicNetworkType {
+	return []CreatePublicNetworkType{
+		CreatePublicNetworkTypePublicNetworks,
+	}
+}
 func (e *CreatePublicNetworkType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,16 @@ const (
 
 func (e CreatePublicNetworkSize) ToPointer() *CreatePublicNetworkSize {
 	return &e
+}
+
+// CreatePublicNetworkSizeValues returns every known CreatePublicNetworkSize value in schema order.
+func CreatePublicNetworkSizeValues() []CreatePublicNetworkSize {
+	return []CreatePublicNetworkSize{
+		CreatePublicNetworkSizeTwentySix,
+		CreatePublicNetworkSizeTwentySeven,
+		CreatePublicNetworkSizeTwentyEight,
+		CreatePublicNetworkSizeTwentyNine,
+	}
 }
 func (e *CreatePublicNetworkSize) UnmarshalJSON(data []byte) error {
 	var v int64

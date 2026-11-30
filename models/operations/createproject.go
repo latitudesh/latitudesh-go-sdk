@@ -17,6 +17,13 @@ const (
 func (e CreateProjectProjectsType) ToPointer() *CreateProjectProjectsType {
 	return &e
 }
+
+// CreateProjectProjectsTypeValues returns every known CreateProjectProjectsType value in schema order.
+func CreateProjectProjectsTypeValues() []CreateProjectProjectsType {
+	return []CreateProjectProjectsType{
+		CreateProjectProjectsTypeProjects,
+	}
+}
 func (e *CreateProjectProjectsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,14 @@ const (
 
 func (e CreateProjectProvisioningType) ToPointer() *CreateProjectProvisioningType {
 	return &e
+}
+
+// CreateProjectProvisioningTypeValues returns every known CreateProjectProvisioningType value in schema order.
+func CreateProjectProvisioningTypeValues() []CreateProjectProvisioningType {
+	return []CreateProjectProvisioningType{
+		CreateProjectProvisioningTypeReserved,
+		CreateProjectProvisioningTypeOnDemand,
+	}
 }
 func (e *CreateProjectProvisioningType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -68,6 +83,15 @@ const (
 
 func (e CreateProjectEnvironment) ToPointer() *CreateProjectEnvironment {
 	return &e
+}
+
+// CreateProjectEnvironmentValues returns every known CreateProjectEnvironment value in schema order.
+func CreateProjectEnvironmentValues() []CreateProjectEnvironment {
+	return []CreateProjectEnvironment{
+		CreateProjectEnvironmentDevelopment,
+		CreateProjectEnvironmentStaging,
+		CreateProjectEnvironmentProduction,
+	}
 }
 func (e *CreateProjectEnvironment) UnmarshalJSON(data []byte) error {
 	var v string
@@ -155,9 +179,13 @@ func (c *CreateProjectProjectsRequestBody) GetData() *CreateProjectProjectsData 
 	return c.Data
 }
 
+type CreateProjectMeta struct {
+}
+
 // CreateProjectResponseBody - Created
 type CreateProjectResponseBody struct {
 	Data *components.Project `json:"data,omitempty"`
+	Meta *CreateProjectMeta  `json:"meta,omitempty"`
 }
 
 func (c *CreateProjectResponseBody) GetData() *components.Project {
@@ -165,6 +193,13 @@ func (c *CreateProjectResponseBody) GetData() *components.Project {
 		return nil
 	}
 	return c.Data
+}
+
+func (c *CreateProjectResponseBody) GetMeta() *CreateProjectMeta {
+	if c == nil {
+		return nil
+	}
+	return c.Meta
 }
 
 type CreateProjectResponse struct {

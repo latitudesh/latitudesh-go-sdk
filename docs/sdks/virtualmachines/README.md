@@ -14,6 +14,8 @@
 * [ListVirtualMachineNetworkAttachments](#listvirtualmachinenetworkattachments) - List VM network attachments
 * [CreateVirtualMachineNetworkAttachment](#createvirtualmachinenetworkattachment) - Attach a network to a VM
 * [DestroyVirtualMachineNetworkAttachment](#destroyvirtualmachinenetworkattachment) - Detach a network from a VM
+* [LockVirtualMachine](#lockvirtualmachine) - Lock virtual machine
+* [UnlockVirtualMachine](#unlockvirtualmachine) - Unlock virtual machine
 
 ## Create
 
@@ -414,7 +416,8 @@ func main() {
 
 ## UpdateVirtualMachine
 
-Updates a Virtual Machine's display name (hostname).
+Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+own, its `plan` for a vertical upgrade (202).
 
 
 ### Example Usage
@@ -809,6 +812,110 @@ func main() {
 ### Response
 
 **[*operations.DestroyVirtualMachineNetworkAttachmentResponse](../../models/operations/destroyvirtualmachinenetworkattachmentresponse.md), error**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| components.APIError | 4XX, 5XX            | \*/\*               |
+
+## LockVirtualMachine
+
+Locks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="lock-virtual-machine" method="post" path="/virtual_machines/{virtual_machine_id}/lock" example="Success" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := latitudeshgosdk.New(
+        latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
+    )
+
+    res, err := s.VirtualMachines.LockVirtualMachine(ctx, "vm_GMy1DbW0ON50m")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.VirtualMachine != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `virtualMachineID`                                       | `string`                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.LockVirtualMachineResponse](../../models/operations/lockvirtualmachineresponse.md), error**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| components.APIError | 4XX, 5XX            | \*/\*               |
+
+## UnlockVirtualMachine
+
+Unlocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="unlock-virtual-machine" method="post" path="/virtual_machines/{virtual_machine_id}/unlock" example="Success" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := latitudeshgosdk.New(
+        latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
+    )
+
+    res, err := s.VirtualMachines.UnlockVirtualMachine(ctx, "vm_0MoLqJZ0q57pY")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.VirtualMachine != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `virtualMachineID`                                       | `string`                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.UnlockVirtualMachineResponse](../../models/operations/unlockvirtualmachineresponse.md), error**
 
 ### Errors
 

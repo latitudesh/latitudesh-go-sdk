@@ -18,6 +18,15 @@ const (
 func (e Effect) ToPointer() *Effect {
 	return &e
 }
+
+// EffectValues returns every known Effect value in schema order.
+func EffectValues() []Effect {
+	return []Effect{
+		EffectNoSchedule,
+		EffectPreferNoSchedule,
+		EffectNoExecute,
+	}
+}
 func (e *Effect) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

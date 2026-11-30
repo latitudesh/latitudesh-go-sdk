@@ -12,6 +12,7 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 	"github.com/latitudesh/latitudesh-go-sdk/models/operations"
 	"github.com/latitudesh/latitudesh-go-sdk/retry"
+	"github.com/spyzhov/ajson"
 	"net/http"
 	"net/url"
 )
@@ -240,27 +241,6 @@ func (s *FilesystemStorage) CreateFilesystem(ctx context.Context, request operat
 			}
 			return nil, components.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
-	case httpRes.StatusCode == 503:
-		switch {
-		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/vnd.api+json`):
-			rawBody, err := utils.ConsumeRawBody(httpRes)
-			if err != nil {
-				return nil, err
-			}
-
-			var out components.ErrorObject
-			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
-				return nil, components.NewResponseValidationError("response did not match the declared error schema", httpRes.StatusCode, string(rawBody), httpRes, err)
-			}
-
-			return nil, &out
-		default:
-			rawBody, err := utils.ConsumeRawBody(httpRes)
-			if err != nil {
-				return nil, err
-			}
-			return nil, components.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
-		}
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {
@@ -287,11 +267,7 @@ func (s *FilesystemStorage) CreateFilesystem(ctx context.Context, request operat
 
 // ListFilesystems - List filesystems
 // Lists all the filesystems from a team.
-func (s *FilesystemStorage) ListFilesystems(ctx context.Context, filterProject *string, opts ...operations.Option) (*operations.ListFilesystemsResponse, error) {
-	request := operations.ListFilesystemsRequest{
-		FilterProject: filterProject,
-	}
-
+func (s *FilesystemStorage) ListFilesystems(ctx context.Context, request operations.ListFilesystemsRequest, opts ...operations.Option) (*operations.ListFilesystemsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -329,6 +305,7 @@ func (s *FilesystemStorage) ListFilesystems(ctx context.Context, filterProject *
 	if timeout == nil {
 		timeout = s.sdkConfiguration.Timeout
 	}
+	paginationCtx := ctx
 
 	if timeout != nil {
 		var cancel context.CancelFunc
@@ -451,6 +428,51 @@ func (s *FilesystemStorage) ListFilesystems(ctx context.Context, filterProject *
 			Request:  req,
 			Response: httpRes,
 		},
+	}
+	res.Next = func() (*operations.ListFilesystemsResponse, error) {
+		rawBody, err := utils.ConsumeRawBody(httpRes)
+		if err != nil {
+			return nil, err
+		}
+
+		b, err := ajson.Unmarshal(rawBody)
+		if err != nil {
+			return nil, err
+		}
+		var p int64 = 1
+		if request.PageNumber != nil {
+			p = *request.PageNumber
+		}
+		nP := int64(p + 1)
+		r, err := ajson.Eval(b, "$.data")
+		if err != nil {
+			return nil, err
+		}
+		if !r.IsArray() {
+			return nil, nil
+		}
+		arr, err := r.GetArray()
+		if err != nil {
+			return nil, err
+		}
+		if len(arr) == 0 {
+			return nil, nil
+		}
+
+		l := 0
+		if request.PageSize != nil {
+			l = int(*request.PageSize)
+		}
+		if len(arr) < l {
+			return nil, nil
+		}
+		request.PageNumber = &nP
+
+		return s.ListFilesystems(
+			paginationCtx,
+			request,
+			opts...,
+		)
 	}
 
 	switch {
@@ -691,7 +713,7 @@ func (s *FilesystemStorage) DeleteFilesystem(ctx context.Context, filesystemID s
 }
 
 // UpdateFilesystem - Update filesystem
-// Allow you to upgrade the size of a filesystem.
+// Increases the size of a filesystem. Filesystems cannot be shrunk.
 func (s *FilesystemStorage) UpdateFilesystem(ctx context.Context, filesystemID string, requestBody operations.UpdateFilesystemFilesystemStorageRequestBody, opts ...operations.Option) (*operations.UpdateFilesystemResponse, error) {
 	request := operations.UpdateFilesystemRequest{
 		FilesystemID: filesystemID,

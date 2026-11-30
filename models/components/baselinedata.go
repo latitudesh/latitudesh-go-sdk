@@ -16,6 +16,13 @@ const (
 func (e BaselineDataType) ToPointer() *BaselineDataType {
 	return &e
 }
+
+// BaselineDataTypeValues returns every known BaselineDataType value in schema order.
+func BaselineDataTypeValues() []BaselineDataType {
+	return []BaselineDataType{
+		BaselineDataTypeBaselines,
+	}
+}
 func (e *BaselineDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,15 @@ const (
 
 func (e TargetType) ToPointer() *TargetType {
 	return &e
+}
+
+// TargetTypeValues returns every known TargetType value in schema order.
+func TargetTypeValues() []TargetType {
+	return []TargetType{
+		TargetTypeAllServers,
+		TargetTypeCustom,
+		TargetTypePlatforms,
+	}
 }
 func (e *TargetType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -146,6 +162,15 @@ const (
 func (e Raid) ToPointer() *Raid {
 	return &e
 }
+
+// RaidValues returns every known Raid value in schema order.
+func RaidValues() []Raid {
+	return []Raid{
+		RaidRaid0,
+		RaidRaid1,
+		RaidRaid10,
+	}
+}
 func (e *Raid) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -164,7 +189,7 @@ func (e *Raid) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// Bios - Expected BIOS settings, keyed by setting id
+// Bios - Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values
 type Bios struct {
 }
 
@@ -187,7 +212,7 @@ type BaselineDataAttributes struct {
 	DiskLayout []BaselineDiskLayoutGroup `json:"disk_layout,omitempty"`
 	// Expected RAID level with the default disk layout (data array on 4+ disk servers, the OS on 2-3 disk servers). Mutually exclusive with disk_layout
 	Raid *Raid `json:"raid,omitempty"`
-	// Expected BIOS settings, keyed by setting id
+	// Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values
 	Bios *Bios `json:"bios,omitempty"`
 	// Date the baseline was created
 	CreatedAt *string `json:"created_at,omitempty"`

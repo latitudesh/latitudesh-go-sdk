@@ -17,6 +17,13 @@ const (
 func (e PatchCurrentTeamTeamsType) ToPointer() *PatchCurrentTeamTeamsType {
 	return &e
 }
+
+// PatchCurrentTeamTeamsTypeValues returns every known PatchCurrentTeamTeamsType value in schema order.
+func PatchCurrentTeamTeamsTypeValues() []PatchCurrentTeamTeamsType {
+	return []PatchCurrentTeamTeamsType{
+		PatchCurrentTeamTeamsTypeTeams,
+	}
+}
 func (e *PatchCurrentTeamTeamsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -115,9 +122,13 @@ func (p *PatchCurrentTeamRequest) GetRequestBody() PatchCurrentTeamTeamsRequestB
 	return p.RequestBody
 }
 
+type PatchCurrentTeamMeta struct {
+}
+
 // PatchCurrentTeamResponseBody - Success
 type PatchCurrentTeamResponseBody struct {
-	Data *components.Team `json:"data,omitempty"`
+	Data *components.Team      `json:"data,omitempty"`
+	Meta *PatchCurrentTeamMeta `json:"meta,omitempty"`
 }
 
 func (p *PatchCurrentTeamResponseBody) GetData() *components.Team {
@@ -125,6 +136,13 @@ func (p *PatchCurrentTeamResponseBody) GetData() *components.Team {
 		return nil
 	}
 	return p.Data
+}
+
+func (p *PatchCurrentTeamResponseBody) GetMeta() *PatchCurrentTeamMeta {
+	if p == nil {
+		return nil
+	}
+	return p.Meta
 }
 
 type PatchCurrentTeamResponse struct {

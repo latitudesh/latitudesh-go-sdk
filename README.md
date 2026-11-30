@@ -207,6 +207,11 @@ func main() {
 * [PostInferenceAPIKey](docs/sdks/inference/README.md#postinferenceapikey) - Create an inference API key
 * [DeleteInferenceAPIKey](docs/sdks/inference/README.md#deleteinferenceapikey) - Revoke an inference API key
 * [GetInferenceUsage](docs/sdks/inference/README.md#getinferenceusage) - Get inference usage for a project
+* [GetInferenceEndpoints](docs/sdks/inference/README.md#getinferenceendpoints) - List dedicated inference endpoints
+* [PostInferenceEndpoint](docs/sdks/inference/README.md#postinferenceendpoint) - Order a dedicated inference endpoint
+* [GetInferenceEndpoint](docs/sdks/inference/README.md#getinferenceendpoint) - Retrieve a dedicated inference endpoint
+* [DeleteInferenceEndpoint](docs/sdks/inference/README.md#deleteinferenceendpoint) - Delete a dedicated inference endpoint
+* [PatchInferenceEndpoint](docs/sdks/inference/README.md#patchinferenceendpoint) - Scale a dedicated inference endpoint
 
 ### [IpAddresses](docs/sdks/ipaddresses/README.md)
 
@@ -245,7 +250,7 @@ func main() {
 
 * [ShowManagedDatabaseMetrics](docs/sdks/manageddatabases/README.md#showmanageddatabasemetrics) - Show managed database metrics
 * [ListManagedDatabases](docs/sdks/manageddatabases/README.md#listmanageddatabases) - List managed databases
-* [CreateManagedDatabase](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database
+* [~~CreateManagedDatabase~~](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database :warning: **Deprecated**
 * [ShowManagedDatabase](docs/sdks/manageddatabases/README.md#showmanageddatabase) - Show a managed database
 * [DestroyManagedDatabase](docs/sdks/manageddatabases/README.md#destroymanageddatabase) - Destroy a managed database
 * [UpdateManagedDatabase](docs/sdks/manageddatabases/README.md#updatemanageddatabase) - Update a managed database
@@ -259,14 +264,15 @@ func main() {
 ### [ObjectStorage](docs/sdks/objectstorage/README.md)
 
 * [GetStorageUsage](docs/sdks/objectstorage/README.md#getstorageusage) - List storage usage
-* [PostStorageAccessKeys](docs/sdks/objectstorage/README.md#poststorageaccesskeys) - Create access key
 * [GetStorageAccessKeys](docs/sdks/objectstorage/README.md#getstorageaccesskeys) - List access keys
+* [PostStorageAccessKeys](docs/sdks/objectstorage/README.md#poststorageaccesskeys) - Create access key
 * [DeleteStorageAccessKeysUsername](docs/sdks/objectstorage/README.md#deletestorageaccesskeysusername) - Delete access key
 * [GetStorageBucketAccessKeys](docs/sdks/objectstorage/README.md#getstoragebucketaccesskeys) - List bucket access keys
 * [GetStorageBuckets](docs/sdks/objectstorage/README.md#getstoragebuckets) - List buckets
 * [PostStorageBuckets](docs/sdks/objectstorage/README.md#poststoragebuckets) - Create bucket
 * [GetStorageBucket](docs/sdks/objectstorage/README.md#getstoragebucket) - Retrieve bucket
 * [DeleteStorageBuckets](docs/sdks/objectstorage/README.md#deletestoragebuckets) - Delete bucket
+* [PatchStorageBuckets](docs/sdks/objectstorage/README.md#patchstoragebuckets) - Update bucket
 * [GetStorageBucketLifecycleRules](docs/sdks/objectstorage/README.md#getstoragebucketlifecyclerules) - List lifecycle rules
 * [PostStorageBucketLifecycleRules](docs/sdks/objectstorage/README.md#poststoragebucketlifecyclerules) - Create lifecycle rule
 * [GetStorageBucketLifecycleRule](docs/sdks/objectstorage/README.md#getstoragebucketlifecyclerule) - Retrieve lifecycle rule
@@ -449,6 +455,8 @@ func main() {
 * [ListVirtualMachineNetworkAttachments](docs/sdks/virtualmachines/README.md#listvirtualmachinenetworkattachments) - List VM network attachments
 * [CreateVirtualMachineNetworkAttachment](docs/sdks/virtualmachines/README.md#createvirtualmachinenetworkattachment) - Attach a network to a VM
 * [DestroyVirtualMachineNetworkAttachment](docs/sdks/virtualmachines/README.md#destroyvirtualmachinenetworkattachment) - Detach a network from a VM
+* [LockVirtualMachine](docs/sdks/virtualmachines/README.md#lockvirtualmachine) - Lock virtual machine
+* [UnlockVirtualMachine](docs/sdks/virtualmachines/README.md#unlockvirtualmachine) - Unlock virtual machine
 
 ### [VirtualNetworks](docs/sdks/virtualnetworks/README.md)
 
@@ -471,7 +479,6 @@ package main
 import (
 	"context"
 	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
-	"github.com/latitudesh/latitudesh-go-sdk/models/operations"
 	"log"
 	"os"
 )
@@ -483,11 +490,11 @@ func main() {
 		latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
 	)
 
-	res, err := s.Events.List(ctx, operations.GetEventsRequest{})
+	res, err := s.Inference.GetInferenceEndpoints(ctx, "proj_vYAZqG3pqMQ94", latitudeshgosdk.Pointer[int64](50), latitudeshgosdk.Pointer[int64](1), nil)
 	if err != nil {
 		log.Fatal(err)
 	}
-	if res.Events != nil {
+	if res.InferenceEndpoints != nil {
 		for {
 			// handle items
 

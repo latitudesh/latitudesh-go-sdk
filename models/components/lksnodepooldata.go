@@ -16,6 +16,13 @@ const (
 func (e LksNodePoolDataType) ToPointer() *LksNodePoolDataType {
 	return &e
 }
+
+// LksNodePoolDataTypeValues returns every known LksNodePoolDataType value in schema order.
+func LksNodePoolDataTypeValues() []LksNodePoolDataType {
+	return []LksNodePoolDataType{
+		LksNodePoolDataTypeLksNodePools,
+	}
+}
 func (e *LksNodePoolDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

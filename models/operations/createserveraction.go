@@ -17,6 +17,13 @@ const (
 func (e CreateServerActionServersType) ToPointer() *CreateServerActionServersType {
 	return &e
 }
+
+// CreateServerActionServersTypeValues returns every known CreateServerActionServersType value in schema order.
+func CreateServerActionServersTypeValues() []CreateServerActionServersType {
+	return []CreateServerActionServersType{
+		CreateServerActionServersTypeActions,
+	}
+}
 func (e *CreateServerActionServersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,15 @@ const (
 
 func (e CreateServerActionAction) ToPointer() *CreateServerActionAction {
 	return &e
+}
+
+// CreateServerActionActionValues returns every known CreateServerActionAction value in schema order.
+func CreateServerActionActionValues() []CreateServerActionAction {
+	return []CreateServerActionAction{
+		CreateServerActionActionPowerOn,
+		CreateServerActionActionPowerOff,
+		CreateServerActionActionReboot,
+	}
 }
 func (e *CreateServerActionAction) UnmarshalJSON(data []byte) error {
 	var v string

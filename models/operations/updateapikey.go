@@ -25,9 +25,13 @@ func (u *UpdateAPIKeyRequest) GetUpdateAPIKey() components.UpdateAPIKey {
 	return u.UpdateAPIKey
 }
 
+type UpdateAPIKeyMeta struct {
+}
+
 // UpdateAPIKeyResponseBody - Success - Update name without rotating token
 type UpdateAPIKeyResponseBody struct {
 	Data *components.APIKey `json:"data,omitempty"`
+	Meta *UpdateAPIKeyMeta  `json:"meta,omitempty"`
 }
 
 func (u *UpdateAPIKeyResponseBody) GetData() *components.APIKey {
@@ -35,6 +39,13 @@ func (u *UpdateAPIKeyResponseBody) GetData() *components.APIKey {
 		return nil
 	}
 	return u.Data
+}
+
+func (u *UpdateAPIKeyResponseBody) GetMeta() *UpdateAPIKeyMeta {
+	if u == nil {
+		return nil
+	}
+	return u.Meta
 }
 
 type UpdateAPIKeyResponse struct {

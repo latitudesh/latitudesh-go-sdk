@@ -17,6 +17,13 @@ const (
 func (e PostTeamTeamsType) ToPointer() *PostTeamTeamsType {
 	return &e
 }
+
+// PostTeamTeamsTypeValues returns every known PostTeamTeamsType value in schema order.
+func PostTeamTeamsTypeValues() []PostTeamTeamsType {
+	return []PostTeamTeamsType{
+		PostTeamTeamsTypeTeams,
+	}
+}
 func (e *PostTeamTeamsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -40,6 +47,14 @@ const (
 
 func (e PostTeamCurrency) ToPointer() *PostTeamCurrency {
 	return &e
+}
+
+// PostTeamCurrencyValues returns every known PostTeamCurrency value in schema order.
+func PostTeamCurrencyValues() []PostTeamCurrency {
+	return []PostTeamCurrency{
+		PostTeamCurrencyUsd,
+		PostTeamCurrencyBrl,
+	}
 }
 func (e *PostTeamCurrency) UnmarshalJSON(data []byte) error {
 	var v string
@@ -132,15 +147,6 @@ func (p *PostTeamTeamsRequestBody) GetData() PostTeamTeamsData {
 }
 
 type PostTeamMeta struct {
-	// Create-only session token to authenticate follow-up requests against the new team
-	SessionToken *string `json:"session_token,omitempty"`
-}
-
-func (p *PostTeamMeta) GetSessionToken() *string {
-	if p == nil {
-		return nil
-	}
-	return p.SessionToken
 }
 
 // PostTeamResponseBody - Created

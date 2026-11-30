@@ -16,6 +16,13 @@ const (
 func (e IpmiSessionType) ToPointer() *IpmiSessionType {
 	return &e
 }
+
+// IpmiSessionTypeValues returns every known IpmiSessionType value in schema order.
+func IpmiSessionTypeValues() []IpmiSessionType {
+	return []IpmiSessionType{
+		IpmiSessionTypeIpmiSessions,
+	}
+}
 func (e *IpmiSessionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

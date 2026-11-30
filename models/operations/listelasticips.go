@@ -23,6 +23,17 @@ const (
 func (e FilterStatus) ToPointer() *FilterStatus {
 	return &e
 }
+
+// FilterStatusValues returns every known FilterStatus value in schema order.
+func FilterStatusValues() []FilterStatus {
+	return []FilterStatus{
+		FilterStatusConfiguring,
+		FilterStatusActive,
+		FilterStatusMoving,
+		FilterStatusReleasing,
+		FilterStatusError,
+	}
+}
 func (e *FilterStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

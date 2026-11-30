@@ -16,6 +16,13 @@ const (
 func (e UpdatePublicNetworkIPType) ToPointer() *UpdatePublicNetworkIPType {
 	return &e
 }
+
+// UpdatePublicNetworkIPTypeValues returns every known UpdatePublicNetworkIPType value in schema order.
+func UpdatePublicNetworkIPTypeValues() []UpdatePublicNetworkIPType {
+	return []UpdatePublicNetworkIPType{
+		UpdatePublicNetworkIPTypePublicNetworks,
+	}
+}
 func (e *UpdatePublicNetworkIPType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

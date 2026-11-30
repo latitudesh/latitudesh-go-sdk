@@ -17,6 +17,13 @@ const (
 func (e MountVolumeBlockStorageType) ToPointer() *MountVolumeBlockStorageType {
 	return &e
 }
+
+// MountVolumeBlockStorageTypeValues returns every known MountVolumeBlockStorageType value in schema order.
+func MountVolumeBlockStorageTypeValues() []MountVolumeBlockStorageType {
+	return []MountVolumeBlockStorageType{
+		MountVolumeBlockStorageTypeVolumes,
+	}
+}
 func (e *MountVolumeBlockStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

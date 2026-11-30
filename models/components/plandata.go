@@ -16,6 +16,13 @@ const (
 func (e PlanDataType) ToPointer() *PlanDataType {
 	return &e
 }
+
+// PlanDataTypeValues returns every known PlanDataType value in schema order.
+func PlanDataTypeValues() []PlanDataType {
+	return []PlanDataType{
+		PlanDataTypePlans,
+	}
+}
 func (e *PlanDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,16 @@ const (
 
 func (e PlanDataFeatures) ToPointer() *PlanDataFeatures {
 	return &e
+}
+
+// PlanDataFeaturesValues returns every known PlanDataFeatures value in schema order.
+func PlanDataFeaturesValues() []PlanDataFeatures {
+	return []PlanDataFeatures{
+		PlanDataFeaturesSSH,
+		PlanDataFeaturesRaid,
+		PlanDataFeaturesUserData,
+		PlanDataFeaturesSev,
+	}
 }
 func (e *PlanDataFeatures) UnmarshalJSON(data []byte) error {
 	var v string
@@ -118,6 +135,15 @@ const (
 
 func (e PlanDataAttributesType) ToPointer() *PlanDataAttributesType {
 	return &e
+}
+
+// PlanDataAttributesTypeValues returns every known PlanDataAttributesType value in schema order.
+func PlanDataAttributesTypeValues() []PlanDataAttributesType {
+	return []PlanDataAttributesType{
+		PlanDataAttributesTypeSsd,
+		PlanDataAttributesTypeHdd,
+		PlanDataAttributesTypeNvme,
+	}
 }
 func (e *PlanDataAttributesType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -302,6 +328,16 @@ const (
 
 func (e StockLevel) ToPointer() *StockLevel {
 	return &e
+}
+
+// StockLevelValues returns every known StockLevel value in schema order.
+func StockLevelValues() []StockLevel {
+	return []StockLevel{
+		StockLevelUnavailable,
+		StockLevelLow,
+		StockLevelMedium,
+		StockLevelHigh,
+	}
 }
 func (e *StockLevel) UnmarshalJSON(data []byte) error {
 	var v string

@@ -27,7 +27,7 @@ func (u *UpdateVirtualMachineRequest) GetVirtualMachineUpdatePayload() component
 
 type UpdateVirtualMachineResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// Success
+	// OK
 	VirtualMachine *components.VirtualMachine
 }
 

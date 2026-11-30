@@ -2,7 +2,7 @@
 
 package latitudeshgosdk
 
-// Generated from OpenAPI doc version 2023-06-01 and generator version 2.961.1
+// Generated from OpenAPI doc version 2023-06-01 and generator version 2.969.4
 
 import (
 	"context"
@@ -180,11 +180,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Latitudesh {
 	sdk := &Latitudesh{
-		SDKVersion: "1.21.5",
+		SDKVersion: "1.22.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 1.21.5 2.961.1 2023-06-01 github.com/latitudesh/latitudesh-go-sdk",
-			SDKVersion:        "1.21.5",
-			GenVersion:        "2.961.1",
+			UserAgent:         "speakeasy-sdk/go 1.22.0 2.969.4 2023-06-01 github.com/latitudesh/latitudesh-go-sdk",
+			SDKVersion:        "1.22.0",
+			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "2023-06-01",
 			ServerList:        ServerList,
 			ServerVariables: []map[string]string{

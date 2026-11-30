@@ -18,6 +18,13 @@ const (
 func (e UserType) ToPointer() *UserType {
 	return &e
 }
+
+// UserTypeValues returns every known UserType value in schema order.
+func UserTypeValues() []UserType {
+	return []UserType{
+		UserTypeUsers,
+	}
+}
 func (e *UserType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

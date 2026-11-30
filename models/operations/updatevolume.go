@@ -17,6 +17,13 @@ const (
 func (e UpdateVolumeBlockStorageType) ToPointer() *UpdateVolumeBlockStorageType {
 	return &e
 }
+
+// UpdateVolumeBlockStorageTypeValues returns every known UpdateVolumeBlockStorageType value in schema order.
+func UpdateVolumeBlockStorageTypeValues() []UpdateVolumeBlockStorageType {
+	return []UpdateVolumeBlockStorageType{
+		UpdateVolumeBlockStorageTypeVolumes,
+	}
+}
 func (e *UpdateVolumeBlockStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

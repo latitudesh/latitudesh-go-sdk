@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineNetworkAttachmentCreatePayloadType) ToPointer() *VirtualMachineNetworkAttachmentCreatePayloadType {
 	return &e
 }
+
+// VirtualMachineNetworkAttachmentCreatePayloadTypeValues returns every known VirtualMachineNetworkAttachmentCreatePayloadType value in schema order.
+func VirtualMachineNetworkAttachmentCreatePayloadTypeValues() []VirtualMachineNetworkAttachmentCreatePayloadType {
+	return []VirtualMachineNetworkAttachmentCreatePayloadType{
+		VirtualMachineNetworkAttachmentCreatePayloadTypeVirtualMachineNetworkAttachments,
+	}
+}
 func (e *VirtualMachineNetworkAttachmentCreatePayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

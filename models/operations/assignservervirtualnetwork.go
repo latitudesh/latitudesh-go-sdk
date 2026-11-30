@@ -17,6 +17,13 @@ const (
 func (e AssignServerVirtualNetworkPrivateNetworksType) ToPointer() *AssignServerVirtualNetworkPrivateNetworksType {
 	return &e
 }
+
+// AssignServerVirtualNetworkPrivateNetworksTypeValues returns every known AssignServerVirtualNetworkPrivateNetworksType value in schema order.
+func AssignServerVirtualNetworkPrivateNetworksTypeValues() []AssignServerVirtualNetworkPrivateNetworksType {
+	return []AssignServerVirtualNetworkPrivateNetworksType{
+		AssignServerVirtualNetworkPrivateNetworksTypeVirtualNetworkAssignment,
+	}
+}
 func (e *AssignServerVirtualNetworkPrivateNetworksType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

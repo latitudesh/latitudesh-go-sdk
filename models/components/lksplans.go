@@ -19,6 +19,13 @@ const (
 func (e LksPlansType) ToPointer() *LksPlansType {
 	return &e
 }
+
+// LksPlansTypeValues returns every known LksPlansType value in schema order.
+func LksPlansTypeValues() []LksPlansType {
+	return []LksPlansType{
+		LksPlansTypeLksPlans,
+	}
+}
 func (e *LksPlansType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -315,6 +322,16 @@ const (
 
 func (e LksPlansStockLevel) ToPointer() *LksPlansStockLevel {
 	return &e
+}
+
+// LksPlansStockLevelValues returns every known LksPlansStockLevel value in schema order.
+func LksPlansStockLevelValues() []LksPlansStockLevel {
+	return []LksPlansStockLevel{
+		LksPlansStockLevelUnavailable,
+		LksPlansStockLevelLow,
+		LksPlansStockLevelMedium,
+		LksPlansStockLevelHigh,
+	}
 }
 func (e *LksPlansStockLevel) UnmarshalJSON(data []byte) error {
 	var v string

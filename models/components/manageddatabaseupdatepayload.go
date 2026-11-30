@@ -16,6 +16,13 @@ const (
 func (e ManagedDatabaseUpdatePayloadType) ToPointer() *ManagedDatabaseUpdatePayloadType {
 	return &e
 }
+
+// ManagedDatabaseUpdatePayloadTypeValues returns every known ManagedDatabaseUpdatePayloadType value in schema order.
+func ManagedDatabaseUpdatePayloadTypeValues() []ManagedDatabaseUpdatePayloadType {
+	return []ManagedDatabaseUpdatePayloadType{
+		ManagedDatabaseUpdatePayloadTypeManagedDatabases,
+	}
+}
 func (e *ManagedDatabaseUpdatePayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

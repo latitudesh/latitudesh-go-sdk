@@ -17,6 +17,13 @@ const (
 func (e VirtualMachinePlansType) ToPointer() *VirtualMachinePlansType {
 	return &e
 }
+
+// VirtualMachinePlansTypeValues returns every known VirtualMachinePlansType value in schema order.
+func VirtualMachinePlansTypeValues() []VirtualMachinePlansType {
+	return []VirtualMachinePlansType{
+		VirtualMachinePlansTypeVirtualMachinePlans,
+	}
+}
 func (e *VirtualMachinePlansType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -92,6 +99,13 @@ const (
 
 func (e VirtualMachinePlansUnit) ToPointer() *VirtualMachinePlansUnit {
 	return &e
+}
+
+// VirtualMachinePlansUnitValues returns every known VirtualMachinePlansUnit value in schema order.
+func VirtualMachinePlansUnitValues() []VirtualMachinePlansUnit {
+	return []VirtualMachinePlansUnit{
+		VirtualMachinePlansUnitGib,
+	}
 }
 func (e *VirtualMachinePlansUnit) UnmarshalJSON(data []byte) error {
 	var v string
@@ -274,6 +288,16 @@ const (
 func (e VirtualMachinePlansDataStockLevel) ToPointer() *VirtualMachinePlansDataStockLevel {
 	return &e
 }
+
+// VirtualMachinePlansDataStockLevelValues returns every known VirtualMachinePlansDataStockLevel value in schema order.
+func VirtualMachinePlansDataStockLevelValues() []VirtualMachinePlansDataStockLevel {
+	return []VirtualMachinePlansDataStockLevel{
+		VirtualMachinePlansDataStockLevelLow,
+		VirtualMachinePlansDataStockLevelUnavailable,
+		VirtualMachinePlansDataStockLevelMedium,
+		VirtualMachinePlansDataStockLevelHigh,
+	}
+}
 func (e *VirtualMachinePlansDataStockLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -295,8 +319,7 @@ func (e *VirtualMachinePlansDataStockLevel) UnmarshalJSON(data []byte) error {
 }
 
 type VirtualMachinePlansRegions struct {
-	Name      *string  `json:"name,omitempty"`
-	Available []string `json:"available,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// Prices keyed by ISO 4217 currency code (e.g. USD, BRL).
 	Pricing   map[string]VirtualMachinePlansPricing `json:"pricing,omitempty"`
 	Locations *VirtualMachinePlansLocations         `json:"locations,omitempty"`
@@ -309,13 +332,6 @@ func (v *VirtualMachinePlansRegions) GetName() *string {
 		return nil
 	}
 	return v.Name
-}
-
-func (v *VirtualMachinePlansRegions) GetAvailable() []string {
-	if v == nil {
-		return nil
-	}
-	return v.Available
 }
 
 func (v *VirtualMachinePlansRegions) GetPricing() map[string]VirtualMachinePlansPricing {
@@ -351,6 +367,16 @@ const (
 
 func (e VirtualMachinePlansStockLevel) ToPointer() *VirtualMachinePlansStockLevel {
 	return &e
+}
+
+// VirtualMachinePlansStockLevelValues returns every known VirtualMachinePlansStockLevel value in schema order.
+func VirtualMachinePlansStockLevelValues() []VirtualMachinePlansStockLevel {
+	return []VirtualMachinePlansStockLevel{
+		VirtualMachinePlansStockLevelLow,
+		VirtualMachinePlansStockLevelUnavailable,
+		VirtualMachinePlansStockLevelMedium,
+		VirtualMachinePlansStockLevelHigh,
+	}
 }
 func (e *VirtualMachinePlansStockLevel) UnmarshalJSON(data []byte) error {
 	var v string

@@ -16,6 +16,13 @@ const (
 func (e StoragePlanDataType) ToPointer() *StoragePlanDataType {
 	return &e
 }
+
+// StoragePlanDataTypeValues returns every known StoragePlanDataType value in schema order.
+func StoragePlanDataTypeValues() []StoragePlanDataType {
+	return []StoragePlanDataType{
+		StoragePlanDataTypeStoragePlans,
+	}
+}
 func (e *StoragePlanDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -32,6 +39,7 @@ func (e *StoragePlanDataType) UnmarshalJSON(data []byte) error {
 
 type StoragePlanDataPricing struct {
 	Month *float64 `json:"month,omitempty"`
+	Year  *float64 `json:"year,omitempty"`
 }
 
 func (s *StoragePlanDataPricing) GetMonth() *float64 {
@@ -39,6 +47,13 @@ func (s *StoragePlanDataPricing) GetMonth() *float64 {
 		return nil
 	}
 	return s.Month
+}
+
+func (s *StoragePlanDataPricing) GetYear() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.Year
 }
 
 type StoragePlanDataRegions struct {

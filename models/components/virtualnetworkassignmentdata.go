@@ -16,6 +16,13 @@ const (
 func (e VirtualNetworkAssignmentDataType) ToPointer() *VirtualNetworkAssignmentDataType {
 	return &e
 }
+
+// VirtualNetworkAssignmentDataTypeValues returns every known VirtualNetworkAssignmentDataType value in schema order.
+func VirtualNetworkAssignmentDataTypeValues() []VirtualNetworkAssignmentDataType {
+	return []VirtualNetworkAssignmentDataType{
+		VirtualNetworkAssignmentDataTypeVirtualNetworkAssignment,
+	}
+}
 func (e *VirtualNetworkAssignmentDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -79,6 +86,7 @@ type VirtualNetworkAssignmentDataAttributes struct {
 	Description      *string                             `json:"description,omitempty"`
 	Status           *string                             `json:"status,omitempty"`
 	Server           *VirtualNetworkAssignmentDataServer `json:"server,omitempty"`
+	ServerID         *string                             `json:"server_id,omitempty"`
 }
 
 func (v *VirtualNetworkAssignmentDataAttributes) GetVirtualNetworkID() *string {
@@ -114,6 +122,13 @@ func (v *VirtualNetworkAssignmentDataAttributes) GetServer() *VirtualNetworkAssi
 		return nil
 	}
 	return v.Server
+}
+
+func (v *VirtualNetworkAssignmentDataAttributes) GetServerID() *string {
+	if v == nil {
+		return nil
+	}
+	return v.ServerID
 }
 
 type VirtualNetworkAssignmentData struct {

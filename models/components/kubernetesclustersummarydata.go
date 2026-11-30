@@ -26,6 +26,19 @@ func (e Phase) ToPointer() *Phase {
 	return &e
 }
 
+// PhaseValues returns every known Phase value in schema order.
+func PhaseValues() []Phase {
+	return []Phase{
+		PhasePending,
+		PhaseProvisioning,
+		PhaseProvisioned,
+		PhaseUpgrading,
+		PhaseDeleting,
+		PhaseFailed,
+		PhaseUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Phase) IsExact() bool {
 	if e != nil {
@@ -48,6 +61,15 @@ const (
 
 func (e Name) ToPointer() *Name {
 	return &e
+}
+
+// NameValues returns every known Name value in schema order.
+func NameValues() []Name {
+	return []Name{
+		NameInfrastructure,
+		NameControlPlane,
+		NameWorkers,
+	}
 }
 func (e *Name) UnmarshalJSON(data []byte) error {
 	var v string
@@ -78,6 +100,15 @@ const (
 
 func (e KubernetesClusterSummaryDataStatus) ToPointer() *KubernetesClusterSummaryDataStatus {
 	return &e
+}
+
+// KubernetesClusterSummaryDataStatusValues returns every known KubernetesClusterSummaryDataStatus value in schema order.
+func KubernetesClusterSummaryDataStatusValues() []KubernetesClusterSummaryDataStatus {
+	return []KubernetesClusterSummaryDataStatus{
+		KubernetesClusterSummaryDataStatusPending,
+		KubernetesClusterSummaryDataStatusInProgress,
+		KubernetesClusterSummaryDataStatusCompleted,
+	}
 }
 func (e *KubernetesClusterSummaryDataStatus) UnmarshalJSON(data []byte) error {
 	var v string

@@ -16,6 +16,13 @@ const (
 func (e SandboxDataType) ToPointer() *SandboxDataType {
 	return &e
 }
+
+// SandboxDataTypeValues returns every known SandboxDataType value in schema order.
+func SandboxDataTypeValues() []SandboxDataType {
+	return []SandboxDataType{
+		SandboxDataTypeSandboxes,
+	}
+}
 func (e *SandboxDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

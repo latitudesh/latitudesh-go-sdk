@@ -16,6 +16,13 @@ const (
 func (e CreateKubernetesClusterType) ToPointer() *CreateKubernetesClusterType {
 	return &e
 }
+
+// CreateKubernetesClusterTypeValues returns every known CreateKubernetesClusterType value in schema order.
+func CreateKubernetesClusterTypeValues() []CreateKubernetesClusterType {
+	return []CreateKubernetesClusterType{
+		CreateKubernetesClusterTypeKubernetesClusters,
+	}
+}
 func (e *CreateKubernetesClusterType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,7 +50,7 @@ type CreateKubernetesClusterAttributes struct {
 	SSHKeys []string `json:"ssh_keys,omitempty"`
 	// The machine plan for worker nodes. Defaults to the control plane plan if not specified.
 	WorkerPlan *string `json:"worker_plan,omitempty"`
-	// The Kubernetes version to install. Defaults to v1.34.3+rke2r1.
+	// The Kubernetes version to install. Defaults to the latest available version.
 	KubernetesVersion *string `json:"kubernetes_version,omitempty"`
 	// Number of control plane nodes. Defaults to 1.
 	ControlPlaneCount *int64 `json:"control_plane_count,omitempty"`
@@ -51,6 +58,8 @@ type CreateKubernetesClusterAttributes struct {
 	WorkerCount *int64 `json:"worker_count,omitempty"`
 	// The operating system for the nodes. Defaults to ubuntu_24_04_x64_lts.
 	OperatingSystem *string `json:"operating_system,omitempty"`
+	// Operating system slug override for worker nodes. Falls back to operating_system, then to the worker plan default (auto-resolves to ubuntu24_ml_in_a_box for GPU plans).
+	WorkerOperatingSystem *string `json:"worker_operating_system,omitempty"`
 }
 
 func (c *CreateKubernetesClusterAttributes) GetName() *string {
@@ -121,6 +130,13 @@ func (c *CreateKubernetesClusterAttributes) GetOperatingSystem() *string {
 		return nil
 	}
 	return c.OperatingSystem
+}
+
+func (c *CreateKubernetesClusterAttributes) GetWorkerOperatingSystem() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkerOperatingSystem
 }
 
 type CreateKubernetesClusterData struct {

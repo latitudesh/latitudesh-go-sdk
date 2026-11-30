@@ -18,6 +18,13 @@ const (
 func (e VirtualMachinePayloadType) ToPointer() *VirtualMachinePayloadType {
 	return &e
 }
+
+// VirtualMachinePayloadTypeValues returns every known VirtualMachinePayloadType value in schema order.
+func VirtualMachinePayloadTypeValues() []VirtualMachinePayloadType {
+	return []VirtualMachinePayloadType{
+		VirtualMachinePayloadTypeVirtualMachines,
+	}
+}
 func (e *VirtualMachinePayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,15 @@ const (
 
 func (e VirtualMachinePayloadBilling) ToPointer() *VirtualMachinePayloadBilling {
 	return &e
+}
+
+// VirtualMachinePayloadBillingValues returns every known VirtualMachinePayloadBilling value in schema order.
+func VirtualMachinePayloadBillingValues() []VirtualMachinePayloadBilling {
+	return []VirtualMachinePayloadBilling{
+		VirtualMachinePayloadBillingHourly,
+		VirtualMachinePayloadBillingMonthly,
+		VirtualMachinePayloadBillingYearly,
+	}
 }
 func (e *VirtualMachinePayloadBilling) UnmarshalJSON(data []byte) error {
 	var v string
@@ -138,7 +154,8 @@ type VirtualMachinePayloadAttributes struct {
 	// Billing cycle for the VM. The supported set is validated per-project (on_demand vs reserved). Defaults to the project's default billing when omitted.
 	Billing *VirtualMachinePayloadBilling `json:"billing,omitempty"`
 	// The plan ID or Slug for the Virtual Machine
-	Plan    *string  `json:"plan,omitempty"`
+	Plan *string `json:"plan,omitempty"`
+	// IDs of the SSH keys to authorize on the VM. When SSH keys are sent the VM gets no password.
 	SSHKeys []string `json:"ssh_keys,omitempty"`
 	Project *string  `default:"my-project" json:"project"`
 	// The operating system slug for the Virtual Machine. If not specified, defaults to ubuntu_24_04_x64_lts for CPU plans or ubuntu24_ml_in_a_box for GPU plans.

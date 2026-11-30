@@ -3,6 +3,7 @@
 package operations
 
 import (
+	"github.com/latitudesh/latitudesh-go-sdk/internal/utils"
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
@@ -15,10 +16,21 @@ type GetSSHKeysRequest struct {
 	FilterTags *string `queryParam:"style=form,explode=true,name=filter[tags]"`
 	// Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
 	StatsTotal *string `queryParam:"style=form,explode=true,name=stats[total]"`
-	// Page number for pagination
-	PageNumber *int64 `queryParam:"style=form,explode=true,name=page[number]"`
-	// Number of items per page
-	PageSize *int64 `queryParam:"style=form,explode=true,name=page[size]"`
+	// Page number to return (starts at 1)
+	PageNumber *int64 `default:"1" queryParam:"style=form,explode=true,name=page[number]"`
+	// Number of items to return per page
+	PageSize *int64 `default:"20" queryParam:"style=form,explode=true,name=page[size]"`
+}
+
+func (g GetSSHKeysRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GetSSHKeysRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GetSSHKeysRequest) GetFilterProject() *string {
@@ -67,6 +79,8 @@ type GetSSHKeysResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Success
 	SSHKeys *components.SSHKeys
+
+	Next func() (*GetSSHKeysResponse, error)
 }
 
 func (g *GetSSHKeysResponse) GetHTTPMeta() components.HTTPMetadata {

@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineBackupPayloadType) ToPointer() *VirtualMachineBackupPayloadType {
 	return &e
 }
+
+// VirtualMachineBackupPayloadTypeValues returns every known VirtualMachineBackupPayloadType value in schema order.
+func VirtualMachineBackupPayloadTypeValues() []VirtualMachineBackupPayloadType {
+	return []VirtualMachineBackupPayloadType{
+		VirtualMachineBackupPayloadTypeVirtualMachineBackups,
+	}
+}
 func (e *VirtualMachineBackupPayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

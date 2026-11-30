@@ -18,6 +18,13 @@ const (
 func (e ObjectStorageDataType) ToPointer() *ObjectStorageDataType {
 	return &e
 }
+
+// ObjectStorageDataTypeValues returns every known ObjectStorageDataType value in schema order.
+func ObjectStorageDataTypeValues() []ObjectStorageDataType {
+	return []ObjectStorageDataType{
+		ObjectStorageDataTypeObjectStorages,
+	}
+}
 func (e *ObjectStorageDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,14 @@ const (
 
 func (e StorageClass) ToPointer() *StorageClass {
 	return &e
+}
+
+// StorageClassValues returns every known StorageClass value in schema order.
+func StorageClassValues() []StorageClass {
+	return []StorageClass{
+		StorageClassStandard,
+		StorageClassHighPerformance,
+	}
 }
 func (e *StorageClass) UnmarshalJSON(data []byte) error {
 	var v string
@@ -71,6 +86,15 @@ const (
 func (e RetentionMode) ToPointer() *RetentionMode {
 	return &e
 }
+
+// RetentionModeValues returns every known RetentionMode value in schema order.
+func RetentionModeValues() []RetentionMode {
+	return []RetentionMode{
+		RetentionModeNone,
+		RetentionModeCompliance,
+		RetentionModeGovernance,
+	}
+}
 func (e *RetentionMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -89,6 +113,41 @@ func (e *RetentionMode) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type ObjectStorageDataSite struct {
+	ID       *string `json:"id,omitempty"`
+	Name     *string `json:"name,omitempty"`
+	Slug     *string `json:"slug,omitempty"`
+	Facility *string `json:"facility,omitempty"`
+}
+
+func (o *ObjectStorageDataSite) GetID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.ID
+}
+
+func (o *ObjectStorageDataSite) GetName() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Name
+}
+
+func (o *ObjectStorageDataSite) GetSlug() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Slug
+}
+
+func (o *ObjectStorageDataSite) GetFacility() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Facility
+}
+
 // ObjectStorageDataRegion - Region information where the object storage is located
 type ObjectStorageDataRegion struct {
 	// Region identifier
@@ -96,7 +155,8 @@ type ObjectStorageDataRegion struct {
 	// City identifier
 	City *string `json:"city,omitempty"`
 	// Country name
-	Country *string `json:"country,omitempty"`
+	Country *string                `json:"country,omitempty"`
+	Site    *ObjectStorageDataSite `json:"site,omitempty"`
 }
 
 func (o *ObjectStorageDataRegion) GetID() *string {
@@ -120,6 +180,13 @@ func (o *ObjectStorageDataRegion) GetCountry() *string {
 	return o.Country
 }
 
+func (o *ObjectStorageDataRegion) GetSite() *ObjectStorageDataSite {
+	if o == nil {
+		return nil
+	}
+	return o.Site
+}
+
 // ObjectStorageDataCredentials - S3 access credentials. Only included when `extra_fields[object_storages]=credentials` is requested and the requesting user is the bucket's creator.
 type ObjectStorageDataCredentials struct {
 	// S3 access key for authentication
@@ -131,6 +198,37 @@ func (o *ObjectStorageDataCredentials) GetAccessKey() *string {
 		return nil
 	}
 	return o.AccessKey
+}
+
+// BucketLogging - Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.
+type BucketLogging struct {
+	// Bucket that receives the access logs.
+	StorageID *string `json:"storage_id,omitempty"`
+	// Prefix for the log objects.
+	Prefix *string `json:"prefix,omitempty"`
+	// Format of the log object keys: `SIMPLE_PREFIX`, `PARTITIONED_PREFIX_EVENT_TIME` or `PARTITIONED_PREFIX_DELIVERY_TIME`.
+	KeyFormat *string `json:"key_format,omitempty"`
+}
+
+func (b *BucketLogging) GetStorageID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.StorageID
+}
+
+func (b *BucketLogging) GetPrefix() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Prefix
+}
+
+func (b *BucketLogging) GetKeyFormat() *string {
+	if b == nil {
+		return nil
+	}
+	return b.KeyFormat
 }
 
 type ObjectStorageDataAttributes struct {
@@ -162,6 +260,8 @@ type ObjectStorageDataAttributes struct {
 	Credentials *ObjectStorageDataCredentials `json:"credentials,omitempty"`
 	Project     *ProjectInclude               `json:"project,omitempty"`
 	Team        *TeamInclude                  `json:"team,omitempty"`
+	// Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.
+	BucketLogging *BucketLogging `json:"bucket_logging,omitempty"`
 }
 
 func (o ObjectStorageDataAttributes) MarshalJSON() ([]byte, error) {
@@ -278,6 +378,13 @@ func (o *ObjectStorageDataAttributes) GetTeam() *TeamInclude {
 		return nil
 	}
 	return o.Team
+}
+
+func (o *ObjectStorageDataAttributes) GetBucketLogging() *BucketLogging {
+	if o == nil {
+		return nil
+	}
+	return o.BucketLogging
 }
 
 type ObjectStorageData struct {

@@ -17,6 +17,13 @@ const (
 func (e CreateVirtualNetworkPrivateNetworksType) ToPointer() *CreateVirtualNetworkPrivateNetworksType {
 	return &e
 }
+
+// CreateVirtualNetworkPrivateNetworksTypeValues returns every known CreateVirtualNetworkPrivateNetworksType value in schema order.
+func CreateVirtualNetworkPrivateNetworksTypeValues() []CreateVirtualNetworkPrivateNetworksType {
+	return []CreateVirtualNetworkPrivateNetworksType{
+		CreateVirtualNetworkPrivateNetworksTypeVirtualNetwork,
+	}
+}
 func (e *CreateVirtualNetworkPrivateNetworksType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -65,6 +72,38 @@ const (
 
 func (e CreateVirtualNetworkPrivateNetworksSite) ToPointer() *CreateVirtualNetworkPrivateNetworksSite {
 	return &e
+}
+
+// CreateVirtualNetworkPrivateNetworksSiteValues returns every known CreateVirtualNetworkPrivateNetworksSite value in schema order.
+func CreateVirtualNetworkPrivateNetworksSiteValues() []CreateVirtualNetworkPrivateNetworksSite {
+	return []CreateVirtualNetworkPrivateNetworksSite{
+		CreateVirtualNetworkPrivateNetworksSiteAms,
+		CreateVirtualNetworkPrivateNetworksSiteAsh,
+		CreateVirtualNetworkPrivateNetworksSiteAsh2,
+		CreateVirtualNetworkPrivateNetworksSiteBgt,
+		CreateVirtualNetworkPrivateNetworksSiteBue,
+		CreateVirtualNetworkPrivateNetworksSiteChi,
+		CreateVirtualNetworkPrivateNetworksSiteDal,
+		CreateVirtualNetworkPrivateNetworksSiteFra,
+		CreateVirtualNetworkPrivateNetworksSiteFra2,
+		CreateVirtualNetworkPrivateNetworksSiteLax,
+		CreateVirtualNetworkPrivateNetworksSiteLax2,
+		CreateVirtualNetworkPrivateNetworksSiteLon,
+		CreateVirtualNetworkPrivateNetworksSiteLon2,
+		CreateVirtualNetworkPrivateNetworksSiteMex2,
+		CreateVirtualNetworkPrivateNetworksSiteMia2,
+		CreateVirtualNetworkPrivateNetworksSiteNyc,
+		CreateVirtualNetworkPrivateNetworksSiteSan3,
+		CreateVirtualNetworkPrivateNetworksSiteSao,
+		CreateVirtualNetworkPrivateNetworksSiteSao2,
+		CreateVirtualNetworkPrivateNetworksSiteSgp,
+		CreateVirtualNetworkPrivateNetworksSiteSjc2,
+		CreateVirtualNetworkPrivateNetworksSiteSyd,
+		CreateVirtualNetworkPrivateNetworksSiteSyd2,
+		CreateVirtualNetworkPrivateNetworksSiteTor,
+		CreateVirtualNetworkPrivateNetworksSiteTyo3,
+		CreateVirtualNetworkPrivateNetworksSiteTyo4,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

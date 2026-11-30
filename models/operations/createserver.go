@@ -17,6 +17,13 @@ const (
 func (e CreateServerServersType) ToPointer() *CreateServerServersType {
 	return &e
 }
+
+// CreateServerServersTypeValues returns every known CreateServerServersType value in schema order.
+func CreateServerServersTypeValues() []CreateServerServersType {
+	return []CreateServerServersType{
+		CreateServerServersTypeServers,
+	}
+}
 func (e *CreateServerServersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -56,6 +63,29 @@ const (
 
 func (e CreateServerPlan) ToPointer() *CreateServerPlan {
 	return &e
+}
+
+// CreateServerPlanValues returns every known CreateServerPlan value in schema order.
+func CreateServerPlanValues() []CreateServerPlan {
+	return []CreateServerPlan{
+		CreateServerPlanC3LargeX86,
+		CreateServerPlanC3SmallX86,
+		CreateServerPlanC4MetalLarge,
+		CreateServerPlanF4MetalLarge,
+		CreateServerPlanF4MetalMedium,
+		CreateServerPlanF4MetalSmall,
+		CreateServerPlanG3H100Small,
+		CreateServerPlanG4B300Large,
+		CreateServerPlanG4Rtx6kproLarge,
+		CreateServerPlanM3LargeX86,
+		CreateServerPlanM4MetalLarge,
+		CreateServerPlanM4MetalMedium,
+		CreateServerPlanM4MetalSmall,
+		CreateServerPlanM4MetalXlarge,
+		CreateServerPlanRs4MetalLarge,
+		CreateServerPlanRs4MetalXlarge,
+		CreateServerPlanS3LargeX86,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -105,6 +135,38 @@ func (e CreateServerSite) ToPointer() *CreateServerSite {
 	return &e
 }
 
+// CreateServerSiteValues returns every known CreateServerSite value in schema order.
+func CreateServerSiteValues() []CreateServerSite {
+	return []CreateServerSite{
+		CreateServerSiteAms,
+		CreateServerSiteAsh,
+		CreateServerSiteAsh2,
+		CreateServerSiteBgt,
+		CreateServerSiteBue,
+		CreateServerSiteChi,
+		CreateServerSiteDal,
+		CreateServerSiteFra,
+		CreateServerSiteFra2,
+		CreateServerSiteLax,
+		CreateServerSiteLax2,
+		CreateServerSiteLon,
+		CreateServerSiteLon2,
+		CreateServerSiteMex2,
+		CreateServerSiteMia2,
+		CreateServerSiteNyc,
+		CreateServerSiteSan3,
+		CreateServerSiteSao,
+		CreateServerSiteSao2,
+		CreateServerSiteSgp,
+		CreateServerSiteSjc2,
+		CreateServerSiteSyd,
+		CreateServerSiteSyd2,
+		CreateServerSiteTor,
+		CreateServerSiteTyo3,
+		CreateServerSiteTyo4,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateServerSite) IsExact() bool {
 	if e != nil {
@@ -145,6 +207,31 @@ func (e CreateServerOperatingSystem) ToPointer() *CreateServerOperatingSystem {
 	return &e
 }
 
+// CreateServerOperatingSystemValues returns every known CreateServerOperatingSystem value in schema order.
+func CreateServerOperatingSystemValues() []CreateServerOperatingSystem {
+	return []CreateServerOperatingSystem{
+		CreateServerOperatingSystemAlmalinux10,
+		CreateServerOperatingSystemAlmalinux9,
+		CreateServerOperatingSystemCentos9Stream,
+		CreateServerOperatingSystemDebian12,
+		CreateServerOperatingSystemDebian13,
+		CreateServerOperatingSystemFedora44,
+		CreateServerOperatingSystemIpxe,
+		CreateServerOperatingSystemOpensuse15,
+		CreateServerOperatingSystemOraclelinux10,
+		CreateServerOperatingSystemOraclelinux9,
+		CreateServerOperatingSystemProxmox9,
+		CreateServerOperatingSystemProxmoxBackupServer4,
+		CreateServerOperatingSystemRocky10,
+		CreateServerOperatingSystemRocky9,
+		CreateServerOperatingSystemUbuntu24MlInABox,
+		CreateServerOperatingSystemUbuntu24MlInABoxSxm,
+		CreateServerOperatingSystemUbuntu26MlInABox,
+		CreateServerOperatingSystemUbuntu2404X64Lts,
+		CreateServerOperatingSystemUbuntu2604X64Lts,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateServerOperatingSystem) IsExact() bool {
 	if e != nil {
@@ -167,6 +254,15 @@ const (
 
 func (e CreateServerRaid) ToPointer() *CreateServerRaid {
 	return &e
+}
+
+// CreateServerRaidValues returns every known CreateServerRaid value in schema order.
+func CreateServerRaidValues() []CreateServerRaid {
+	return []CreateServerRaid{
+		CreateServerRaidRaid0,
+		CreateServerRaidRaid1,
+		CreateServerRaidRaid10,
+	}
 }
 func (e *CreateServerRaid) UnmarshalJSON(data []byte) error {
 	var v string
@@ -197,6 +293,15 @@ const (
 func (e CreateServerServersRole) ToPointer() *CreateServerServersRole {
 	return &e
 }
+
+// CreateServerServersRoleValues returns every known CreateServerServersRole value in schema order.
+func CreateServerServersRoleValues() []CreateServerServersRole {
+	return []CreateServerServersRole{
+		CreateServerServersRoleOs,
+		CreateServerServersRoleStorage,
+		CreateServerServersRoleRaw,
+	}
+}
 func (e *CreateServerServersRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -226,6 +331,15 @@ const (
 func (e CreateServerRaidLevel) ToPointer() *CreateServerRaidLevel {
 	return &e
 }
+
+// CreateServerRaidLevelValues returns every known CreateServerRaidLevel value in schema order.
+func CreateServerRaidLevelValues() []CreateServerRaidLevel {
+	return []CreateServerRaidLevel{
+		CreateServerRaidLevelRaid0,
+		CreateServerRaidLevelRaid1,
+		CreateServerRaidLevelRaid10,
+	}
+}
 func (e *CreateServerRaidLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -244,37 +358,11 @@ func (e *CreateServerRaidLevel) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type CreateServerFilesystem string
-
-const (
-	CreateServerFilesystemExt4 CreateServerFilesystem = "ext4"
-	CreateServerFilesystemXfs  CreateServerFilesystem = "xfs"
-)
-
-func (e CreateServerFilesystem) ToPointer() *CreateServerFilesystem {
-	return &e
-}
-func (e *CreateServerFilesystem) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "ext4":
-		fallthrough
-	case "xfs":
-		*e = CreateServerFilesystem(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreateServerFilesystem: %v", v)
-	}
-}
-
 type CreateServerDiskLayout struct {
 	Count      int64                   `json:"count"`
 	Role       CreateServerServersRole `json:"role"`
 	RaidLevel  *CreateServerRaidLevel  `json:"raid_level,omitempty"`
-	Filesystem *CreateServerFilesystem `json:"filesystem,omitempty"`
+	Filesystem *string                 `json:"filesystem,omitempty"`
 	MountPoint *string                 `json:"mount_point,omitempty"`
 }
 
@@ -299,7 +387,7 @@ func (c *CreateServerDiskLayout) GetRaidLevel() *CreateServerRaidLevel {
 	return c.RaidLevel
 }
 
-func (c *CreateServerDiskLayout) GetFilesystem() *CreateServerFilesystem {
+func (c *CreateServerDiskLayout) GetFilesystem() *string {
 	if c == nil {
 		return nil
 	}
@@ -324,6 +412,15 @@ const (
 
 func (e CreateServerBilling) ToPointer() *CreateServerBilling {
 	return &e
+}
+
+// CreateServerBillingValues returns every known CreateServerBilling value in schema order.
+func CreateServerBillingValues() []CreateServerBilling {
+	return []CreateServerBilling{
+		CreateServerBillingHourly,
+		CreateServerBillingMonthly,
+		CreateServerBillingYearly,
+	}
 }
 func (e *CreateServerBilling) UnmarshalJSON(data []byte) error {
 	var v string
@@ -359,9 +456,10 @@ type CreateServerServersAttributes struct {
 	// User data ID to set on the server. This is a custom script that will run after the deploy
 	UserData *string `json:"user_data,omitempty"`
 	// RAID mode for the server. Set to 'raid-0' for RAID 0, 'raid-1' for RAID 1, 'raid-10' for RAID 10 on the data disks (only at locations with the `raid_ten` feature), or omit/null for no RAID configuration
-	Raid       *CreateServerRaid        `json:"raid,omitempty"`
+	Raid *CreateServerRaid `json:"raid,omitempty"`
+	// Per-group disk layout. Mutually exclusive with `raid`.
 	DiskLayout []CreateServerDiskLayout `json:"disk_layout,omitempty"`
-	// URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when iPXE is selected as operating system.
+	// URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when iPXE is selected as operating system. Scripts may include the placeholders `{{ PUBLIC_IP }}`, `{{ PUBLIC_GW }}` and `{{ NETMASK }}`, which are rendered with the assigned server values.
 	Ipxe *string `json:"ipxe,omitempty"`
 	// **Preview.** Available to teams with public networks enabled. Set to true to deploy the server attached to the given public_network_id. Requires public_network_id; only public-network-capable stock is selected.
 	PublicNetwork *bool `json:"public_network,omitempty"`

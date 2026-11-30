@@ -17,6 +17,13 @@ const (
 func (e UpdateFilesystemFilesystemStorageType) ToPointer() *UpdateFilesystemFilesystemStorageType {
 	return &e
 }
+
+// UpdateFilesystemFilesystemStorageTypeValues returns every known UpdateFilesystemFilesystemStorageType value in schema order.
+func UpdateFilesystemFilesystemStorageTypeValues() []UpdateFilesystemFilesystemStorageType {
+	return []UpdateFilesystemFilesystemStorageType{
+		UpdateFilesystemFilesystemStorageTypeFilesystems,
+	}
+}
 func (e *UpdateFilesystemFilesystemStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -32,7 +39,7 @@ func (e *UpdateFilesystemFilesystemStorageType) UnmarshalJSON(data []byte) error
 }
 
 type UpdateFilesystemFilesystemStorageAttributes struct {
-	// Size in GB (not required, default is 1500)
+	// New size in GB. Filesystems can only grow.
 	SizeInGb int64 `json:"size_in_gb"`
 }
 

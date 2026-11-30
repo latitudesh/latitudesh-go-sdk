@@ -16,6 +16,13 @@ const (
 func (e ServerScheduleDeletionType) ToPointer() *ServerScheduleDeletionType {
 	return &e
 }
+
+// ServerScheduleDeletionTypeValues returns every known ServerScheduleDeletionType value in schema order.
+func ServerScheduleDeletionTypeValues() []ServerScheduleDeletionType {
+	return []ServerScheduleDeletionType{
+		ServerScheduleDeletionTypeScheduleDeletion,
+	}
+}
 func (e *ServerScheduleDeletionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -76,8 +83,12 @@ func (s *ServerScheduleDeletionData) GetAttributes() *ServerScheduleDeletionAttr
 	return s.Attributes
 }
 
+type ServerScheduleDeletionMeta struct {
+}
+
 type ServerScheduleDeletion struct {
 	Data *ServerScheduleDeletionData `json:"data,omitempty"`
+	Meta *ServerScheduleDeletionMeta `json:"meta,omitempty"`
 }
 
 func (s *ServerScheduleDeletion) GetData() *ServerScheduleDeletionData {
@@ -85,4 +96,11 @@ func (s *ServerScheduleDeletion) GetData() *ServerScheduleDeletionData {
 		return nil
 	}
 	return s.Data
+}
+
+func (s *ServerScheduleDeletion) GetMeta() *ServerScheduleDeletionMeta {
+	if s == nil {
+		return nil
+	}
+	return s.Meta
 }

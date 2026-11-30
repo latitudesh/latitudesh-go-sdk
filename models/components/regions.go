@@ -16,6 +16,13 @@ const (
 func (e RegionsType) ToPointer() *RegionsType {
 	return &e
 }
+
+// RegionsTypeValues returns every known RegionsType value in schema order.
+func RegionsTypeValues() []RegionsType {
+	return []RegionsType{
+		RegionsTypeRegions,
+	}
+}
 func (e *RegionsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

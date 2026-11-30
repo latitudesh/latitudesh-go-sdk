@@ -16,6 +16,13 @@ const (
 func (e FilesystemAttachmentDataType) ToPointer() *FilesystemAttachmentDataType {
 	return &e
 }
+
+// FilesystemAttachmentDataTypeValues returns every known FilesystemAttachmentDataType value in schema order.
+func FilesystemAttachmentDataTypeValues() []FilesystemAttachmentDataType {
+	return []FilesystemAttachmentDataType{
+		FilesystemAttachmentDataTypeFilesystemAttachments,
+	}
+}
 func (e *FilesystemAttachmentDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -43,6 +50,17 @@ const (
 
 func (e FilesystemAttachmentDataStatus) ToPointer() *FilesystemAttachmentDataStatus {
 	return &e
+}
+
+// FilesystemAttachmentDataStatusValues returns every known FilesystemAttachmentDataStatus value in schema order.
+func FilesystemAttachmentDataStatusValues() []FilesystemAttachmentDataStatus {
+	return []FilesystemAttachmentDataStatus{
+		FilesystemAttachmentDataStatusAttaching,
+		FilesystemAttachmentDataStatusAttached,
+		FilesystemAttachmentDataStatusDetaching,
+		FilesystemAttachmentDataStatusDetached,
+		FilesystemAttachmentDataStatusFailed,
+	}
 }
 func (e *FilesystemAttachmentDataStatus) UnmarshalJSON(data []byte) error {
 	var v string

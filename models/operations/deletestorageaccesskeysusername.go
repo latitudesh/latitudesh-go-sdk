@@ -19,6 +19,14 @@ const (
 func (e PathParamStorageClass) ToPointer() *PathParamStorageClass {
 	return &e
 }
+
+// PathParamStorageClassValues returns every known PathParamStorageClass value in schema order.
+func PathParamStorageClassValues() []PathParamStorageClass {
+	return []PathParamStorageClass{
+		PathParamStorageClassStandard,
+		PathParamStorageClassHighPerformance,
+	}
+}
 func (e *PathParamStorageClass) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

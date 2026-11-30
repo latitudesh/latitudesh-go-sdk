@@ -17,6 +17,13 @@ const (
 func (e CreateServerReinstallServersType) ToPointer() *CreateServerReinstallServersType {
 	return &e
 }
+
+// CreateServerReinstallServersTypeValues returns every known CreateServerReinstallServersType value in schema order.
+func CreateServerReinstallServersTypeValues() []CreateServerReinstallServersType {
+	return []CreateServerReinstallServersType{
+		CreateServerReinstallServersTypeReinstalls,
+	}
+}
 func (e *CreateServerReinstallServersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -58,6 +65,31 @@ const (
 
 func (e CreateServerReinstallServersOperatingSystem) ToPointer() *CreateServerReinstallServersOperatingSystem {
 	return &e
+}
+
+// CreateServerReinstallServersOperatingSystemValues returns every known CreateServerReinstallServersOperatingSystem value in schema order.
+func CreateServerReinstallServersOperatingSystemValues() []CreateServerReinstallServersOperatingSystem {
+	return []CreateServerReinstallServersOperatingSystem{
+		CreateServerReinstallServersOperatingSystemAlmalinux10,
+		CreateServerReinstallServersOperatingSystemAlmalinux9,
+		CreateServerReinstallServersOperatingSystemCentos9Stream,
+		CreateServerReinstallServersOperatingSystemDebian12,
+		CreateServerReinstallServersOperatingSystemDebian13,
+		CreateServerReinstallServersOperatingSystemFedora44,
+		CreateServerReinstallServersOperatingSystemIpxe,
+		CreateServerReinstallServersOperatingSystemOpensuse15,
+		CreateServerReinstallServersOperatingSystemOraclelinux10,
+		CreateServerReinstallServersOperatingSystemOraclelinux9,
+		CreateServerReinstallServersOperatingSystemProxmox9,
+		CreateServerReinstallServersOperatingSystemProxmoxBackupServer4,
+		CreateServerReinstallServersOperatingSystemRocky10,
+		CreateServerReinstallServersOperatingSystemRocky9,
+		CreateServerReinstallServersOperatingSystemUbuntu24MlInABox,
+		CreateServerReinstallServersOperatingSystemUbuntu24MlInABoxSxm,
+		CreateServerReinstallServersOperatingSystemUbuntu26MlInABox,
+		CreateServerReinstallServersOperatingSystemUbuntu2404X64Lts,
+		CreateServerReinstallServersOperatingSystemUbuntu2604X64Lts,
+	}
 }
 func (e *CreateServerReinstallServersOperatingSystem) UnmarshalJSON(data []byte) error {
 	var v string
@@ -121,6 +153,15 @@ const (
 func (e CreateServerReinstallServersRaid) ToPointer() *CreateServerReinstallServersRaid {
 	return &e
 }
+
+// CreateServerReinstallServersRaidValues returns every known CreateServerReinstallServersRaid value in schema order.
+func CreateServerReinstallServersRaidValues() []CreateServerReinstallServersRaid {
+	return []CreateServerReinstallServersRaid{
+		CreateServerReinstallServersRaidRaid0,
+		CreateServerReinstallServersRaidRaid1,
+		CreateServerReinstallServersRaidRaid10,
+	}
+}
 func (e *CreateServerReinstallServersRaid) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -149,6 +190,15 @@ const (
 
 func (e CreateServerReinstallServersRole) ToPointer() *CreateServerReinstallServersRole {
 	return &e
+}
+
+// CreateServerReinstallServersRoleValues returns every known CreateServerReinstallServersRole value in schema order.
+func CreateServerReinstallServersRoleValues() []CreateServerReinstallServersRole {
+	return []CreateServerReinstallServersRole{
+		CreateServerReinstallServersRoleOs,
+		CreateServerReinstallServersRoleStorage,
+		CreateServerReinstallServersRoleRaw,
+	}
 }
 func (e *CreateServerReinstallServersRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -179,6 +229,15 @@ const (
 func (e CreateServerReinstallServersRaidLevel) ToPointer() *CreateServerReinstallServersRaidLevel {
 	return &e
 }
+
+// CreateServerReinstallServersRaidLevelValues returns every known CreateServerReinstallServersRaidLevel value in schema order.
+func CreateServerReinstallServersRaidLevelValues() []CreateServerReinstallServersRaidLevel {
+	return []CreateServerReinstallServersRaidLevel{
+		CreateServerReinstallServersRaidLevelRaid0,
+		CreateServerReinstallServersRaidLevelRaid1,
+		CreateServerReinstallServersRaidLevelRaid10,
+	}
+}
 func (e *CreateServerReinstallServersRaidLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -197,38 +256,12 @@ func (e *CreateServerReinstallServersRaidLevel) UnmarshalJSON(data []byte) error
 	}
 }
 
-type CreateServerReinstallServersFilesystem string
-
-const (
-	CreateServerReinstallServersFilesystemExt4 CreateServerReinstallServersFilesystem = "ext4"
-	CreateServerReinstallServersFilesystemXfs  CreateServerReinstallServersFilesystem = "xfs"
-)
-
-func (e CreateServerReinstallServersFilesystem) ToPointer() *CreateServerReinstallServersFilesystem {
-	return &e
-}
-func (e *CreateServerReinstallServersFilesystem) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "ext4":
-		fallthrough
-	case "xfs":
-		*e = CreateServerReinstallServersFilesystem(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreateServerReinstallServersFilesystem: %v", v)
-	}
-}
-
 type CreateServerReinstallServersDiskLayout struct {
-	Count      int64                                   `json:"count"`
-	Role       CreateServerReinstallServersRole        `json:"role"`
-	RaidLevel  *CreateServerReinstallServersRaidLevel  `json:"raid_level,omitempty"`
-	Filesystem *CreateServerReinstallServersFilesystem `json:"filesystem,omitempty"`
-	MountPoint *string                                 `json:"mount_point,omitempty"`
+	Count      int64                                  `json:"count"`
+	Role       CreateServerReinstallServersRole       `json:"role"`
+	RaidLevel  *CreateServerReinstallServersRaidLevel `json:"raid_level,omitempty"`
+	Filesystem *string                                `json:"filesystem,omitempty"`
+	MountPoint *string                                `json:"mount_point,omitempty"`
 }
 
 func (c *CreateServerReinstallServersDiskLayout) GetCount() int64 {
@@ -252,7 +285,7 @@ func (c *CreateServerReinstallServersDiskLayout) GetRaidLevel() *CreateServerRei
 	return c.RaidLevel
 }
 
-func (c *CreateServerReinstallServersDiskLayout) GetFilesystem() *CreateServerReinstallServersFilesystem {
+func (c *CreateServerReinstallServersDiskLayout) GetFilesystem() *string {
 	if c == nil {
 		return nil
 	}
@@ -275,6 +308,14 @@ const (
 
 func (e CreateServerReinstallServersBios) ToPointer() *CreateServerReinstallServersBios {
 	return &e
+}
+
+// CreateServerReinstallServersBiosValues returns every known CreateServerReinstallServersBios value in schema order.
+func CreateServerReinstallServersBiosValues() []CreateServerReinstallServersBios {
+	return []CreateServerReinstallServersBios{
+		CreateServerReinstallServersBiosEnabled,
+		CreateServerReinstallServersBiosDisabled,
+	}
 }
 func (e *CreateServerReinstallServersBios) UnmarshalJSON(data []byte) error {
 	var v string
@@ -302,9 +343,10 @@ type CreateServerReinstallServersAttributes struct {
 	// User data ID to set upon reinstall
 	UserData *string `json:"user_data,omitempty"`
 	// RAID mode for the server. Set to 'raid-0' for RAID 0, 'raid-1' for RAID 1, 'raid-10' for RAID 10 on the data disks (only at locations with the `raid_ten` feature), or omit/null for no RAID configuration
-	Raid       *CreateServerReinstallServersRaid        `json:"raid,omitempty"`
+	Raid *CreateServerReinstallServersRaid `json:"raid,omitempty"`
+	// Per-group disk layout. Cannot be sent together with `raid` in the same request; a `raid` already stored on the server is superseded.
 	DiskLayout []CreateServerReinstallServersDiskLayout `json:"disk_layout,omitempty"`
-	// URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when operating system iPXE is selected.
+	// URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when operating system iPXE is selected. Scripts may include the placeholders `{{ PUBLIC_IP }}`, `{{ PUBLIC_GW }}` and `{{ NETMASK }}`, which are rendered with the assigned server values.
 	Ipxe *string `json:"ipxe,omitempty"`
 	// Keep network boot enabled so the server iPXE-boots on every reboot instead of booting from disk. Only supported with the 'ipxe' operating system.
 	PersistentNetboot *bool `json:"persistent_netboot,omitempty"`
@@ -312,7 +354,7 @@ type CreateServerReinstallServersAttributes struct {
 	PublicNetwork *bool `json:"public_network,omitempty"`
 	// **Preview.** Available to teams with public networks enabled. ID of a customer public network to attach the server onto. Requires public_network: true. The public network must belong to the same project and location as the server and have a free address. A server already attached to another public network is detached from it first. Applies only to this reinstall; omitting it leaves an existing attachment.
 	PublicNetworkID *string `json:"public_network_id,omitempty"`
-	// **Preview.** Available to teams with custom BIOS settings enabled. Custom BIOS settings applied before the OS is installed. Keys are BIOS setting names (e.g. `cpu_virtualization`, `simultaneous_multithreading`, `iommu`, `sr_iov`); only the settings listed in the server specs `supported_bios_settings` are accepted. Values are `enabled` or `disabled`. The settings are kept and reapplied on later reinstalls that omit `bios`; send `null` or `{}` to stop applying them. The reinstall fails if the settings cannot be applied.
+	// **Preview.** Available to teams with custom BIOS settings enabled. Custom BIOS settings applied before the OS is installed. Keys are BIOS setting names (e.g. `cpu_virtualization`, `simultaneous_multithreading`, `iommu`, `sr_iov`); only the settings listed in the server specs `supported_bios_settings` are accepted. Values are `enabled` or `disabled`. Applied only by the reinstall that sends them; they persist in the firmware, and a later reinstall that omits `bios` leaves them as they are. The reinstall fails if the settings cannot be applied.
 	Bios map[string]CreateServerReinstallServersBios `json:"bios,omitempty"`
 }
 

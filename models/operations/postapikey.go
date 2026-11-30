@@ -6,9 +6,13 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
+type Meta struct {
+}
+
 // PostAPIKeyResponseBody - Created
 type PostAPIKeyResponseBody struct {
 	Data *components.APIKey `json:"data,omitempty"`
+	Meta *Meta              `json:"meta,omitempty"`
 }
 
 func (p *PostAPIKeyResponseBody) GetData() *components.APIKey {
@@ -16,6 +20,13 @@ func (p *PostAPIKeyResponseBody) GetData() *components.APIKey {
 		return nil
 	}
 	return p.Data
+}
+
+func (p *PostAPIKeyResponseBody) GetMeta() *Meta {
+	if p == nil {
+		return nil
+	}
+	return p.Meta
 }
 
 type PostAPIKeyResponse struct {

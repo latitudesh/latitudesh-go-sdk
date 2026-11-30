@@ -16,6 +16,13 @@ const (
 func (e UpdateElasticIPType) ToPointer() *UpdateElasticIPType {
 	return &e
 }
+
+// UpdateElasticIPTypeValues returns every known UpdateElasticIPType value in schema order.
+func UpdateElasticIPTypeValues() []UpdateElasticIPType {
+	return []UpdateElasticIPType{
+		UpdateElasticIPTypeElasticIps,
+	}
+}
 func (e *UpdateElasticIPType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

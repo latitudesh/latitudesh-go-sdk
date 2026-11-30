@@ -20,6 +20,14 @@ const (
 func (e FilterFamily) ToPointer() *FilterFamily {
 	return &e
 }
+
+// FilterFamilyValues returns every known FilterFamily value in schema order.
+func FilterFamilyValues() []FilterFamily {
+	return []FilterFamily{
+		FilterFamilyIPv4,
+		FilterFamilyIPv6,
+	}
+}
 func (e *FilterFamily) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,15 @@ const (
 
 func (e FilterType) ToPointer() *FilterType {
 	return &e
+}
+
+// FilterTypeValues returns every known FilterType value in schema order.
+func FilterTypeValues() []FilterType {
+	return []FilterType{
+		FilterTypePrivate,
+		FilterTypePublic,
+		FilterTypeElastic,
+	}
 }
 func (e *FilterType) UnmarshalJSON(data []byte) error {
 	var v string

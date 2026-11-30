@@ -16,6 +16,13 @@ const (
 func (e CustomTagDataType) ToPointer() *CustomTagDataType {
 	return &e
 }
+
+// CustomTagDataTypeValues returns every known CustomTagDataType value in schema order.
+func CustomTagDataTypeValues() []CustomTagDataType {
+	return []CustomTagDataType{
+		CustomTagDataTypeTags,
+	}
+}
 func (e *CustomTagDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

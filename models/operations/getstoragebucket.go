@@ -9,6 +9,8 @@ import (
 type GetStorageBucketRequest struct {
 	// The object storage ID
 	ID string `pathParam:"style=simple,explode=false,name=id"`
+	// The `credentials` are provided as extra attributes that are lazy loaded. Only the storage creator may request them. To request, set `extra_fields[object_storages]=credentials` in the query string.
+	ExtraFieldsObjectStorages *string `queryParam:"style=form,explode=true,name=extra_fields[object_storages]"`
 }
 
 func (g *GetStorageBucketRequest) GetID() string {
@@ -16,6 +18,13 @@ func (g *GetStorageBucketRequest) GetID() string {
 		return ""
 	}
 	return g.ID
+}
+
+func (g *GetStorageBucketRequest) GetExtraFieldsObjectStorages() *string {
+	if g == nil {
+		return nil
+	}
+	return g.ExtraFieldsObjectStorages
 }
 
 // GetStorageBucketResponseBody - Success

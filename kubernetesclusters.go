@@ -312,7 +312,7 @@ func (s *KubernetesClusters) CreateKubernetesCluster(ctx context.Context, reques
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "Request", "json", `request:"mediaType=application/vnd.api+json"`)
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "Request", "json", `request:"mediaType=application/json"`)
 	if err != nil {
 		return nil, err
 	}
@@ -1295,7 +1295,7 @@ func (s *KubernetesClusters) UpdateKubernetesCluster(ctx context.Context, kubern
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdateKubernetesCluster", "json", `request:"mediaType=application/vnd.api+json"`)
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "UpdateKubernetesCluster", "json", `request:"mediaType=application/json"`)
 	if err != nil {
 		return nil, err
 	}
