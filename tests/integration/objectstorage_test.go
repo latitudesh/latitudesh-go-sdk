@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 	"github.com/latitudesh/latitudesh-go-sdk/models/operations"
 	"github.com/latitudesh/latitudesh-go-sdk/tests/integration/helpers"
 )
@@ -166,10 +167,10 @@ func TestObjectStorageIntegration(t *testing.T) {
 			// Act
 			result, err := testClient.SDK.ObjectStorage.PostStorageBuckets(
 				context.Background(),
-				operations.PostStorageBucketsObjectStorageRequestBody{
-					Data: operations.PostStorageBucketsObjectStorageData{
-						Type: operations.PostStorageBucketsObjectStorageTypeObjects,
-						Attributes: operations.PostStorageBucketsObjectStorageAttributes{
+				components.ObjectStoragePayload{
+					Data: components.ObjectStoragePayloadData{
+						Type: components.ObjectStoragePayloadTypeObjects,
+						Attributes: components.ObjectStoragePayloadAttributes{
 							Project: "project_test123",
 							Name:    "my-bucket",
 							Region:  "DAL",
@@ -204,10 +205,10 @@ func TestObjectStorageIntegration(t *testing.T) {
 			customer := "acme-corp"
 			result, err := testClient.SDK.ObjectStorage.PostStorageBuckets(
 				context.Background(),
-				operations.PostStorageBucketsObjectStorageRequestBody{
-					Data: operations.PostStorageBucketsObjectStorageData{
-						Type: operations.PostStorageBucketsObjectStorageTypeObjects,
-						Attributes: operations.PostStorageBucketsObjectStorageAttributes{
+				components.ObjectStoragePayload{
+					Data: components.ObjectStoragePayloadData{
+						Type: components.ObjectStoragePayloadTypeObjects,
+						Attributes: components.ObjectStoragePayloadAttributes{
 							Project:  "project_test123",
 							Name:     "customer-bucket",
 							Region:   "DAL",
@@ -235,10 +236,10 @@ func TestObjectStorageIntegration(t *testing.T) {
 			// Act
 			result, err := testClient.SDK.ObjectStorage.PostStorageBuckets(
 				context.Background(),
-				operations.PostStorageBucketsObjectStorageRequestBody{
-					Data: operations.PostStorageBucketsObjectStorageData{
-						Type: operations.PostStorageBucketsObjectStorageTypeObjects,
-						Attributes: operations.PostStorageBucketsObjectStorageAttributes{
+				components.ObjectStoragePayload{
+					Data: components.ObjectStoragePayloadData{
+						Type: components.ObjectStoragePayloadTypeObjects,
+						Attributes: components.ObjectStoragePayloadAttributes{
 							Project: "project_test123",
 							Name:    "",
 							Region:  "DAL",
