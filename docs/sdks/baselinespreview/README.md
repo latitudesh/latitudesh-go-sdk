@@ -127,7 +127,10 @@ func main() {
                         MountPoint: latitudeshgosdk.Pointer("/data"),
                     },
                 },
-                Bios: &operations.CreateBaselineBios{},
+                Bios: &operations.CreateBaselineBios{
+                    SimultaneousMultithreading: operations.CreateBaselineSimultaneousMultithreadingEnabled.ToPointer(),
+                    ProcessorCStates: operations.CreateBaselineProcessorCStatesDisabled.ToPointer(),
+                },
             },
         },
     })

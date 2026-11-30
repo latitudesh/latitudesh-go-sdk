@@ -17,6 +17,13 @@ const (
 func (e CreateBaselineType) ToPointer() *CreateBaselineType {
 	return &e
 }
+
+// CreateBaselineTypeValues returns every known CreateBaselineType value in schema order.
+func CreateBaselineTypeValues() []CreateBaselineType {
+	return []CreateBaselineType{
+		CreateBaselineTypeBaselines,
+	}
+}
 func (e *CreateBaselineType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,15 @@ const (
 
 func (e CreateBaselineTargetType) ToPointer() *CreateBaselineTargetType {
 	return &e
+}
+
+// CreateBaselineTargetTypeValues returns every known CreateBaselineTargetType value in schema order.
+func CreateBaselineTargetTypeValues() []CreateBaselineTargetType {
+	return []CreateBaselineTargetType{
+		CreateBaselineTargetTypeAllServers,
+		CreateBaselineTargetTypeCustom,
+		CreateBaselineTargetTypePlatforms,
+	}
 }
 func (e *CreateBaselineTargetType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -73,6 +89,15 @@ const (
 func (e CreateBaselineRaid) ToPointer() *CreateBaselineRaid {
 	return &e
 }
+
+// CreateBaselineRaidValues returns every known CreateBaselineRaid value in schema order.
+func CreateBaselineRaidValues() []CreateBaselineRaid {
+	return []CreateBaselineRaid{
+		CreateBaselineRaidRaid0,
+		CreateBaselineRaidRaid1,
+		CreateBaselineRaidRaid10,
+	}
+}
 func (e *CreateBaselineRaid) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -91,8 +116,260 @@ func (e *CreateBaselineRaid) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// CreateBaselineBios - Expected BIOS settings, keyed by setting id
+type CreateBaselineCPUVirtualization string
+
+const (
+	CreateBaselineCPUVirtualizationEnabled  CreateBaselineCPUVirtualization = "enabled"
+	CreateBaselineCPUVirtualizationDisabled CreateBaselineCPUVirtualization = "disabled"
+)
+
+func (e CreateBaselineCPUVirtualization) ToPointer() *CreateBaselineCPUVirtualization {
+	return &e
+}
+
+// CreateBaselineCPUVirtualizationValues returns every known CreateBaselineCPUVirtualization value in schema order.
+func CreateBaselineCPUVirtualizationValues() []CreateBaselineCPUVirtualization {
+	return []CreateBaselineCPUVirtualization{
+		CreateBaselineCPUVirtualizationEnabled,
+		CreateBaselineCPUVirtualizationDisabled,
+	}
+}
+func (e *CreateBaselineCPUVirtualization) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enabled":
+		fallthrough
+	case "disabled":
+		*e = CreateBaselineCPUVirtualization(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateBaselineCPUVirtualization: %v", v)
+	}
+}
+
+type CreateBaselineSimultaneousMultithreading string
+
+const (
+	CreateBaselineSimultaneousMultithreadingEnabled  CreateBaselineSimultaneousMultithreading = "enabled"
+	CreateBaselineSimultaneousMultithreadingDisabled CreateBaselineSimultaneousMultithreading = "disabled"
+)
+
+func (e CreateBaselineSimultaneousMultithreading) ToPointer() *CreateBaselineSimultaneousMultithreading {
+	return &e
+}
+
+// CreateBaselineSimultaneousMultithreadingValues returns every known CreateBaselineSimultaneousMultithreading value in schema order.
+func CreateBaselineSimultaneousMultithreadingValues() []CreateBaselineSimultaneousMultithreading {
+	return []CreateBaselineSimultaneousMultithreading{
+		CreateBaselineSimultaneousMultithreadingEnabled,
+		CreateBaselineSimultaneousMultithreadingDisabled,
+	}
+}
+func (e *CreateBaselineSimultaneousMultithreading) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enabled":
+		fallthrough
+	case "disabled":
+		*e = CreateBaselineSimultaneousMultithreading(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateBaselineSimultaneousMultithreading: %v", v)
+	}
+}
+
+type CreateBaselineIommu string
+
+const (
+	CreateBaselineIommuEnabled  CreateBaselineIommu = "enabled"
+	CreateBaselineIommuDisabled CreateBaselineIommu = "disabled"
+)
+
+func (e CreateBaselineIommu) ToPointer() *CreateBaselineIommu {
+	return &e
+}
+
+// CreateBaselineIommuValues returns every known CreateBaselineIommu value in schema order.
+func CreateBaselineIommuValues() []CreateBaselineIommu {
+	return []CreateBaselineIommu{
+		CreateBaselineIommuEnabled,
+		CreateBaselineIommuDisabled,
+	}
+}
+func (e *CreateBaselineIommu) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enabled":
+		fallthrough
+	case "disabled":
+		*e = CreateBaselineIommu(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateBaselineIommu: %v", v)
+	}
+}
+
+type CreateBaselineSrIov string
+
+const (
+	CreateBaselineSrIovEnabled  CreateBaselineSrIov = "enabled"
+	CreateBaselineSrIovDisabled CreateBaselineSrIov = "disabled"
+)
+
+func (e CreateBaselineSrIov) ToPointer() *CreateBaselineSrIov {
+	return &e
+}
+
+// CreateBaselineSrIovValues returns every known CreateBaselineSrIov value in schema order.
+func CreateBaselineSrIovValues() []CreateBaselineSrIov {
+	return []CreateBaselineSrIov{
+		CreateBaselineSrIovEnabled,
+		CreateBaselineSrIovDisabled,
+	}
+}
+func (e *CreateBaselineSrIov) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enabled":
+		fallthrough
+	case "disabled":
+		*e = CreateBaselineSrIov(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateBaselineSrIov: %v", v)
+	}
+}
+
+type CreateBaselineProcessorCStates string
+
+const (
+	CreateBaselineProcessorCStatesEnabled  CreateBaselineProcessorCStates = "enabled"
+	CreateBaselineProcessorCStatesDisabled CreateBaselineProcessorCStates = "disabled"
+)
+
+func (e CreateBaselineProcessorCStates) ToPointer() *CreateBaselineProcessorCStates {
+	return &e
+}
+
+// CreateBaselineProcessorCStatesValues returns every known CreateBaselineProcessorCStates value in schema order.
+func CreateBaselineProcessorCStatesValues() []CreateBaselineProcessorCStates {
+	return []CreateBaselineProcessorCStates{
+		CreateBaselineProcessorCStatesEnabled,
+		CreateBaselineProcessorCStatesDisabled,
+	}
+}
+func (e *CreateBaselineProcessorCStates) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enabled":
+		fallthrough
+	case "disabled":
+		*e = CreateBaselineProcessorCStates(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateBaselineProcessorCStates: %v", v)
+	}
+}
+
+type CreateBaselineTurboBoost string
+
+const (
+	CreateBaselineTurboBoostEnabled  CreateBaselineTurboBoost = "enabled"
+	CreateBaselineTurboBoostDisabled CreateBaselineTurboBoost = "disabled"
+)
+
+func (e CreateBaselineTurboBoost) ToPointer() *CreateBaselineTurboBoost {
+	return &e
+}
+
+// CreateBaselineTurboBoostValues returns every known CreateBaselineTurboBoost value in schema order.
+func CreateBaselineTurboBoostValues() []CreateBaselineTurboBoost {
+	return []CreateBaselineTurboBoost{
+		CreateBaselineTurboBoostEnabled,
+		CreateBaselineTurboBoostDisabled,
+	}
+}
+func (e *CreateBaselineTurboBoost) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enabled":
+		fallthrough
+	case "disabled":
+		*e = CreateBaselineTurboBoost(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateBaselineTurboBoost: %v", v)
+	}
+}
+
+// CreateBaselineBios - Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered
 type CreateBaselineBios struct {
+	CPUVirtualization          *CreateBaselineCPUVirtualization          `json:"cpu_virtualization,omitempty"`
+	SimultaneousMultithreading *CreateBaselineSimultaneousMultithreading `json:"simultaneous_multithreading,omitempty"`
+	Iommu                      *CreateBaselineIommu                      `json:"iommu,omitempty"`
+	SrIov                      *CreateBaselineSrIov                      `json:"sr_iov,omitempty"`
+	ProcessorCStates           *CreateBaselineProcessorCStates           `json:"processor_c_states,omitempty"`
+	TurboBoost                 *CreateBaselineTurboBoost                 `json:"turbo_boost,omitempty"`
+}
+
+func (c *CreateBaselineBios) GetCPUVirtualization() *CreateBaselineCPUVirtualization {
+	if c == nil {
+		return nil
+	}
+	return c.CPUVirtualization
+}
+
+func (c *CreateBaselineBios) GetSimultaneousMultithreading() *CreateBaselineSimultaneousMultithreading {
+	if c == nil {
+		return nil
+	}
+	return c.SimultaneousMultithreading
+}
+
+func (c *CreateBaselineBios) GetIommu() *CreateBaselineIommu {
+	if c == nil {
+		return nil
+	}
+	return c.Iommu
+}
+
+func (c *CreateBaselineBios) GetSrIov() *CreateBaselineSrIov {
+	if c == nil {
+		return nil
+	}
+	return c.SrIov
+}
+
+func (c *CreateBaselineBios) GetProcessorCStates() *CreateBaselineProcessorCStates {
+	if c == nil {
+		return nil
+	}
+	return c.ProcessorCStates
+}
+
+func (c *CreateBaselineBios) GetTurboBoost() *CreateBaselineTurboBoost {
+	if c == nil {
+		return nil
+	}
+	return c.TurboBoost
 }
 
 type CreateBaselineAttributes struct {
@@ -114,7 +391,7 @@ type CreateBaselineAttributes struct {
 	DiskLayout []components.BaselineDiskLayoutGroup `json:"disk_layout,omitempty"`
 	// RAID level for the default disk layout. With 4 or more disks (or a hardware RAID boot disk) the OS stays on the boot disk or a RAID 1 mirror and the remaining disks form the data array at /data at this level; with 2-3 disks the level applies to the OS across all disks. 'raid-10' is data-only, needs at least 4 data disks and is applied only at locations with the `raid_ten` feature. Mutually exclusive with disk_layout
 	Raid *CreateBaselineRaid `json:"raid,omitempty"`
-	// Expected BIOS settings, keyed by setting id
+	// Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered
 	Bios *CreateBaselineBios `json:"bios,omitempty"`
 }
 

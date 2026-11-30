@@ -16,6 +16,13 @@ const (
 func (e BandwidthPackagesType) ToPointer() *BandwidthPackagesType {
 	return &e
 }
+
+// BandwidthPackagesTypeValues returns every known BandwidthPackagesType value in schema order.
+func BandwidthPackagesTypeValues() []BandwidthPackagesType {
+	return []BandwidthPackagesType{
+		BandwidthPackagesTypeBandwidthPackages,
+	}
+}
 func (e *BandwidthPackagesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,13 @@ const (
 func (e UpdateAPIKeyType) ToPointer() *UpdateAPIKeyType {
 	return &e
 }
+
+// UpdateAPIKeyTypeValues returns every known UpdateAPIKeyType value in schema order.
+func UpdateAPIKeyTypeValues() []UpdateAPIKeyType {
+	return []UpdateAPIKeyType{
+		UpdateAPIKeyTypeAPIKeys,
+	}
+}
 func (e *UpdateAPIKeyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

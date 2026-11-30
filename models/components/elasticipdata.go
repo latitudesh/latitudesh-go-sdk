@@ -18,6 +18,13 @@ const (
 func (e ElasticIPDataType) ToPointer() *ElasticIPDataType {
 	return &e
 }
+
+// ElasticIPDataTypeValues returns every known ElasticIPDataType value in schema order.
+func ElasticIPDataTypeValues() []ElasticIPDataType {
+	return []ElasticIPDataType{
+		ElasticIPDataTypeElasticIps,
+	}
+}
 func (e *ElasticIPDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,13 @@ const (
 
 func (e Family) ToPointer() *Family {
 	return &e
+}
+
+// FamilyValues returns every known Family value in schema order.
+func FamilyValues() []Family {
+	return []Family{
+		FamilyIPv4,
+	}
 }
 func (e *Family) UnmarshalJSON(data []byte) error {
 	var v string
@@ -66,6 +80,14 @@ const (
 
 func (e Mode) ToPointer() *Mode {
 	return &e
+}
+
+// ModeValues returns every known Mode value in schema order.
+func ModeValues() []Mode {
+	return []Mode{
+		ModeRouted,
+		ModeBgp,
+	}
 }
 func (e *Mode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -97,6 +119,18 @@ const (
 
 func (e Status) ToPointer() *Status {
 	return &e
+}
+
+// StatusValues returns every known Status value in schema order.
+func StatusValues() []Status {
+	return []Status{
+		StatusPending,
+		StatusConfiguring,
+		StatusActive,
+		StatusMoving,
+		StatusReleasing,
+		StatusError,
+	}
 }
 func (e *Status) UnmarshalJSON(data []byte) error {
 	var v string

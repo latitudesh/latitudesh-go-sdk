@@ -18,6 +18,13 @@ const (
 func (e IPAddressDataType) ToPointer() *IPAddressDataType {
 	return &e
 }
+
+// IPAddressDataTypeValues returns every known IPAddressDataType value in schema order.
+func IPAddressDataTypeValues() []IPAddressDataType {
+	return []IPAddressDataType{
+		IPAddressDataTypeIPAddresses,
+	}
+}
 func (e *IPAddressDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,14 @@ const (
 
 func (e IPAddressDataFamily) ToPointer() *IPAddressDataFamily {
 	return &e
+}
+
+// IPAddressDataFamilyValues returns every known IPAddressDataFamily value in schema order.
+func IPAddressDataFamilyValues() []IPAddressDataFamily {
+	return []IPAddressDataFamily{
+		IPAddressDataFamilyIPv4,
+		IPAddressDataFamilyIPv6,
+	}
 }
 func (e *IPAddressDataFamily) UnmarshalJSON(data []byte) error {
 	var v string
@@ -68,6 +83,15 @@ const (
 
 func (e IPAddressDataAttributesType) ToPointer() *IPAddressDataAttributesType {
 	return &e
+}
+
+// IPAddressDataAttributesTypeValues returns every known IPAddressDataAttributesType value in schema order.
+func IPAddressDataAttributesTypeValues() []IPAddressDataAttributesType {
+	return []IPAddressDataAttributesType{
+		IPAddressDataAttributesTypePublic,
+		IPAddressDataAttributesTypePrivate,
+		IPAddressDataAttributesTypeElastic,
+	}
 }
 func (e *IPAddressDataAttributesType) UnmarshalJSON(data []byte) error {
 	var v string

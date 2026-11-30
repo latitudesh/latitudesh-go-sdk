@@ -461,6 +461,9 @@ func (s *ManagedDatabases) ListManagedDatabases(ctx context.Context, projectID s
 }
 
 // CreateManagedDatabase - Create a managed database
+// Managed Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require `recovery.sourceDatabaseName` pointing to an existing database in the project.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *ManagedDatabases) CreateManagedDatabase(ctx context.Context, request components.ManagedDatabasePayload, opts ...operations.Option) (*operations.CreateManagedDatabaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -641,6 +644,27 @@ func (s *ManagedDatabases) CreateManagedDatabase(ctx context.Context, request co
 			}
 
 			res.ManagedDatabase = &out
+		default:
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+			return nil, components.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
+		}
+	case httpRes.StatusCode == 403:
+		switch {
+		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/vnd.api+json`):
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+
+			var out components.ErrorObject
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, components.NewResponseValidationError("response did not match the declared error schema", httpRes.StatusCode, string(rawBody), httpRes, err)
+			}
+
+			return nil, &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {

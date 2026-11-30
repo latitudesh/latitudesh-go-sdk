@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineAttributesType) ToPointer() *VirtualMachineAttributesType {
 	return &e
 }
+
+// VirtualMachineAttributesTypeValues returns every known VirtualMachineAttributesType value in schema order.
+func VirtualMachineAttributesTypeValues() []VirtualMachineAttributesType {
+	return []VirtualMachineAttributesType{
+		VirtualMachineAttributesTypeVirtualMachines,
+	}
+}
 func (e *VirtualMachineAttributesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -222,7 +229,8 @@ func (v *VirtualMachineAttributesSSHKeys) GetUpdatedAt() *string {
 // VirtualMachineAttributesCredentials - SSH credentials for connecting to the virtual machine. Only available when the VM is running. Opt-in extra field: request via `extra_fields[virtual_machines]=credentials`.
 type VirtualMachineAttributesCredentials struct {
 	// The SSH username for the VM, determined by the operating system (e.g., ubuntu, centos, ec2-user). Defaults to ubuntu if not specified by the OS. Returns null when the VM is not running.
-	Username *string                           `json:"username,omitempty"`
+	Username *string `json:"username,omitempty"`
+	// The address to connect to the VM.
 	Host     *string                           `json:"host,omitempty"`
 	Password *string                           `json:"password,omitempty"`
 	SSHKeys  []VirtualMachineAttributesSSHKeys `json:"ssh_keys,omitempty"`
@@ -389,6 +397,61 @@ func (v *VirtualMachineAttributesTags) GetColor() *string {
 	return v.Color
 }
 
+// PublicIPType - How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+type PublicIPType string
+
+const (
+	PublicIPTypeDirect   PublicIPType = "direct"
+	PublicIPTypeFloating PublicIPType = "floating"
+)
+
+func (e PublicIPType) ToPointer() *PublicIPType {
+	return &e
+}
+
+// PublicIPTypeValues returns every known PublicIPType value in schema order.
+func PublicIPTypeValues() []PublicIPType {
+	return []PublicIPType{
+		PublicIPTypeDirect,
+		PublicIPTypeFloating,
+	}
+}
+func (e *PublicIPType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "direct":
+		fallthrough
+	case "floating":
+		*e = PublicIPType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PublicIPType: %v", v)
+	}
+}
+
+// VirtualMachineAttributesVpc - The VPC this virtual machine is in and its private address there, or null
+type VirtualMachineAttributesVpc struct {
+	ID          *string `json:"id,omitempty"`
+	PrivateIpv4 *string `json:"private_ipv4,omitempty"`
+}
+
+func (v *VirtualMachineAttributesVpc) GetID() *string {
+	if v == nil {
+		return nil
+	}
+	return v.ID
+}
+
+func (v *VirtualMachineAttributesVpc) GetPrivateIpv4() *string {
+	if v == nil {
+		return nil
+	}
+	return v.PrivateIpv4
+}
+
 type VirtualMachineAttributesAttributes struct {
 	Name      *string `json:"name,omitempty"`
 	CreatedAt *string `json:"created_at,omitempty"`
@@ -414,6 +477,12 @@ type VirtualMachineAttributesAttributes struct {
 	ApplyNetworkOnBoot *bool `json:"apply_network_on_boot,omitempty"`
 	// Deprecated, always false. Opt-in extra field, requested via `extra_fields[virtual_machines]=pending_restart`. Attaching and detaching restart the VM automatically.
 	PendingRestart *bool `json:"pending_restart,omitempty"`
+	// How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+	PublicIPType *PublicIPType `json:"public_ip_type,omitempty"`
+	// The VPC this virtual machine is in and its private address there, or null
+	Vpc *VirtualMachineAttributesVpc `json:"vpc,omitempty"`
+	// Whether the VM is locked. A locked VM cannot be updated, deleted, powered on/off, rebooted, or have networks attached/detached until it is unlocked.
+	Locked *bool `json:"locked,omitempty"`
 }
 
 func (v *VirtualMachineAttributesAttributes) GetName() *string {
@@ -533,6 +602,27 @@ func (v *VirtualMachineAttributesAttributes) GetPendingRestart() *bool {
 		return nil
 	}
 	return v.PendingRestart
+}
+
+func (v *VirtualMachineAttributesAttributes) GetPublicIPType() *PublicIPType {
+	if v == nil {
+		return nil
+	}
+	return v.PublicIPType
+}
+
+func (v *VirtualMachineAttributesAttributes) GetVpc() *VirtualMachineAttributesVpc {
+	if v == nil {
+		return nil
+	}
+	return v.Vpc
+}
+
+func (v *VirtualMachineAttributesAttributes) GetLocked() *bool {
+	if v == nil {
+		return nil
+	}
+	return v.Locked
 }
 
 type VirtualMachineAttributes struct {

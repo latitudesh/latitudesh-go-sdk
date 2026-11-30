@@ -17,6 +17,13 @@ const (
 func (e PutSSHKeySSHKeysType) ToPointer() *PutSSHKeySSHKeysType {
 	return &e
 }
+
+// PutSSHKeySSHKeysTypeValues returns every known PutSSHKeySSHKeysType value in schema order.
+func PutSSHKeySSHKeysTypeValues() []PutSSHKeySSHKeysType {
+	return []PutSSHKeySSHKeysType{
+		PutSSHKeySSHKeysTypeSSHKeys,
+	}
+}
 func (e *PutSSHKeySSHKeysType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -108,9 +115,13 @@ func (p *PutSSHKeyRequest) GetRequestBody() PutSSHKeySSHKeysRequestBody {
 	return p.RequestBody
 }
 
+type PutSSHKeyMeta struct {
+}
+
 // PutSSHKeyResponseBody - Success
 type PutSSHKeyResponseBody struct {
 	Data *components.SSHKeyData `json:"data,omitempty"`
+	Meta *PutSSHKeyMeta         `json:"meta,omitempty"`
 }
 
 func (p *PutSSHKeyResponseBody) GetData() *components.SSHKeyData {
@@ -118,6 +129,13 @@ func (p *PutSSHKeyResponseBody) GetData() *components.SSHKeyData {
 		return nil
 	}
 	return p.Data
+}
+
+func (p *PutSSHKeyResponseBody) GetMeta() *PutSSHKeyMeta {
+	if p == nil {
+		return nil
+	}
+	return p.Meta
 }
 
 type PutSSHKeyResponse struct {

@@ -18,6 +18,13 @@ const (
 func (e InferenceModelType) ToPointer() *InferenceModelType {
 	return &e
 }
+
+// InferenceModelTypeValues returns every known InferenceModelType value in schema order.
+func InferenceModelTypeValues() []InferenceModelType {
+	return []InferenceModelType{
+		InferenceModelTypeInferenceModels,
+	}
+}
 func (e *InferenceModelType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

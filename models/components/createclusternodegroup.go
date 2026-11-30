@@ -16,6 +16,13 @@ const (
 func (e CreateClusterNodeGroupType) ToPointer() *CreateClusterNodeGroupType {
 	return &e
 }
+
+// CreateClusterNodeGroupTypeValues returns every known CreateClusterNodeGroupType value in schema order.
+func CreateClusterNodeGroupTypeValues() []CreateClusterNodeGroupType {
+	return []CreateClusterNodeGroupType{
+		CreateClusterNodeGroupTypeClusterNodeGroups,
+	}
+}
 func (e *CreateClusterNodeGroupType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,17 @@ const (
 
 func (e CreateClusterNodeGroupKind) ToPointer() *CreateClusterNodeGroupKind {
 	return &e
+}
+
+// CreateClusterNodeGroupKindValues returns every known CreateClusterNodeGroupKind value in schema order.
+func CreateClusterNodeGroupKindValues() []CreateClusterNodeGroupKind {
+	return []CreateClusterNodeGroupKind{
+		CreateClusterNodeGroupKindGpu,
+		CreateClusterNodeGroupKindCPU,
+		CreateClusterNodeGroupKindStorage,
+		CreateClusterNodeGroupKindManagement,
+		CreateClusterNodeGroupKindOther,
+	}
 }
 func (e *CreateClusterNodeGroupKind) UnmarshalJSON(data []byte) error {
 	var v string

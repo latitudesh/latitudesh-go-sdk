@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineRestoreAttributesType) ToPointer() *VirtualMachineRestoreAttributesType {
 	return &e
 }
+
+// VirtualMachineRestoreAttributesTypeValues returns every known VirtualMachineRestoreAttributesType value in schema order.
+func VirtualMachineRestoreAttributesTypeValues() []VirtualMachineRestoreAttributesType {
+	return []VirtualMachineRestoreAttributesType{
+		VirtualMachineRestoreAttributesTypeVirtualMachineRestores,
+	}
+}
 func (e *VirtualMachineRestoreAttributesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -40,6 +47,15 @@ const (
 
 func (e VirtualMachineRestoreAttributesStatus) ToPointer() *VirtualMachineRestoreAttributesStatus {
 	return &e
+}
+
+// VirtualMachineRestoreAttributesStatusValues returns every known VirtualMachineRestoreAttributesStatus value in schema order.
+func VirtualMachineRestoreAttributesStatusValues() []VirtualMachineRestoreAttributesStatus {
+	return []VirtualMachineRestoreAttributesStatus{
+		VirtualMachineRestoreAttributesStatusCreating,
+		VirtualMachineRestoreAttributesStatusReady,
+		VirtualMachineRestoreAttributesStatusFailed,
+	}
 }
 func (e *VirtualMachineRestoreAttributesStatus) UnmarshalJSON(data []byte) error {
 	var v string

@@ -8,6 +8,7 @@ import (
 
 type UpdateVirtualMachineRequest struct {
 	VirtualMachineID            string                                 `pathParam:"style=simple,explode=false,name=virtual_machine_id"`
+	XCorrelationID              *string                                `header:"style=simple,explode=false,name=X-Correlation-ID"`
 	VirtualMachineUpdatePayload components.VirtualMachineUpdatePayload `request:"mediaType=application/json"`
 }
 
@@ -16,6 +17,13 @@ func (u *UpdateVirtualMachineRequest) GetVirtualMachineID() string {
 		return ""
 	}
 	return u.VirtualMachineID
+}
+
+func (u *UpdateVirtualMachineRequest) GetXCorrelationID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XCorrelationID
 }
 
 func (u *UpdateVirtualMachineRequest) GetVirtualMachineUpdatePayload() components.VirtualMachineUpdatePayload {
@@ -27,7 +35,7 @@ func (u *UpdateVirtualMachineRequest) GetVirtualMachineUpdatePayload() component
 
 type UpdateVirtualMachineResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// Success
+	// OK
 	VirtualMachine *components.VirtualMachine
 }
 

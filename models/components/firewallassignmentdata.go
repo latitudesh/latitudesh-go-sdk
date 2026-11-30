@@ -16,6 +16,13 @@ const (
 func (e FirewallAssignmentDataType) ToPointer() *FirewallAssignmentDataType {
 	return &e
 }
+
+// FirewallAssignmentDataTypeValues returns every known FirewallAssignmentDataType value in schema order.
+func FirewallAssignmentDataTypeValues() []FirewallAssignmentDataType {
+	return []FirewallAssignmentDataType{
+		FirewallAssignmentDataTypeFirewallAssignments,
+	}
+}
 func (e *FirewallAssignmentDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -7,13 +7,64 @@ import (
 	"time"
 )
 
+// EstimatedCostByMeter - estimated_cost split by billing meter; input covers the uncached input tokens
+type EstimatedCostByMeter struct {
+	// Estimated USD for the meter at its current price; null when its tokens have no price
+	Input *string `json:"input,omitempty"`
+	// Estimated USD for the meter at its current price; null when its tokens have no price
+	CachedInput *string `json:"cached_input,omitempty"`
+	// Estimated USD for the meter at its current price; null when its tokens have no price
+	Output *string `json:"output,omitempty"`
+}
+
+func (e *EstimatedCostByMeter) GetInput() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Input
+}
+
+func (e *EstimatedCostByMeter) GetCachedInput() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CachedInput
+}
+
+func (e *EstimatedCostByMeter) GetOutput() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Output
+}
+
+// TtftMs - Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests
+type TtftMs struct {
+	// Median; null when there is no streamed request
+	P50 *int64 `json:"p50,omitempty"`
+}
+
+func (t *TtftMs) GetP50() *int64 {
+	if t == nil {
+		return nil
+	}
+	return t.P50
+}
+
 type ByModel struct {
-	Model        *string `json:"model,omitempty"`
-	Requests     *int64  `json:"requests,omitempty"`
-	InputTokens  *int64  `json:"input_tokens,omitempty"`
-	OutputTokens *int64  `json:"output_tokens,omitempty"`
-	// Estimated USD at current model prices; null when the model has no price
+	Model    *string `json:"model,omitempty"`
+	Requests *int64  `json:"requests,omitempty"`
+	// Input tokens, including cached input tokens
+	InputTokens  *int64 `json:"input_tokens,omitempty"`
+	OutputTokens *int64 `json:"output_tokens,omitempty"`
+	// Estimated USD at current model prices; null when tokens were used on a meter without a price
 	EstimatedCost *string `json:"estimated_cost,omitempty"`
+	// Part of input_tokens served from the prompt cache
+	CachedInputTokens *int64 `json:"cached_input_tokens,omitempty"`
+	// estimated_cost split by billing meter; input covers the uncached input tokens
+	EstimatedCostByMeter *EstimatedCostByMeter `json:"estimated_cost_by_meter,omitempty"`
+	// Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests
+	TtftMs *TtftMs `json:"ttft_ms,omitempty"`
 }
 
 func (b *ByModel) GetModel() *string {
@@ -51,9 +102,30 @@ func (b *ByModel) GetEstimatedCost() *string {
 	return b.EstimatedCost
 }
 
+func (b *ByModel) GetCachedInputTokens() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.CachedInputTokens
+}
+
+func (b *ByModel) GetEstimatedCostByMeter() *EstimatedCostByMeter {
+	if b == nil {
+		return nil
+	}
+	return b.EstimatedCostByMeter
+}
+
+func (b *ByModel) GetTtftMs() *TtftMs {
+	if b == nil {
+		return nil
+	}
+	return b.TtftMs
+}
+
 type Models struct {
 	Requests *int64 `json:"requests,omitempty"`
-	// Estimated USD at current model prices; null when the model has no price
+	// Estimated USD at current model prices; null when tokens were used on a meter without a price
 	EstimatedCost *string `json:"estimated_cost,omitempty"`
 }
 

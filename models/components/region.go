@@ -16,6 +16,13 @@ const (
 func (e RegionType) ToPointer() *RegionType {
 	return &e
 }
+
+// RegionTypeValues returns every known RegionType value in schema order.
+func RegionTypeValues() []RegionType {
+	return []RegionType{
+		RegionTypeRegions,
+	}
+}
 func (e *RegionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -118,8 +125,12 @@ func (r *RegionData) GetAttributes() *RegionAttributes {
 	return r.Attributes
 }
 
+type RegionMeta struct {
+}
+
 type Region struct {
 	Data *RegionData `json:"data,omitempty"`
+	Meta *RegionMeta `json:"meta,omitempty"`
 }
 
 func (r *Region) GetData() *RegionData {
@@ -127,4 +138,11 @@ func (r *Region) GetData() *RegionData {
 		return nil
 	}
 	return r.Data
+}
+
+func (r *Region) GetMeta() *RegionMeta {
+	if r == nil {
+		return nil
+	}
+	return r.Meta
 }

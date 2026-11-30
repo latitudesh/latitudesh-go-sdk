@@ -14,6 +14,8 @@
 * [ListVirtualMachineNetworkAttachments](#listvirtualmachinenetworkattachments) - List VM network attachments
 * [CreateVirtualMachineNetworkAttachment](#createvirtualmachinenetworkattachment) - Attach a network to a VM
 * [DestroyVirtualMachineNetworkAttachment](#destroyvirtualmachinenetworkattachment) - Detach a network from a VM
+* [LockVirtualMachine](#lockvirtualmachine) - Lock virtual machine
+* [UnlockVirtualMachine](#unlockvirtualmachine) - Unlock virtual machine
 
 ## Create
 
@@ -49,7 +51,7 @@ func main() {
                 Project: latitudeshgosdk.Pointer("intelligent-paper-table"),
             },
         },
-    })
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -88,7 +90,7 @@ func main() {
                 Project: latitudeshgosdk.Pointer("lightweight-leather-lamp"),
             },
         },
-    })
+    }, latitudeshgosdk.Pointer("e7229f39-2fae-455f-913f-fb987ca14af5"))
     if err != nil {
         log.Fatal(err)
     }
@@ -128,7 +130,7 @@ func main() {
                 OperatingSystem: latitudeshgosdk.Pointer("ubuntu_24_04_x64_lts"),
             },
         },
-    })
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -170,7 +172,7 @@ func main() {
                 )),
             },
         },
-    })
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -208,7 +210,7 @@ func main() {
                 Project: latitudeshgosdk.Pointer("mediocre-wool-knife"),
             },
         },
-    })
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -223,7 +225,8 @@ func main() {
 | Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | `ctx`                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                | :heavy_check_mark:                                                                   | The context to use for the request.                                                  |
-| `request`                                                                            | [components.VirtualMachinePayload](../../models/components/virtualmachinepayload.md) | :heavy_check_mark:                                                                   | The request object to use for the request.                                           |
+| `virtualMachinePayload`                                                              | [components.VirtualMachinePayload](../../models/components/virtualmachinepayload.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `xCorrelationID`                                                                     | `*string`                                                                            | :heavy_minus_sign:                                                                   | N/A                                                                                  |
 | `opts`                                                                               | [][operations.Option](../../models/operations/option.md)                             | :heavy_minus_sign:                                                                   | The options for this request.                                                        |
 
 ### Response
@@ -264,6 +267,7 @@ func main() {
 
     res, err := s.VirtualMachines.List(ctx, operations.IndexVirtualMachineRequest{
         ExtraFieldsVirtualMachines: latitudeshgosdk.Pointer("credentials"),
+        XCorrelationID: latitudeshgosdk.Pointer("0ce993a3-3aa8-44b7-9d33-403f64424d82"),
     })
     if err != nil {
         log.Fatal(err)
@@ -414,10 +418,46 @@ func main() {
 
 ## UpdateVirtualMachine
 
-Updates a Virtual Machine's display name (hostname).
+Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+own, its `plan` for a vertical upgrade (202).
 
 
-### Example Usage
+### Example Usage: OK
+
+<!-- UsageSnippet language="go" operationID="update-virtual-machine" method="patch" path="/virtual_machines/{virtual_machine_id}" example="OK" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"github.com/latitudesh/latitudesh-go-sdk/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := latitudeshgosdk.New(
+        latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
+    )
+
+    res, err := s.VirtualMachines.UpdateVirtualMachine(ctx, "<id>", components.VirtualMachineUpdatePayload{
+        Data: components.VirtualMachineUpdatePayloadData{
+            Type: components.VirtualMachineUpdatePayloadTypeVirtualMachines,
+            Attributes: components.VirtualMachineUpdatePayloadAttributes{},
+        },
+    }, latitudeshgosdk.Pointer("ca5c35c5-926e-4318-945c-78e2e44be964"))
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.VirtualMachine != nil {
+        // handle response
+    }
+}
+```
+### Example Usage: Success
 
 <!-- UsageSnippet language="go" operationID="update-virtual-machine" method="patch" path="/virtual_machines/{virtual_machine_id}" example="Success" -->
 ```go
@@ -446,7 +486,7 @@ func main() {
                 Name: latitudeshgosdk.Pointer("my-updated-vm"),
             },
         },
-    })
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -463,6 +503,7 @@ func main() {
 | `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
 | `virtualMachineID`                                                                               | `string`                                                                                         | :heavy_check_mark:                                                                               | N/A                                                                                              |
 | `virtualMachineUpdatePayload`                                                                    | [components.VirtualMachineUpdatePayload](../../models/components/virtualmachineupdatepayload.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `xCorrelationID`                                                                                 | `*string`                                                                                        | :heavy_minus_sign:                                                                               | N/A                                                                                              |
 | `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
 
 ### Response
@@ -809,6 +850,110 @@ func main() {
 ### Response
 
 **[*operations.DestroyVirtualMachineNetworkAttachmentResponse](../../models/operations/destroyvirtualmachinenetworkattachmentresponse.md), error**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| components.APIError | 4XX, 5XX            | \*/\*               |
+
+## LockVirtualMachine
+
+Locks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="lock-virtual-machine" method="post" path="/virtual_machines/{virtual_machine_id}/lock" example="Success" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := latitudeshgosdk.New(
+        latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
+    )
+
+    res, err := s.VirtualMachines.LockVirtualMachine(ctx, "vm_GMy1DbW0ON50m")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.VirtualMachine != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `virtualMachineID`                                       | `string`                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.LockVirtualMachineResponse](../../models/operations/lockvirtualmachineresponse.md), error**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| components.APIError | 4XX, 5XX            | \*/\*               |
+
+## UnlockVirtualMachine
+
+Unlocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="unlock-virtual-machine" method="post" path="/virtual_machines/{virtual_machine_id}/unlock" example="Success" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := latitudeshgosdk.New(
+        latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
+    )
+
+    res, err := s.VirtualMachines.UnlockVirtualMachine(ctx, "vm_0MoLqJZ0q57pY")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.VirtualMachine != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `virtualMachineID`                                       | `string`                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.UnlockVirtualMachineResponse](../../models/operations/unlockvirtualmachineresponse.md), error**
 
 ### Errors
 

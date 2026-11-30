@@ -18,6 +18,13 @@ const (
 func (e ClusterRequirementsDataType) ToPointer() *ClusterRequirementsDataType {
 	return &e
 }
+
+// ClusterRequirementsDataTypeValues returns every known ClusterRequirementsDataType value in schema order.
+func ClusterRequirementsDataTypeValues() []ClusterRequirementsDataType {
+	return []ClusterRequirementsDataType{
+		ClusterRequirementsDataTypeClusterRequirements,
+	}
+}
 func (e *ClusterRequirementsDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -32,7 +39,7 @@ func (e *ClusterRequirementsDataType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// RequirementsState - draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+// RequirementsState - draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
 type RequirementsState string
 
 const (
@@ -43,6 +50,15 @@ const (
 
 func (e RequirementsState) ToPointer() *RequirementsState {
 	return &e
+}
+
+// RequirementsStateValues returns every known RequirementsState value in schema order.
+func RequirementsStateValues() []RequirementsState {
+	return []RequirementsState{
+		RequirementsStateDraft,
+		RequirementsStateAwaitingSignature,
+		RequirementsStateSigned,
+	}
 }
 func (e *RequirementsState) UnmarshalJSON(data []byte) error {
 	var v string
@@ -176,6 +192,17 @@ const (
 func (e ClusterRequirementsDataKind) ToPointer() *ClusterRequirementsDataKind {
 	return &e
 }
+
+// ClusterRequirementsDataKindValues returns every known ClusterRequirementsDataKind value in schema order.
+func ClusterRequirementsDataKindValues() []ClusterRequirementsDataKind {
+	return []ClusterRequirementsDataKind{
+		ClusterRequirementsDataKindGpu,
+		ClusterRequirementsDataKindCPU,
+		ClusterRequirementsDataKindStorage,
+		ClusterRequirementsDataKindManagement,
+		ClusterRequirementsDataKindOther,
+	}
+}
 func (e *ClusterRequirementsDataKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -281,6 +308,17 @@ const (
 func (e Kinds) ToPointer() *Kinds {
 	return &e
 }
+
+// KindsValues returns every known Kinds value in schema order.
+func KindsValues() []Kinds {
+	return []Kinds{
+		KindsGpu,
+		KindsCPU,
+		KindsStorage,
+		KindsManagement,
+		KindsOther,
+	}
+}
 func (e *Kinds) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -303,38 +341,38 @@ func (e *Kinds) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type Plans struct {
+type ClusterRequirementsDataPlans struct {
 	Slug      *string           `json:"slug,omitempty"`
 	Name      *string           `json:"name,omitempty"`
 	OsOptions []ClusterOsOption `json:"os_options,omitempty"`
 }
 
-func (p *Plans) GetSlug() *string {
-	if p == nil {
+func (c *ClusterRequirementsDataPlans) GetSlug() *string {
+	if c == nil {
 		return nil
 	}
-	return p.Slug
+	return c.Slug
 }
 
-func (p *Plans) GetName() *string {
-	if p == nil {
+func (c *ClusterRequirementsDataPlans) GetName() *string {
+	if c == nil {
 		return nil
 	}
-	return p.Name
+	return c.Name
 }
 
-func (p *Plans) GetOsOptions() []ClusterOsOption {
-	if p == nil {
+func (c *ClusterRequirementsDataPlans) GetOsOptions() []ClusterOsOption {
+	if c == nil {
 		return nil
 	}
-	return p.OsOptions
+	return c.OsOptions
 }
 
 // NodeGroupOptions - What a node group can be set to; null while the requirements are a draft
 type NodeGroupOptions struct {
-	Kinds          []Kinds `json:"kinds,omitempty"`
-	MaxServerCount *int64  `json:"max_server_count,omitempty"`
-	Plans          []Plans `json:"plans,omitempty"`
+	Kinds          []Kinds                        `json:"kinds,omitempty"`
+	MaxServerCount *int64                         `json:"max_server_count,omitempty"`
+	Plans          []ClusterRequirementsDataPlans `json:"plans,omitempty"`
 }
 
 func (n *NodeGroupOptions) GetKinds() []Kinds {
@@ -351,7 +389,7 @@ func (n *NodeGroupOptions) GetMaxServerCount() *int64 {
 	return n.MaxServerCount
 }
 
-func (n *NodeGroupOptions) GetPlans() []Plans {
+func (n *NodeGroupOptions) GetPlans() []ClusterRequirementsDataPlans {
 	if n == nil {
 		return nil
 	}
@@ -379,7 +417,7 @@ func (s *Signoff) GetSignedAt() *string {
 }
 
 type ClusterRequirementsDataAttributes struct {
-	// draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+	// draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
 	RequirementsState   *RequirementsState `json:"requirements_state,omitempty"`
 	RequirementsDueDate *types.Date        `json:"requirements_due_date,omitempty"`
 	// The cluster's requirements, and what is expected of each

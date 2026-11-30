@@ -17,6 +17,13 @@ const (
 func (e CreateVirtualMachineActionVirtualMachinesType) ToPointer() *CreateVirtualMachineActionVirtualMachinesType {
 	return &e
 }
+
+// CreateVirtualMachineActionVirtualMachinesTypeValues returns every known CreateVirtualMachineActionVirtualMachinesType value in schema order.
+func CreateVirtualMachineActionVirtualMachinesTypeValues() []CreateVirtualMachineActionVirtualMachinesType {
+	return []CreateVirtualMachineActionVirtualMachinesType{
+		CreateVirtualMachineActionVirtualMachinesTypeVirtualMachines,
+	}
+}
 func (e *CreateVirtualMachineActionVirtualMachinesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,15 @@ const (
 
 func (e CreateVirtualMachineActionVirtualMachinesAction) ToPointer() *CreateVirtualMachineActionVirtualMachinesAction {
 	return &e
+}
+
+// CreateVirtualMachineActionVirtualMachinesActionValues returns every known CreateVirtualMachineActionVirtualMachinesAction value in schema order.
+func CreateVirtualMachineActionVirtualMachinesActionValues() []CreateVirtualMachineActionVirtualMachinesAction {
+	return []CreateVirtualMachineActionVirtualMachinesAction{
+		CreateVirtualMachineActionVirtualMachinesActionPowerOn,
+		CreateVirtualMachineActionVirtualMachinesActionPowerOff,
+		CreateVirtualMachineActionVirtualMachinesActionReboot,
+	}
 }
 func (e *CreateVirtualMachineActionVirtualMachinesAction) UnmarshalJSON(data []byte) error {
 	var v string

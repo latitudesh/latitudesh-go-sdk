@@ -16,6 +16,13 @@ const (
 func (e UpdateClusterNodeGroupType) ToPointer() *UpdateClusterNodeGroupType {
 	return &e
 }
+
+// UpdateClusterNodeGroupTypeValues returns every known UpdateClusterNodeGroupType value in schema order.
+func UpdateClusterNodeGroupTypeValues() []UpdateClusterNodeGroupType {
+	return []UpdateClusterNodeGroupType{
+		UpdateClusterNodeGroupTypeClusterNodeGroups,
+	}
+}
 func (e *UpdateClusterNodeGroupType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,17 @@ const (
 
 func (e UpdateClusterNodeGroupKind) ToPointer() *UpdateClusterNodeGroupKind {
 	return &e
+}
+
+// UpdateClusterNodeGroupKindValues returns every known UpdateClusterNodeGroupKind value in schema order.
+func UpdateClusterNodeGroupKindValues() []UpdateClusterNodeGroupKind {
+	return []UpdateClusterNodeGroupKind{
+		UpdateClusterNodeGroupKindGpu,
+		UpdateClusterNodeGroupKindCPU,
+		UpdateClusterNodeGroupKindStorage,
+		UpdateClusterNodeGroupKindManagement,
+		UpdateClusterNodeGroupKindOther,
+	}
 }
 func (e *UpdateClusterNodeGroupKind) UnmarshalJSON(data []byte) error {
 	var v string

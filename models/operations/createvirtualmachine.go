@@ -6,6 +6,25 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
+type CreateVirtualMachineRequest struct {
+	XCorrelationID        *string                          `header:"style=simple,explode=false,name=X-Correlation-ID"`
+	VirtualMachinePayload components.VirtualMachinePayload `request:"mediaType=application/json"`
+}
+
+func (c *CreateVirtualMachineRequest) GetXCorrelationID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.XCorrelationID
+}
+
+func (c *CreateVirtualMachineRequest) GetVirtualMachinePayload() components.VirtualMachinePayload {
+	if c == nil {
+		return components.VirtualMachinePayload{}
+	}
+	return c.VirtualMachinePayload
+}
+
 type CreateVirtualMachineResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Created

@@ -18,6 +18,13 @@ const (
 func (e VirtualNetworkDataType) ToPointer() *VirtualNetworkDataType {
 	return &e
 }
+
+// VirtualNetworkDataTypeValues returns every known VirtualNetworkDataType value in schema order.
+func VirtualNetworkDataTypeValues() []VirtualNetworkDataType {
+	return []VirtualNetworkDataType{
+		VirtualNetworkDataTypeVirtualNetworks,
+	}
+}
 func (e *VirtualNetworkDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -144,7 +151,8 @@ type VirtualNetworkDataAttributes struct {
 	// Tags associated with the virtual network
 	Tags []VirtualNetworkDataTags `json:"tags,omitempty"`
 	// Whether this is an auto-provisioned storage service VLAN
-	Storage *bool `json:"storage,omitempty"`
+	Storage *bool   `json:"storage,omitempty"`
+	Site    *string `json:"site,omitempty"`
 }
 
 func (v VirtualNetworkDataAttributes) MarshalJSON() ([]byte, error) {
@@ -219,6 +227,13 @@ func (v *VirtualNetworkDataAttributes) GetStorage() *bool {
 		return nil
 	}
 	return v.Storage
+}
+
+func (v *VirtualNetworkDataAttributes) GetSite() *string {
+	if v == nil {
+		return nil
+	}
+	return v.Site
 }
 
 type VirtualNetworkData struct {

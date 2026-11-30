@@ -17,6 +17,13 @@ const (
 func (e PostUserDataUserDataType) ToPointer() *PostUserDataUserDataType {
 	return &e
 }
+
+// PostUserDataUserDataTypeValues returns every known PostUserDataUserDataType value in schema order.
+func PostUserDataUserDataTypeValues() []PostUserDataUserDataType {
+	return []PostUserDataUserDataType{
+		PostUserDataUserDataTypeUserData,
+	}
+}
 func (e *PostUserDataUserDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

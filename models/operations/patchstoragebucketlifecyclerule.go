@@ -8,30 +8,37 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
-type PatchStorageBucketLifecycleRuleType string
+type PatchStorageBucketLifecycleRuleObjectStorageType string
 
 const (
-	PatchStorageBucketLifecycleRuleTypeLifecycleRules PatchStorageBucketLifecycleRuleType = "lifecycle_rules"
+	PatchStorageBucketLifecycleRuleObjectStorageTypeLifecycleRules PatchStorageBucketLifecycleRuleObjectStorageType = "lifecycle_rules"
 )
 
-func (e PatchStorageBucketLifecycleRuleType) ToPointer() *PatchStorageBucketLifecycleRuleType {
+func (e PatchStorageBucketLifecycleRuleObjectStorageType) ToPointer() *PatchStorageBucketLifecycleRuleObjectStorageType {
 	return &e
 }
-func (e *PatchStorageBucketLifecycleRuleType) UnmarshalJSON(data []byte) error {
+
+// PatchStorageBucketLifecycleRuleObjectStorageTypeValues returns every known PatchStorageBucketLifecycleRuleObjectStorageType value in schema order.
+func PatchStorageBucketLifecycleRuleObjectStorageTypeValues() []PatchStorageBucketLifecycleRuleObjectStorageType {
+	return []PatchStorageBucketLifecycleRuleObjectStorageType{
+		PatchStorageBucketLifecycleRuleObjectStorageTypeLifecycleRules,
+	}
+}
+func (e *PatchStorageBucketLifecycleRuleObjectStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "lifecycle_rules":
-		*e = PatchStorageBucketLifecycleRuleType(v)
+		*e = PatchStorageBucketLifecycleRuleObjectStorageType(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for PatchStorageBucketLifecycleRuleType: %v", v)
+		return fmt.Errorf("invalid value for PatchStorageBucketLifecycleRuleObjectStorageType: %v", v)
 	}
 }
 
-type PatchStorageBucketLifecycleRuleAttributes struct {
+type PatchStorageBucketLifecycleRuleObjectStorageAttributes struct {
 	// Name of the lifecycle rule
 	Name string `json:"name"`
 	// Whether the rule is active
@@ -46,74 +53,74 @@ type PatchStorageBucketLifecycleRuleAttributes struct {
 	AbortMpuDaysAfterInitiation *int64 `json:"abort_mpu_days_after_initiation,omitempty"`
 }
 
-func (p *PatchStorageBucketLifecycleRuleAttributes) GetName() string {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageAttributes) GetName() string {
 	if p == nil {
 		return ""
 	}
 	return p.Name
 }
 
-func (p *PatchStorageBucketLifecycleRuleAttributes) GetEnabled() *bool {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageAttributes) GetEnabled() *bool {
 	if p == nil {
 		return nil
 	}
 	return p.Enabled
 }
 
-func (p *PatchStorageBucketLifecycleRuleAttributes) GetPrefix() *string {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageAttributes) GetPrefix() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Prefix
 }
 
-func (p *PatchStorageBucketLifecycleRuleAttributes) GetExpirationDays() *int64 {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageAttributes) GetExpirationDays() *int64 {
 	if p == nil {
 		return nil
 	}
 	return p.ExpirationDays
 }
 
-func (p *PatchStorageBucketLifecycleRuleAttributes) GetNoncurrentDays() *int64 {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageAttributes) GetNoncurrentDays() *int64 {
 	if p == nil {
 		return nil
 	}
 	return p.NoncurrentDays
 }
 
-func (p *PatchStorageBucketLifecycleRuleAttributes) GetAbortMpuDaysAfterInitiation() *int64 {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageAttributes) GetAbortMpuDaysAfterInitiation() *int64 {
 	if p == nil {
 		return nil
 	}
 	return p.AbortMpuDaysAfterInitiation
 }
 
-type PatchStorageBucketLifecycleRuleData struct {
-	Type       PatchStorageBucketLifecycleRuleType       `json:"type"`
-	Attributes PatchStorageBucketLifecycleRuleAttributes `json:"attributes"`
+type PatchStorageBucketLifecycleRuleObjectStorageData struct {
+	Type       PatchStorageBucketLifecycleRuleObjectStorageType       `json:"type"`
+	Attributes PatchStorageBucketLifecycleRuleObjectStorageAttributes `json:"attributes"`
 }
 
-func (p *PatchStorageBucketLifecycleRuleData) GetType() PatchStorageBucketLifecycleRuleType {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageData) GetType() PatchStorageBucketLifecycleRuleObjectStorageType {
 	if p == nil {
-		return PatchStorageBucketLifecycleRuleType("")
+		return PatchStorageBucketLifecycleRuleObjectStorageType("")
 	}
 	return p.Type
 }
 
-func (p *PatchStorageBucketLifecycleRuleData) GetAttributes() PatchStorageBucketLifecycleRuleAttributes {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageData) GetAttributes() PatchStorageBucketLifecycleRuleObjectStorageAttributes {
 	if p == nil {
-		return PatchStorageBucketLifecycleRuleAttributes{}
+		return PatchStorageBucketLifecycleRuleObjectStorageAttributes{}
 	}
 	return p.Attributes
 }
 
-type PatchStorageBucketLifecycleRuleRequestBody struct {
-	Data PatchStorageBucketLifecycleRuleData `json:"data"`
+type PatchStorageBucketLifecycleRuleObjectStorageRequestBody struct {
+	Data PatchStorageBucketLifecycleRuleObjectStorageData `json:"data"`
 }
 
-func (p *PatchStorageBucketLifecycleRuleRequestBody) GetData() PatchStorageBucketLifecycleRuleData {
+func (p *PatchStorageBucketLifecycleRuleObjectStorageRequestBody) GetData() PatchStorageBucketLifecycleRuleObjectStorageData {
 	if p == nil {
-		return PatchStorageBucketLifecycleRuleData{}
+		return PatchStorageBucketLifecycleRuleObjectStorageData{}
 	}
 	return p.Data
 }
@@ -122,8 +129,8 @@ type PatchStorageBucketLifecycleRuleRequest struct {
 	// The object storage bucket ID
 	BucketID string `pathParam:"style=simple,explode=false,name=bucket_id"`
 	// The lifecycle rule ID
-	ID          string                                     `pathParam:"style=simple,explode=false,name=id"`
-	RequestBody PatchStorageBucketLifecycleRuleRequestBody `request:"mediaType=application/vnd.api+json"`
+	ID          string                                                  `pathParam:"style=simple,explode=false,name=id"`
+	RequestBody PatchStorageBucketLifecycleRuleObjectStorageRequestBody `request:"mediaType=application/json"`
 }
 
 func (p *PatchStorageBucketLifecycleRuleRequest) GetBucketID() string {
@@ -140,9 +147,9 @@ func (p *PatchStorageBucketLifecycleRuleRequest) GetID() string {
 	return p.ID
 }
 
-func (p *PatchStorageBucketLifecycleRuleRequest) GetRequestBody() PatchStorageBucketLifecycleRuleRequestBody {
+func (p *PatchStorageBucketLifecycleRuleRequest) GetRequestBody() PatchStorageBucketLifecycleRuleObjectStorageRequestBody {
 	if p == nil {
-		return PatchStorageBucketLifecycleRuleRequestBody{}
+		return PatchStorageBucketLifecycleRuleObjectStorageRequestBody{}
 	}
 	return p.RequestBody
 }

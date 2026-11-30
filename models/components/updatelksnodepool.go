@@ -16,6 +16,13 @@ const (
 func (e UpdateLksNodePoolType) ToPointer() *UpdateLksNodePoolType {
 	return &e
 }
+
+// UpdateLksNodePoolTypeValues returns every known UpdateLksNodePoolType value in schema order.
+func UpdateLksNodePoolTypeValues() []UpdateLksNodePoolType {
+	return []UpdateLksNodePoolType{
+		UpdateLksNodePoolTypeLksNodePools,
+	}
+}
 func (e *UpdateLksNodePoolType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

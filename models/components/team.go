@@ -2,6 +2,11 @@
 
 package components
 
+import (
+	"encoding/json"
+	"fmt"
+)
+
 type TeamBilling struct {
 	ID                *string `json:"id,omitempty"`
 	CustomerBillingID *string `json:"customer_billing_id,omitempty"`
@@ -251,9 +256,40 @@ func (t *TeamAttributes) GetLimits() *TeamLimits {
 	return t.Limits
 }
 
+type TeamType string
+
+const (
+	TeamTypeTeams TeamType = "teams"
+)
+
+func (e TeamType) ToPointer() *TeamType {
+	return &e
+}
+
+// TeamTypeValues returns every known TeamType value in schema order.
+func TeamTypeValues() []TeamType {
+	return []TeamType{
+		TeamTypeTeams,
+	}
+}
+func (e *TeamType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "teams":
+		*e = TeamType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TeamType: %v", v)
+	}
+}
+
 type Team struct {
 	ID         *string         `json:"id,omitempty"`
 	Attributes *TeamAttributes `json:"attributes,omitempty"`
+	Type       *TeamType       `json:"type,omitempty"`
 }
 
 func (t *Team) GetID() *string {
@@ -268,4 +304,11 @@ func (t *Team) GetAttributes() *TeamAttributes {
 		return nil
 	}
 	return t.Attributes
+}
+
+func (t *Team) GetType() *TeamType {
+	if t == nil {
+		return nil
+	}
+	return t.Type
 }

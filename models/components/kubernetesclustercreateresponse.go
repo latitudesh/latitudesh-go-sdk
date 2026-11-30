@@ -2,25 +2,60 @@
 
 package components
 
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type KubernetesClusterCreateResponseType string
+
+const (
+	KubernetesClusterCreateResponseTypeKubernetesClusters KubernetesClusterCreateResponseType = "kubernetes_clusters"
+)
+
+func (e KubernetesClusterCreateResponseType) ToPointer() *KubernetesClusterCreateResponseType {
+	return &e
+}
+
+// KubernetesClusterCreateResponseTypeValues returns every known KubernetesClusterCreateResponseType value in schema order.
+func KubernetesClusterCreateResponseTypeValues() []KubernetesClusterCreateResponseType {
+	return []KubernetesClusterCreateResponseType{
+		KubernetesClusterCreateResponseTypeKubernetesClusters,
+	}
+}
+func (e *KubernetesClusterCreateResponseType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "kubernetes_clusters":
+		*e = KubernetesClusterCreateResponseType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for KubernetesClusterCreateResponseType: %v", v)
+	}
+}
+
 type KubernetesClusterCreateResponseAttributes struct {
 	// The cluster name
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 	// The cluster status (always 'provisioning' on creation)
-	Status *string `json:"status,omitempty"`
+	Status string `json:"status"`
 	// The URL endpoint for the Kubernetes API server
 	ControlPlaneEndpoint *string `json:"control_plane_endpoint,omitempty"`
 }
 
-func (k *KubernetesClusterCreateResponseAttributes) GetName() *string {
+func (k *KubernetesClusterCreateResponseAttributes) GetName() string {
 	if k == nil {
-		return nil
+		return ""
 	}
 	return k.Name
 }
 
-func (k *KubernetesClusterCreateResponseAttributes) GetStatus() *string {
+func (k *KubernetesClusterCreateResponseAttributes) GetStatus() string {
 	if k == nil {
-		return nil
+		return ""
 	}
 	return k.Status
 }
@@ -34,28 +69,28 @@ func (k *KubernetesClusterCreateResponseAttributes) GetControlPlaneEndpoint() *s
 
 type KubernetesClusterCreateResponseData struct {
 	// The cluster ID in hashed format (kc_<hash>)
-	ID         *string                                    `json:"id,omitempty"`
-	Type       *string                                    `json:"type,omitempty"`
-	Attributes *KubernetesClusterCreateResponseAttributes `json:"attributes,omitempty"`
+	ID         string                                    `json:"id"`
+	Type       KubernetesClusterCreateResponseType       `json:"type"`
+	Attributes KubernetesClusterCreateResponseAttributes `json:"attributes"`
 }
 
-func (k *KubernetesClusterCreateResponseData) GetID() *string {
+func (k *KubernetesClusterCreateResponseData) GetID() string {
 	if k == nil {
-		return nil
+		return ""
 	}
 	return k.ID
 }
 
-func (k *KubernetesClusterCreateResponseData) GetType() *string {
+func (k *KubernetesClusterCreateResponseData) GetType() KubernetesClusterCreateResponseType {
 	if k == nil {
-		return nil
+		return KubernetesClusterCreateResponseType("")
 	}
 	return k.Type
 }
 
-func (k *KubernetesClusterCreateResponseData) GetAttributes() *KubernetesClusterCreateResponseAttributes {
+func (k *KubernetesClusterCreateResponseData) GetAttributes() KubernetesClusterCreateResponseAttributes {
 	if k == nil {
-		return nil
+		return KubernetesClusterCreateResponseAttributes{}
 	}
 	return k.Attributes
 }

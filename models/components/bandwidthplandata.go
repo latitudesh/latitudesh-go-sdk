@@ -16,6 +16,13 @@ const (
 func (e BandwidthPlanDataType) ToPointer() *BandwidthPlanDataType {
 	return &e
 }
+
+// BandwidthPlanDataTypeValues returns every known BandwidthPlanDataType value in schema order.
+func BandwidthPlanDataTypeValues() []BandwidthPlanDataType {
+	return []BandwidthPlanDataType{
+		BandwidthPlanDataTypeBandwidthPlan,
+	}
+}
 func (e *BandwidthPlanDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

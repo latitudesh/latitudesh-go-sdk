@@ -9,41 +9,56 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
-type PostStorageBucketsType string
+type PostStorageBucketsObjectStorageType string
 
 const (
-	PostStorageBucketsTypeObjects PostStorageBucketsType = "objects"
+	PostStorageBucketsObjectStorageTypeObjects PostStorageBucketsObjectStorageType = "objects"
 )
 
-func (e PostStorageBucketsType) ToPointer() *PostStorageBucketsType {
+func (e PostStorageBucketsObjectStorageType) ToPointer() *PostStorageBucketsObjectStorageType {
 	return &e
 }
-func (e *PostStorageBucketsType) UnmarshalJSON(data []byte) error {
+
+// PostStorageBucketsObjectStorageTypeValues returns every known PostStorageBucketsObjectStorageType value in schema order.
+func PostStorageBucketsObjectStorageTypeValues() []PostStorageBucketsObjectStorageType {
+	return []PostStorageBucketsObjectStorageType{
+		PostStorageBucketsObjectStorageTypeObjects,
+	}
+}
+func (e *PostStorageBucketsObjectStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "objects":
-		*e = PostStorageBucketsType(v)
+		*e = PostStorageBucketsObjectStorageType(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for PostStorageBucketsType: %v", v)
+		return fmt.Errorf("invalid value for PostStorageBucketsObjectStorageType: %v", v)
 	}
 }
 
-// StorageClass - Backend storage tier. `standard` is the default S3-compatible tier. `high_performance` is a lower-latency, higher-throughput tier available in select regions only.
-type StorageClass string
+// PostStorageBucketsObjectStorageStorageClass - Backend storage tier. `standard` is the default S3-compatible tier. `high_performance` is a lower-latency, higher-throughput tier available in select regions only.
+type PostStorageBucketsObjectStorageStorageClass string
 
 const (
-	StorageClassStandard        StorageClass = "standard"
-	StorageClassHighPerformance StorageClass = "high_performance"
+	PostStorageBucketsObjectStorageStorageClassStandard        PostStorageBucketsObjectStorageStorageClass = "standard"
+	PostStorageBucketsObjectStorageStorageClassHighPerformance PostStorageBucketsObjectStorageStorageClass = "high_performance"
 )
 
-func (e StorageClass) ToPointer() *StorageClass {
+func (e PostStorageBucketsObjectStorageStorageClass) ToPointer() *PostStorageBucketsObjectStorageStorageClass {
 	return &e
 }
-func (e *StorageClass) UnmarshalJSON(data []byte) error {
+
+// PostStorageBucketsObjectStorageStorageClassValues returns every known PostStorageBucketsObjectStorageStorageClass value in schema order.
+func PostStorageBucketsObjectStorageStorageClassValues() []PostStorageBucketsObjectStorageStorageClass {
+	return []PostStorageBucketsObjectStorageStorageClass{
+		PostStorageBucketsObjectStorageStorageClassStandard,
+		PostStorageBucketsObjectStorageStorageClassHighPerformance,
+	}
+}
+func (e *PostStorageBucketsObjectStorageStorageClass) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -52,26 +67,35 @@ func (e *StorageClass) UnmarshalJSON(data []byte) error {
 	case "standard":
 		fallthrough
 	case "high_performance":
-		*e = StorageClass(v)
+		*e = PostStorageBucketsObjectStorageStorageClass(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for StorageClass: %v", v)
+		return fmt.Errorf("invalid value for PostStorageBucketsObjectStorageStorageClass: %v", v)
 	}
 }
 
-// RetentionMode - Object Lock retention mode applied to new objects. `GOVERNANCE` allows privileged users to override the retention; `COMPLIANCE` cannot be overridden by anyone. Only applies when `locking` is `true`.
-type RetentionMode string
+// PostStorageBucketsRetentionMode - Object Lock retention mode applied to new objects. `GOVERNANCE` allows privileged users to override the retention; `COMPLIANCE` cannot be overridden by anyone. Only applies when `locking` is `true`.
+type PostStorageBucketsRetentionMode string
 
 const (
-	RetentionModeNone       RetentionMode = "NONE"
-	RetentionModeCompliance RetentionMode = "COMPLIANCE"
-	RetentionModeGovernance RetentionMode = "GOVERNANCE"
+	PostStorageBucketsRetentionModeNone       PostStorageBucketsRetentionMode = "NONE"
+	PostStorageBucketsRetentionModeCompliance PostStorageBucketsRetentionMode = "COMPLIANCE"
+	PostStorageBucketsRetentionModeGovernance PostStorageBucketsRetentionMode = "GOVERNANCE"
 )
 
-func (e RetentionMode) ToPointer() *RetentionMode {
+func (e PostStorageBucketsRetentionMode) ToPointer() *PostStorageBucketsRetentionMode {
 	return &e
 }
-func (e *RetentionMode) UnmarshalJSON(data []byte) error {
+
+// PostStorageBucketsRetentionModeValues returns every known PostStorageBucketsRetentionMode value in schema order.
+func PostStorageBucketsRetentionModeValues() []PostStorageBucketsRetentionMode {
+	return []PostStorageBucketsRetentionMode{
+		PostStorageBucketsRetentionModeNone,
+		PostStorageBucketsRetentionModeCompliance,
+		PostStorageBucketsRetentionModeGovernance,
+	}
+}
+func (e *PostStorageBucketsRetentionMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -82,14 +106,84 @@ func (e *RetentionMode) UnmarshalJSON(data []byte) error {
 	case "COMPLIANCE":
 		fallthrough
 	case "GOVERNANCE":
-		*e = RetentionMode(v)
+		*e = PostStorageBucketsRetentionMode(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for RetentionMode: %v", v)
+		return fmt.Errorf("invalid value for PostStorageBucketsRetentionMode: %v", v)
 	}
 }
 
-type PostStorageBucketsAttributes struct {
+// PostStorageBucketsKeyFormat - Format of the log object keys. Defaults to SIMPLE_PREFIX.
+type PostStorageBucketsKeyFormat string
+
+const (
+	PostStorageBucketsKeyFormatSimplePrefix                  PostStorageBucketsKeyFormat = "SIMPLE_PREFIX"
+	PostStorageBucketsKeyFormatPartitionedPrefixEventTime    PostStorageBucketsKeyFormat = "PARTITIONED_PREFIX_EVENT_TIME"
+	PostStorageBucketsKeyFormatPartitionedPrefixDeliveryTime PostStorageBucketsKeyFormat = "PARTITIONED_PREFIX_DELIVERY_TIME"
+)
+
+func (e PostStorageBucketsKeyFormat) ToPointer() *PostStorageBucketsKeyFormat {
+	return &e
+}
+
+// PostStorageBucketsKeyFormatValues returns every known PostStorageBucketsKeyFormat value in schema order.
+func PostStorageBucketsKeyFormatValues() []PostStorageBucketsKeyFormat {
+	return []PostStorageBucketsKeyFormat{
+		PostStorageBucketsKeyFormatSimplePrefix,
+		PostStorageBucketsKeyFormatPartitionedPrefixEventTime,
+		PostStorageBucketsKeyFormatPartitionedPrefixDeliveryTime,
+	}
+}
+func (e *PostStorageBucketsKeyFormat) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "SIMPLE_PREFIX":
+		fallthrough
+	case "PARTITIONED_PREFIX_EVENT_TIME":
+		fallthrough
+	case "PARTITIONED_PREFIX_DELIVERY_TIME":
+		*e = PostStorageBucketsKeyFormat(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for PostStorageBucketsKeyFormat: %v", v)
+	}
+}
+
+// PostStorageBucketsBucketLogging - Delivers the access logs of this bucket to another bucket. Only supported for high_performance storage.
+type PostStorageBucketsBucketLogging struct {
+	// Bucket that receives the access logs, in the same project and region.
+	StorageID string `json:"storage_id"`
+	// Prefix for the log objects.
+	Prefix *string `json:"prefix,omitempty"`
+	// Format of the log object keys. Defaults to SIMPLE_PREFIX.
+	KeyFormat *PostStorageBucketsKeyFormat `json:"key_format,omitempty"`
+}
+
+func (p *PostStorageBucketsBucketLogging) GetStorageID() string {
+	if p == nil {
+		return ""
+	}
+	return p.StorageID
+}
+
+func (p *PostStorageBucketsBucketLogging) GetPrefix() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Prefix
+}
+
+func (p *PostStorageBucketsBucketLogging) GetKeyFormat() *PostStorageBucketsKeyFormat {
+	if p == nil {
+		return nil
+	}
+	return p.KeyFormat
+}
+
+type PostStorageBucketsObjectStorageAttributes struct {
 	// Project ID or slug
 	Project string `json:"project"`
 	// Object storage name. Cannot contain special characters or spaces.
@@ -101,124 +195,133 @@ type PostStorageBucketsAttributes struct {
 	// Customer identifier for scoped storage. Used when `scoped` is true to create customer-specific bucket isolation.
 	Customer *string `json:"customer,omitempty"`
 	// Backend storage tier. `standard` is the default S3-compatible tier. `high_performance` is a lower-latency, higher-throughput tier available in select regions only.
-	StorageClass *StorageClass `default:"standard" json:"storage_class"`
+	StorageClass *PostStorageBucketsObjectStorageStorageClass `default:"standard" json:"storage_class"`
 	// Enable S3 object versioning. Versioning can be suspended later unless Object Lock is enabled; enabling Object Lock requires versioning and prevents versioning from being suspended.
 	Versioning *bool `default:"false" json:"versioning"`
 	// Enable S3 Object Lock (WORM). Must be enabled at bucket creation; cannot be added to an existing bucket. When `locking` is `true`, `versioning` is automatically enabled.
 	Locking *bool `default:"false" json:"locking"`
 	// Object Lock retention mode applied to new objects. `GOVERNANCE` allows privileged users to override the retention; `COMPLIANCE` cannot be overridden by anyone. Only applies when `locking` is `true`.
-	RetentionMode *RetentionMode `default:"NONE" json:"retention_mode"`
+	RetentionMode *PostStorageBucketsRetentionMode `default:"NONE" json:"retention_mode"`
 	// Default retention period, in days, applied to new objects when Object Lock is enabled. Only applies when `locking` is `true`.
 	RetentionPeriod *int64 `json:"retention_period,omitempty"`
+	// Delivers the access logs of this bucket to another bucket. Only supported for high_performance storage.
+	BucketLogging *PostStorageBucketsBucketLogging `json:"bucket_logging,omitempty"`
 }
 
-func (p PostStorageBucketsAttributes) MarshalJSON() ([]byte, error) {
+func (p PostStorageBucketsObjectStorageAttributes) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(p, "", false)
 }
 
-func (p *PostStorageBucketsAttributes) UnmarshalJSON(data []byte) error {
+func (p *PostStorageBucketsObjectStorageAttributes) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (p *PostStorageBucketsAttributes) GetProject() string {
+func (p *PostStorageBucketsObjectStorageAttributes) GetProject() string {
 	if p == nil {
 		return ""
 	}
 	return p.Project
 }
 
-func (p *PostStorageBucketsAttributes) GetName() string {
+func (p *PostStorageBucketsObjectStorageAttributes) GetName() string {
 	if p == nil {
 		return ""
 	}
 	return p.Name
 }
 
-func (p *PostStorageBucketsAttributes) GetRegion() string {
+func (p *PostStorageBucketsObjectStorageAttributes) GetRegion() string {
 	if p == nil {
 		return ""
 	}
 	return p.Region
 }
 
-func (p *PostStorageBucketsAttributes) GetScoped() *bool {
+func (p *PostStorageBucketsObjectStorageAttributes) GetScoped() *bool {
 	if p == nil {
 		return nil
 	}
 	return p.Scoped
 }
 
-func (p *PostStorageBucketsAttributes) GetCustomer() *string {
+func (p *PostStorageBucketsObjectStorageAttributes) GetCustomer() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Customer
 }
 
-func (p *PostStorageBucketsAttributes) GetStorageClass() *StorageClass {
+func (p *PostStorageBucketsObjectStorageAttributes) GetStorageClass() *PostStorageBucketsObjectStorageStorageClass {
 	if p == nil {
 		return nil
 	}
 	return p.StorageClass
 }
 
-func (p *PostStorageBucketsAttributes) GetVersioning() *bool {
+func (p *PostStorageBucketsObjectStorageAttributes) GetVersioning() *bool {
 	if p == nil {
 		return nil
 	}
 	return p.Versioning
 }
 
-func (p *PostStorageBucketsAttributes) GetLocking() *bool {
+func (p *PostStorageBucketsObjectStorageAttributes) GetLocking() *bool {
 	if p == nil {
 		return nil
 	}
 	return p.Locking
 }
 
-func (p *PostStorageBucketsAttributes) GetRetentionMode() *RetentionMode {
+func (p *PostStorageBucketsObjectStorageAttributes) GetRetentionMode() *PostStorageBucketsRetentionMode {
 	if p == nil {
 		return nil
 	}
 	return p.RetentionMode
 }
 
-func (p *PostStorageBucketsAttributes) GetRetentionPeriod() *int64 {
+func (p *PostStorageBucketsObjectStorageAttributes) GetRetentionPeriod() *int64 {
 	if p == nil {
 		return nil
 	}
 	return p.RetentionPeriod
 }
 
-type PostStorageBucketsData struct {
-	Type       PostStorageBucketsType       `json:"type"`
-	Attributes PostStorageBucketsAttributes `json:"attributes"`
+func (p *PostStorageBucketsObjectStorageAttributes) GetBucketLogging() *PostStorageBucketsBucketLogging {
+	if p == nil {
+		return nil
+	}
+	return p.BucketLogging
 }
 
-func (p *PostStorageBucketsData) GetType() PostStorageBucketsType {
+type PostStorageBucketsObjectStorageData struct {
+	Type       PostStorageBucketsObjectStorageType       `json:"type"`
+	Attributes PostStorageBucketsObjectStorageAttributes `json:"attributes"`
+}
+
+func (p *PostStorageBucketsObjectStorageData) GetType() PostStorageBucketsObjectStorageType {
 	if p == nil {
-		return PostStorageBucketsType("")
+		return PostStorageBucketsObjectStorageType("")
 	}
 	return p.Type
 }
 
-func (p *PostStorageBucketsData) GetAttributes() PostStorageBucketsAttributes {
+func (p *PostStorageBucketsObjectStorageData) GetAttributes() PostStorageBucketsObjectStorageAttributes {
 	if p == nil {
-		return PostStorageBucketsAttributes{}
+		return PostStorageBucketsObjectStorageAttributes{}
 	}
 	return p.Attributes
 }
 
-type PostStorageBucketsRequestBody struct {
-	Data PostStorageBucketsData `json:"data"`
+type PostStorageBucketsObjectStorageRequestBody struct {
+	Data PostStorageBucketsObjectStorageData `json:"data"`
 }
 
-func (p *PostStorageBucketsRequestBody) GetData() PostStorageBucketsData {
+func (p *PostStorageBucketsObjectStorageRequestBody) GetData() PostStorageBucketsObjectStorageData {
 	if p == nil {
-		return PostStorageBucketsData{}
+		return PostStorageBucketsObjectStorageData{}
 	}
 	return p.Data
 }

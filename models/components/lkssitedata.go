@@ -16,6 +16,13 @@ const (
 func (e LksSiteDataType) ToPointer() *LksSiteDataType {
 	return &e
 }
+
+// LksSiteDataTypeValues returns every known LksSiteDataType value in schema order.
+func LksSiteDataTypeValues() []LksSiteDataType {
+	return []LksSiteDataType{
+		LksSiteDataTypeLksSites,
+	}
+}
 func (e *LksSiteDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

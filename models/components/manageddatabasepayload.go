@@ -16,6 +16,13 @@ const (
 func (e ManagedDatabasePayloadType) ToPointer() *ManagedDatabasePayloadType {
 	return &e
 }
+
+// ManagedDatabasePayloadTypeValues returns every known ManagedDatabasePayloadType value in schema order.
+func ManagedDatabasePayloadTypeValues() []ManagedDatabasePayloadType {
+	return []ManagedDatabasePayloadType{
+		ManagedDatabasePayloadTypeManagedDatabases,
+	}
+}
 func (e *ManagedDatabasePayloadType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,14 @@ const (
 func (e ManagedDatabasePayloadBilling) ToPointer() *ManagedDatabasePayloadBilling {
 	return &e
 }
+
+// ManagedDatabasePayloadBillingValues returns every known ManagedDatabasePayloadBilling value in schema order.
+func ManagedDatabasePayloadBillingValues() []ManagedDatabasePayloadBilling {
+	return []ManagedDatabasePayloadBilling{
+		ManagedDatabasePayloadBillingMonthly,
+		ManagedDatabasePayloadBillingYearly,
+	}
+}
 func (e *ManagedDatabasePayloadBilling) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -57,15 +72,15 @@ func (e *ManagedDatabasePayloadBilling) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// ManagedDatabasePayloadRecovery - Restore from a source database backup at create (postgres only)
+// ManagedDatabasePayloadRecovery - Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.
 type ManagedDatabasePayloadRecovery struct {
-	SourceDatabaseName *string `json:"sourceDatabaseName,omitempty"`
+	SourceDatabaseName string  `json:"sourceDatabaseName"`
 	BackupID           *string `json:"backupId,omitempty"`
 }
 
-func (m *ManagedDatabasePayloadRecovery) GetSourceDatabaseName() *string {
+func (m *ManagedDatabasePayloadRecovery) GetSourceDatabaseName() string {
 	if m == nil {
-		return nil
+		return ""
 	}
 	return m.SourceDatabaseName
 }
@@ -96,8 +111,8 @@ type ManagedDatabasePayloadAttributes struct {
 	Pooler map[string]any `json:"pooler,omitempty"`
 	// Scheduled backup configuration at create (postgres only)
 	Backup map[string]any `json:"backup,omitempty"`
-	// Restore from a source database backup at create (postgres only)
-	Recovery *ManagedDatabasePayloadRecovery `json:"recovery,omitempty"`
+	// Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.
+	Recovery ManagedDatabasePayloadRecovery `json:"recovery"`
 	// Optional. Reserved for cross-region read replicas (postgres only): accepted and validated, but replica provisioning is not yet active.
 	ReplicaRegions []string `json:"replica_regions,omitempty"`
 }
@@ -165,9 +180,9 @@ func (m *ManagedDatabasePayloadAttributes) GetBackup() map[string]any {
 	return m.Backup
 }
 
-func (m *ManagedDatabasePayloadAttributes) GetRecovery() *ManagedDatabasePayloadRecovery {
+func (m *ManagedDatabasePayloadAttributes) GetRecovery() ManagedDatabasePayloadRecovery {
 	if m == nil {
-		return nil
+		return ManagedDatabasePayloadRecovery{}
 	}
 	return m.Recovery
 }

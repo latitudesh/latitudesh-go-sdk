@@ -13,6 +13,7 @@
 * [PostStorageBuckets](#poststoragebuckets) - Create bucket
 * [GetStorageBucket](#getstoragebucket) - Retrieve bucket
 * [DeleteStorageBuckets](#deletestoragebuckets) - Delete bucket
+* [PatchStorageBuckets](#patchstoragebuckets) - Update bucket
 * [GetStorageBucketLifecycleRules](#getstoragebucketlifecyclerules) - List lifecycle rules
 * [PostStorageBucketLifecycleRules](#poststoragebucketlifecyclerules) - Create lifecycle rule
 * [GetStorageBucketLifecycleRule](#getstoragebucketlifecyclerule) - Retrieve lifecycle rule
@@ -101,14 +102,14 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysRequestBody{
-        Data: operations.PostStorageAccessKeysData{
-            Type: operations.PostStorageAccessKeysTypeAccessKeys,
-            Attributes: operations.PostStorageAccessKeysAttributes{
+    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysObjectStorageRequestBody{
+        Data: operations.PostStorageAccessKeysObjectStorageData{
+            Type: operations.PostStorageAccessKeysObjectStorageTypeAccessKeys,
+            Attributes: operations.PostStorageAccessKeysObjectStorageAttributes{
                 Project: "<value>",
-                AccessKeyStorageClass: operations.AccessKeyStorageClassHighPerformance,
+                StorageClass: operations.StorageClassHighPerformance,
                 Name: "<value>",
-                AccessScope: operations.AccessScopeLimitedAccess,
+                AccessScope: operations.PostStorageAccessKeysAccessScopeLimitedAccess,
                 Region: "<value>",
             },
         },
@@ -142,14 +143,14 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysRequestBody{
-        Data: operations.PostStorageAccessKeysData{
-            Type: operations.PostStorageAccessKeysTypeAccessKeys,
-            Attributes: operations.PostStorageAccessKeysAttributes{
+    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysObjectStorageRequestBody{
+        Data: operations.PostStorageAccessKeysObjectStorageData{
+            Type: operations.PostStorageAccessKeysObjectStorageTypeAccessKeys,
+            Attributes: operations.PostStorageAccessKeysObjectStorageAttributes{
                 Project: "proj_6059EqYkOQj8p",
-                AccessKeyStorageClass: operations.AccessKeyStorageClassStandard,
+                StorageClass: operations.StorageClassStandard,
                 Name: "my-access-key",
-                AccessScope: operations.AccessScopeFullaccess,
+                AccessScope: operations.PostStorageAccessKeysAccessScopeFullaccess,
                 Region: "DAL",
             },
         },
@@ -183,23 +184,23 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysRequestBody{
-        Data: operations.PostStorageAccessKeysData{
-            Type: operations.PostStorageAccessKeysTypeAccessKeys,
-            Attributes: operations.PostStorageAccessKeysAttributes{
+    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysObjectStorageRequestBody{
+        Data: operations.PostStorageAccessKeysObjectStorageData{
+            Type: operations.PostStorageAccessKeysObjectStorageTypeAccessKeys,
+            Attributes: operations.PostStorageAccessKeysObjectStorageAttributes{
                 Project: "proj_6059EqYkOQj8p",
-                AccessKeyStorageClass: operations.AccessKeyStorageClassStandard,
+                StorageClass: operations.StorageClassStandard,
                 Name: "my-limited-key",
-                AccessScope: operations.AccessScopeLimitedAccess,
+                AccessScope: operations.PostStorageAccessKeysAccessScopeLimitedAccess,
                 Region: "DAL",
-                BucketPermissions: []operations.BucketPermissions{
-                    operations.BucketPermissions{
+                BucketPermissions: []operations.PostStorageAccessKeysBucketPermissions{
+                    operations.PostStorageAccessKeysBucketPermissions{
                         BucketID: "bkt_6VE1Wd37dXnZJ",
-                        Permission: operations.PermissionReadonly,
+                        Permission: operations.PostStorageAccessKeysPermissionReadonly,
                     },
-                    operations.BucketPermissions{
+                    operations.PostStorageAccessKeysBucketPermissions{
                         BucketID: "bkt_7WF2Xe48eYoAK",
-                        Permission: operations.PermissionRw,
+                        Permission: operations.PostStorageAccessKeysPermissionRw,
                     },
                 },
             },
@@ -234,14 +235,14 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysRequestBody{
-        Data: operations.PostStorageAccessKeysData{
-            Type: operations.PostStorageAccessKeysTypeAccessKeys,
-            Attributes: operations.PostStorageAccessKeysAttributes{
+    res, err := s.ObjectStorage.PostStorageAccessKeys(ctx, operations.PostStorageAccessKeysObjectStorageRequestBody{
+        Data: operations.PostStorageAccessKeysObjectStorageData{
+            Type: operations.PostStorageAccessKeysObjectStorageTypeAccessKeys,
+            Attributes: operations.PostStorageAccessKeysObjectStorageAttributes{
                 Project: "<value>",
-                AccessKeyStorageClass: operations.AccessKeyStorageClassHighPerformance,
+                StorageClass: operations.StorageClassHighPerformance,
                 Name: "<value>",
-                AccessScope: operations.AccessScopeLimitedAccess,
+                AccessScope: operations.PostStorageAccessKeysAccessScopeLimitedAccess,
                 Region: "<value>",
             },
         },
@@ -257,11 +258,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
-| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |
-| `request`                                                                                                  | [operations.PostStorageAccessKeysRequestBody](../../models/operations/poststorageaccesskeysrequestbody.md) | :heavy_check_mark:                                                                                         | The request object to use for the request.                                                                 |
-| `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
+| Parameter                                                                                                                            | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                                | :heavy_check_mark:                                                                                                                   | The context to use for the request.                                                                                                  |
+| `request`                                                                                                                            | [operations.PostStorageAccessKeysObjectStorageRequestBody](../../models/operations/poststorageaccesskeysobjectstoragerequestbody.md) | :heavy_check_mark:                                                                                                                   | The request object to use for the request.                                                                                           |
+| `opts`                                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                                             | :heavy_minus_sign:                                                                                                                   | The options for this request.                                                                                                        |
 
 ### Response
 
@@ -451,6 +452,7 @@ import(
 	"context"
 	"os"
 	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"github.com/latitudesh/latitudesh-go-sdk/models/operations"
 	"log"
 )
 
@@ -461,23 +463,35 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.GetStorageBuckets(ctx, nil)
+    res, err := s.ObjectStorage.GetStorageBuckets(ctx, operations.GetStorageBucketsRequest{})
     if err != nil {
         log.Fatal(err)
     }
     if res.ObjectStorages != nil {
-        // handle response
+        for {
+            // handle items
+
+            res, err = res.Next()
+
+            if err != nil {
+                // handle error
+            }
+
+            if res == nil {
+                break
+            }
+        }
     }
 }
 ```
 
 ### Parameters
 
-| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
-| `filterProject`                                          | `*string`                                                | :heavy_minus_sign:                                       | The project ID or Slug to filter by                      |
-| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `request`                                                                                  | [operations.GetStorageBucketsRequest](../../models/operations/getstoragebucketsrequest.md) | :heavy_check_mark:                                                                         | The request object to use for the request.                                                 |
+| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
 
 ### Response
 
@@ -485,10 +499,9 @@ func main() {
 
 ### Errors
 
-| Error Type               | Status Code              | Content Type             |
-| ------------------------ | ------------------------ | ------------------------ |
-| components.ErrorObject   | 403                      | application/vnd.api+json |
-| components.APIError      | 4XX, 5XX                 | \*/\*                    |
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| components.APIError | 4XX, 5XX            | \*/\*               |
 
 ## PostStorageBuckets
 
@@ -515,10 +528,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsRequestBody{
-        Data: operations.PostStorageBucketsData{
-            Type: operations.PostStorageBucketsTypeObjects,
-            Attributes: operations.PostStorageBucketsAttributes{
+    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsObjectStorageRequestBody{
+        Data: operations.PostStorageBucketsObjectStorageData{
+            Type: operations.PostStorageBucketsObjectStorageTypeObjects,
+            Attributes: operations.PostStorageBucketsObjectStorageAttributes{
                 Project: "proj_6059EqYkOQj8p",
                 Name: "my-bucket",
                 Region: "DAL",
@@ -554,10 +567,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsRequestBody{
-        Data: operations.PostStorageBucketsData{
-            Type: operations.PostStorageBucketsTypeObjects,
-            Attributes: operations.PostStorageBucketsAttributes{
+    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsObjectStorageRequestBody{
+        Data: operations.PostStorageBucketsObjectStorageData{
+            Type: operations.PostStorageBucketsObjectStorageTypeObjects,
+            Attributes: operations.PostStorageBucketsObjectStorageAttributes{
                 Project: "proj_6059EqYkOQj8p",
                 Name: "customer-bucket",
                 Region: "DAL",
@@ -595,10 +608,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsRequestBody{
-        Data: operations.PostStorageBucketsData{
-            Type: operations.PostStorageBucketsTypeObjects,
-            Attributes: operations.PostStorageBucketsAttributes{
+    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsObjectStorageRequestBody{
+        Data: operations.PostStorageBucketsObjectStorageData{
+            Type: operations.PostStorageBucketsObjectStorageTypeObjects,
+            Attributes: operations.PostStorageBucketsObjectStorageAttributes{
                 Project: "<value>",
                 Name: "<value>",
                 Region: "<value>",
@@ -634,10 +647,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsRequestBody{
-        Data: operations.PostStorageBucketsData{
-            Type: operations.PostStorageBucketsTypeObjects,
-            Attributes: operations.PostStorageBucketsAttributes{
+    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsObjectStorageRequestBody{
+        Data: operations.PostStorageBucketsObjectStorageData{
+            Type: operations.PostStorageBucketsObjectStorageTypeObjects,
+            Attributes: operations.PostStorageBucketsObjectStorageAttributes{
                 Project: "<value>",
                 Name: "<value>",
                 Region: "<value>",
@@ -673,10 +686,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsRequestBody{
-        Data: operations.PostStorageBucketsData{
-            Type: operations.PostStorageBucketsTypeObjects,
-            Attributes: operations.PostStorageBucketsAttributes{
+    res, err := s.ObjectStorage.PostStorageBuckets(ctx, operations.PostStorageBucketsObjectStorageRequestBody{
+        Data: operations.PostStorageBucketsObjectStorageData{
+            Type: operations.PostStorageBucketsObjectStorageTypeObjects,
+            Attributes: operations.PostStorageBucketsObjectStorageAttributes{
                 Project: "<value>",
                 Name: "<value>",
                 Region: "<value>",
@@ -694,11 +707,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
-| `request`                                                                                            | [operations.PostStorageBucketsRequestBody](../../models/operations/poststoragebucketsrequestbody.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
-| `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+| Parameter                                                                                                                      | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                                                          | :heavy_check_mark:                                                                                                             | The context to use for the request.                                                                                            |
+| `request`                                                                                                                      | [operations.PostStorageBucketsObjectStorageRequestBody](../../models/operations/poststoragebucketsobjectstoragerequestbody.md) | :heavy_check_mark:                                                                                                             | The request object to use for the request.                                                                                     |
+| `opts`                                                                                                                         | [][operations.Option](../../models/operations/option.md)                                                                       | :heavy_minus_sign:                                                                                                             | The options for this request.                                                                                                  |
 
 ### Response
 
@@ -736,7 +749,7 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.GetStorageBucket(ctx, "<id>")
+    res, err := s.ObjectStorage.GetStorageBucket(ctx, "<id>", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -748,11 +761,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
-| `id`                                                     | `string`                                                 | :heavy_check_mark:                                       | The object storage ID                                    |
-| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+| Parameter                                                                                                                                                                                            | Type                                                                                                                                                                                                 | Required                                                                                                                                                                                             | Description                                                                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                   | The context to use for the request.                                                                                                                                                                  |
+| `id`                                                                                                                                                                                                 | `string`                                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                                   | The object storage ID                                                                                                                                                                                |
+| `extraFieldsObjectStorages`                                                                                                                                                                          | `*string`                                                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                   | The `credentials` are provided as extra attributes that are lazy loaded. Only the storage creator may request them. To request, set `extra_fields[object_storages]=credentials` in the query string. |
+| `opts`                                                                                                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                   | The options for this request.                                                                                                                                                                        |
 
 ### Response
 
@@ -762,7 +776,7 @@ func main() {
 
 | Error Type               | Status Code              | Content Type             |
 | ------------------------ | ------------------------ | ------------------------ |
-| components.ErrorObject   | 403, 404                 | application/vnd.api+json |
+| components.ErrorObject   | 404                      | application/vnd.api+json |
 | components.APIError      | 4XX, 5XX                 | \*/\*                    |
 
 ## DeleteStorageBuckets
@@ -819,6 +833,67 @@ func main() {
 | components.ErrorObject   | 500                      | application/vnd.api+json |
 | components.APIError      | 4XX, 5XX                 | \*/\*                    |
 
+## PatchStorageBuckets
+
+Updates versioning, locking and bucket logging settings for an object storage bucket.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patch-storage-buckets" method="patch" path="/storage/buckets/{id}" example="OK" -->
+```go
+package main
+
+import(
+	"context"
+	"os"
+	latitudeshgosdk "github.com/latitudesh/latitudesh-go-sdk"
+	"github.com/latitudesh/latitudesh-go-sdk/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := latitudeshgosdk.New(
+        latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
+    )
+
+    res, err := s.ObjectStorage.PatchStorageBuckets(ctx, "bucket_KXgRdRyoOv9k5", operations.PatchStorageBucketsObjectStorageRequestBody{
+        Data: operations.PatchStorageBucketsObjectStorageData{
+            Type: operations.PatchStorageBucketsObjectStorageTypeObjects,
+            Attributes: operations.PatchStorageBucketsObjectStorageAttributes{
+                Versioning: latitudeshgosdk.Pointer(true),
+            },
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                        | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                                            | :heavy_check_mark:                                                                                                               | The context to use for the request.                                                                                              |
+| `id`                                                                                                                             | `string`                                                                                                                         | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
+| `requestBody`                                                                                                                    | [operations.PatchStorageBucketsObjectStorageRequestBody](../../models/operations/patchstoragebucketsobjectstoragerequestbody.md) | :heavy_check_mark:                                                                                                               | N/A                                                                                                                              |
+| `opts`                                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                                         | :heavy_minus_sign:                                                                                                               | The options for this request.                                                                                                    |
+
+### Response
+
+**[*operations.PatchStorageBucketsResponse](../../models/operations/patchstoragebucketsresponse.md), error**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| components.APIError | 4XX, 5XX            | \*/\*               |
+
 ## GetStorageBucketLifecycleRules
 
 Lists all lifecycle rules for a specific object storage bucket.
@@ -869,7 +944,7 @@ func main() {
 
 | Error Type               | Status Code              | Content Type             |
 | ------------------------ | ------------------------ | ------------------------ |
-| components.ErrorObject   | 403, 404                 | application/vnd.api+json |
+| components.ErrorObject   | 404                      | application/vnd.api+json |
 | components.APIError      | 4XX, 5XX                 | \*/\*                    |
 
 ## PostStorageBucketLifecycleRules
@@ -897,10 +972,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesRequestBody{
-        Data: operations.PostStorageBucketLifecycleRulesData{
-            Type: operations.PostStorageBucketLifecycleRulesTypeLifecycleRules,
-            Attributes: operations.PostStorageBucketLifecycleRulesAttributes{
+    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesObjectStorageRequestBody{
+        Data: operations.PostStorageBucketLifecycleRulesObjectStorageData{
+            Type: operations.PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules,
+            Attributes: operations.PostStorageBucketLifecycleRulesObjectStorageAttributes{
                 Name: "delete-old-logs",
                 Prefix: latitudeshgosdk.Pointer("logs/"),
                 ExpirationDays: 30,
@@ -936,10 +1011,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesRequestBody{
-        Data: operations.PostStorageBucketLifecycleRulesData{
-            Type: operations.PostStorageBucketLifecycleRulesTypeLifecycleRules,
-            Attributes: operations.PostStorageBucketLifecycleRulesAttributes{
+    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesObjectStorageRequestBody{
+        Data: operations.PostStorageBucketLifecycleRulesObjectStorageData{
+            Type: operations.PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules,
+            Attributes: operations.PostStorageBucketLifecycleRulesObjectStorageAttributes{
                 Name: "full-cleanup-rule",
                 Prefix: latitudeshgosdk.Pointer("temp/"),
                 ExpirationDays: 30,
@@ -977,10 +1052,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesRequestBody{
-        Data: operations.PostStorageBucketLifecycleRulesData{
-            Type: operations.PostStorageBucketLifecycleRulesTypeLifecycleRules,
-            Attributes: operations.PostStorageBucketLifecycleRulesAttributes{
+    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesObjectStorageRequestBody{
+        Data: operations.PostStorageBucketLifecycleRulesObjectStorageData{
+            Type: operations.PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules,
+            Attributes: operations.PostStorageBucketLifecycleRulesObjectStorageAttributes{
                 Name: "<value>",
                 ExpirationDays: 69486,
             },
@@ -1015,10 +1090,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesRequestBody{
-        Data: operations.PostStorageBucketLifecycleRulesData{
-            Type: operations.PostStorageBucketLifecycleRulesTypeLifecycleRules,
-            Attributes: operations.PostStorageBucketLifecycleRulesAttributes{
+    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesObjectStorageRequestBody{
+        Data: operations.PostStorageBucketLifecycleRulesObjectStorageData{
+            Type: operations.PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules,
+            Attributes: operations.PostStorageBucketLifecycleRulesObjectStorageAttributes{
                 Name: "<value>",
                 ExpirationDays: 69486,
             },
@@ -1053,10 +1128,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesRequestBody{
-        Data: operations.PostStorageBucketLifecycleRulesData{
-            Type: operations.PostStorageBucketLifecycleRulesTypeLifecycleRules,
-            Attributes: operations.PostStorageBucketLifecycleRulesAttributes{
+    res, err := s.ObjectStorage.PostStorageBucketLifecycleRules(ctx, "<id>", operations.PostStorageBucketLifecycleRulesObjectStorageRequestBody{
+        Data: operations.PostStorageBucketLifecycleRulesObjectStorageData{
+            Type: operations.PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules,
+            Attributes: operations.PostStorageBucketLifecycleRulesObjectStorageAttributes{
                 Name: "<value>",
                 ExpirationDays: 69486,
             },
@@ -1073,12 +1148,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                                                      | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `ctx`                                                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                                                          | :heavy_check_mark:                                                                                                             | The context to use for the request.                                                                                            |
-| `bucketID`                                                                                                                     | `string`                                                                                                                       | :heavy_check_mark:                                                                                                             | The object storage bucket ID                                                                                                   |
-| `requestBody`                                                                                                                  | [operations.PostStorageBucketLifecycleRulesRequestBody](../../models/operations/poststoragebucketlifecyclerulesrequestbody.md) | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
-| `opts`                                                                                                                         | [][operations.Option](../../models/operations/option.md)                                                                       | :heavy_minus_sign:                                                                                                             | The options for this request.                                                                                                  |
+| Parameter                                                                                                                                                | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                                                    | :heavy_check_mark:                                                                                                                                       | The context to use for the request.                                                                                                                      |
+| `bucketID`                                                                                                                                               | `string`                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The object storage bucket ID                                                                                                                             |
+| `requestBody`                                                                                                                                            | [operations.PostStorageBucketLifecycleRulesObjectStorageRequestBody](../../models/operations/poststoragebucketlifecyclerulesobjectstoragerequestbody.md) | :heavy_check_mark:                                                                                                                                       | N/A                                                                                                                                                      |
+| `opts`                                                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                                                 | :heavy_minus_sign:                                                                                                                                       | The options for this request.                                                                                                                            |
 
 ### Response
 
@@ -1143,7 +1218,7 @@ func main() {
 
 | Error Type               | Status Code              | Content Type             |
 | ------------------------ | ------------------------ | ------------------------ |
-| components.ErrorObject   | 403, 404                 | application/vnd.api+json |
+| components.ErrorObject   | 404                      | application/vnd.api+json |
 | components.APIError      | 4XX, 5XX                 | \*/\*                    |
 
 ## DeleteStorageBucketLifecycleRule
@@ -1226,10 +1301,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleRequestBody{
-        Data: operations.PatchStorageBucketLifecycleRuleData{
-            Type: operations.PatchStorageBucketLifecycleRuleTypeLifecycleRules,
-            Attributes: operations.PatchStorageBucketLifecycleRuleAttributes{
+    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleObjectStorageRequestBody{
+        Data: operations.PatchStorageBucketLifecycleRuleObjectStorageData{
+            Type: operations.PatchStorageBucketLifecycleRuleObjectStorageTypeLifecycleRules,
+            Attributes: operations.PatchStorageBucketLifecycleRuleObjectStorageAttributes{
                 Name: "<value>",
             },
         },
@@ -1263,10 +1338,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleRequestBody{
-        Data: operations.PatchStorageBucketLifecycleRuleData{
-            Type: operations.PatchStorageBucketLifecycleRuleTypeLifecycleRules,
-            Attributes: operations.PatchStorageBucketLifecycleRuleAttributes{
+    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleObjectStorageRequestBody{
+        Data: operations.PatchStorageBucketLifecycleRuleObjectStorageData{
+            Type: operations.PatchStorageBucketLifecycleRuleObjectStorageTypeLifecycleRules,
+            Attributes: operations.PatchStorageBucketLifecycleRuleObjectStorageAttributes{
                 Name: "<value>",
             },
         },
@@ -1300,10 +1375,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleRequestBody{
-        Data: operations.PatchStorageBucketLifecycleRuleData{
-            Type: operations.PatchStorageBucketLifecycleRuleTypeLifecycleRules,
-            Attributes: operations.PatchStorageBucketLifecycleRuleAttributes{
+    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleObjectStorageRequestBody{
+        Data: operations.PatchStorageBucketLifecycleRuleObjectStorageData{
+            Type: operations.PatchStorageBucketLifecycleRuleObjectStorageTypeLifecycleRules,
+            Attributes: operations.PatchStorageBucketLifecycleRuleObjectStorageAttributes{
                 Name: "<value>",
             },
         },
@@ -1337,10 +1412,10 @@ func main() {
         latitudeshgosdk.WithSecurity(os.Getenv("LATITUDESH_BEARER")),
     )
 
-    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleRequestBody{
-        Data: operations.PatchStorageBucketLifecycleRuleData{
-            Type: operations.PatchStorageBucketLifecycleRuleTypeLifecycleRules,
-            Attributes: operations.PatchStorageBucketLifecycleRuleAttributes{
+    res, err := s.ObjectStorage.PatchStorageBucketLifecycleRule(ctx, "<id>", "<id>", operations.PatchStorageBucketLifecycleRuleObjectStorageRequestBody{
+        Data: operations.PatchStorageBucketLifecycleRuleObjectStorageData{
+            Type: operations.PatchStorageBucketLifecycleRuleObjectStorageTypeLifecycleRules,
+            Attributes: operations.PatchStorageBucketLifecycleRuleObjectStorageAttributes{
                 Name: "delete-old-logs",
                 Enabled: latitudeshgosdk.Pointer(false),
                 ExpirationDays: latitudeshgosdk.Pointer[int64](60),
@@ -1358,13 +1433,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                                                      | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `ctx`                                                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                                                          | :heavy_check_mark:                                                                                                             | The context to use for the request.                                                                                            |
-| `bucketID`                                                                                                                     | `string`                                                                                                                       | :heavy_check_mark:                                                                                                             | The object storage bucket ID                                                                                                   |
-| `id`                                                                                                                           | `string`                                                                                                                       | :heavy_check_mark:                                                                                                             | The lifecycle rule ID                                                                                                          |
-| `requestBody`                                                                                                                  | [operations.PatchStorageBucketLifecycleRuleRequestBody](../../models/operations/patchstoragebucketlifecyclerulerequestbody.md) | :heavy_check_mark:                                                                                                             | N/A                                                                                                                            |
-| `opts`                                                                                                                         | [][operations.Option](../../models/operations/option.md)                                                                       | :heavy_minus_sign:                                                                                                             | The options for this request.                                                                                                  |
+| Parameter                                                                                                                                                | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                                                    | :heavy_check_mark:                                                                                                                                       | The context to use for the request.                                                                                                                      |
+| `bucketID`                                                                                                                                               | `string`                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The object storage bucket ID                                                                                                                             |
+| `id`                                                                                                                                                     | `string`                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The lifecycle rule ID                                                                                                                                    |
+| `requestBody`                                                                                                                                            | [operations.PatchStorageBucketLifecycleRuleObjectStorageRequestBody](../../models/operations/patchstoragebucketlifecycleruleobjectstoragerequestbody.md) | :heavy_check_mark:                                                                                                                                       | N/A                                                                                                                                                      |
+| `opts`                                                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                                                 | :heavy_minus_sign:                                                                                                                                       | The options for this request.                                                                                                                            |
 
 ### Response
 
@@ -1428,5 +1503,5 @@ func main() {
 
 | Error Type               | Status Code              | Content Type             |
 | ------------------------ | ------------------------ | ------------------------ |
-| components.ErrorObject   | 403, 404                 | application/vnd.api+json |
+| components.ErrorObject   | 404                      | application/vnd.api+json |
 | components.APIError      | 4XX, 5XX                 | \*/\*                    |

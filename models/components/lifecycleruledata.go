@@ -16,6 +16,13 @@ const (
 func (e LifecycleRuleDataType) ToPointer() *LifecycleRuleDataType {
 	return &e
 }
+
+// LifecycleRuleDataTypeValues returns every known LifecycleRuleDataType value in schema order.
+func LifecycleRuleDataTypeValues() []LifecycleRuleDataType {
+	return []LifecycleRuleDataType{
+		LifecycleRuleDataTypeLifecycleRules,
+	}
+}
 func (e *LifecycleRuleDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

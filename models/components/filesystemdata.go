@@ -18,6 +18,13 @@ const (
 func (e FilesystemDataType) ToPointer() *FilesystemDataType {
 	return &e
 }
+
+// FilesystemDataTypeValues returns every known FilesystemDataType value in schema order.
+func FilesystemDataTypeValues() []FilesystemDataType {
+	return []FilesystemDataType{
+		FilesystemDataTypeFilesystems,
+	}
+}
 func (e *FilesystemDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,14 @@ const (
 
 func (e FilesystemStorageClass) ToPointer() *FilesystemStorageClass {
 	return &e
+}
+
+// FilesystemStorageClassValues returns every known FilesystemStorageClass value in schema order.
+func FilesystemStorageClassValues() []FilesystemStorageClass {
+	return []FilesystemStorageClass{
+		FilesystemStorageClassStandard,
+		FilesystemStorageClassHighPerformance,
+	}
 }
 func (e *FilesystemStorageClass) UnmarshalJSON(data []byte) error {
 	var v string
@@ -67,6 +82,14 @@ const (
 
 func (e Protocols) ToPointer() *Protocols {
 	return &e
+}
+
+// ProtocolsValues returns every known Protocols value in schema order.
+func ProtocolsValues() []Protocols {
+	return []Protocols{
+		ProtocolsNfs3,
+		ProtocolsNfs4,
+	}
 }
 func (e *Protocols) UnmarshalJSON(data []byte) error {
 	var v string

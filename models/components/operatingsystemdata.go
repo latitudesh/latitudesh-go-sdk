@@ -16,6 +16,13 @@ const (
 func (e OperatingSystemDataType) ToPointer() *OperatingSystemDataType {
 	return &e
 }
+
+// OperatingSystemDataTypeValues returns every known OperatingSystemDataType value in schema order.
+func OperatingSystemDataTypeValues() []OperatingSystemDataType {
+	return []OperatingSystemDataType{
+		OperatingSystemDataTypeOperatingSystem,
+	}
+}
 func (e *OperatingSystemDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -9,7 +9,7 @@ import (
 type UpdateKubernetesClusterRequest struct {
 	// The cluster ID (format: kc_<hash>) or cluster name. Both formats are accepted for backward compatibility.
 	KubernetesClusterID     string                             `pathParam:"style=simple,explode=false,name=kubernetes_cluster_id"`
-	UpdateKubernetesCluster components.UpdateKubernetesCluster `request:"mediaType=application/vnd.api+json"`
+	UpdateKubernetesCluster components.UpdateKubernetesCluster `request:"mediaType=application/json"`
 }
 
 func (u *UpdateKubernetesClusterRequest) GetKubernetesClusterID() string {

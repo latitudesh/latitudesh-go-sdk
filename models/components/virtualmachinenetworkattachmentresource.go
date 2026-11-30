@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineNetworkAttachmentResourceType) ToPointer() *VirtualMachineNetworkAttachmentResourceType {
 	return &e
 }
+
+// VirtualMachineNetworkAttachmentResourceTypeValues returns every known VirtualMachineNetworkAttachmentResourceType value in schema order.
+func VirtualMachineNetworkAttachmentResourceTypeValues() []VirtualMachineNetworkAttachmentResourceType {
+	return []VirtualMachineNetworkAttachmentResourceType{
+		VirtualMachineNetworkAttachmentResourceTypeVirtualMachineNetworkAttachments,
+	}
+}
 func (e *VirtualMachineNetworkAttachmentResourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

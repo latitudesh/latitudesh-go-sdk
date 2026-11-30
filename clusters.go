@@ -243,7 +243,7 @@ func (s *Clusters) GetProjectClusterRequirements(ctx context.Context, projectID 
 }
 
 // UpdateProjectClusterRequirements - Change cluster requirements
-// Applies one change to your requirements: add or remove a requirement or the checks of a block, or set what a requirement expects. Signed requirements need to be signed again. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Needs an owner, administrator or collaborator.
+// Applies one change to your requirements: add or remove a requirement or the checks of a block, or set what a requirement expects. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Needs an owner, administrator or collaborator.
 func (s *Clusters) UpdateProjectClusterRequirements(ctx context.Context, projectID string, changeClusterRequirements components.ChangeClusterRequirements, opts ...operations.Option) (*operations.UpdateProjectClusterRequirementsResponse, error) {
 	request := operations.UpdateProjectClusterRequirementsRequest{
 		ProjectID:                 projectID,
@@ -1117,7 +1117,7 @@ func (s *Clusters) GetProjectClusterNodeGroups(ctx context.Context, projectID st
 }
 
 // CreateProjectClusterNodeGroup - Create a cluster node group
-// Adds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator.
+// Adds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator.
 func (s *Clusters) CreateProjectClusterNodeGroup(ctx context.Context, projectID string, createClusterNodeGroup components.CreateClusterNodeGroup, opts ...operations.Option) (*operations.CreateProjectClusterNodeGroupResponse, error) {
 	request := operations.CreateProjectClusterNodeGroupRequest{
 		ProjectID:              projectID,
@@ -1541,7 +1541,7 @@ func (s *Clusters) DeleteProjectClusterNodeGroup(ctx context.Context, projectID 
 }
 
 // UpdateProjectClusterNodeGroup - Update a cluster node group
-// Changes the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator.
+// Changes the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator.
 func (s *Clusters) UpdateProjectClusterNodeGroup(ctx context.Context, projectID string, id string, updateClusterNodeGroup components.UpdateClusterNodeGroup, opts ...operations.Option) (*operations.UpdateProjectClusterNodeGroupResponse, error) {
 	request := operations.UpdateProjectClusterNodeGroupRequest{
 		ProjectID:              projectID,
@@ -1738,6 +1738,8 @@ func (s *Clusters) UpdateProjectClusterNodeGroup(ctx context.Context, projectID 
 	case httpRes.StatusCode == 403:
 		fallthrough
 	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 409:
 		fallthrough
 	case httpRes.StatusCode == 422:
 		fallthrough

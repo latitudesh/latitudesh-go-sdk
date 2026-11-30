@@ -16,6 +16,13 @@ const (
 func (e RoleDataType) ToPointer() *RoleDataType {
 	return &e
 }
+
+// RoleDataTypeValues returns every known RoleDataType value in schema order.
+func RoleDataTypeValues() []RoleDataType {
+	return []RoleDataType{
+		RoleDataTypeRoles,
+	}
+}
 func (e *RoleDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

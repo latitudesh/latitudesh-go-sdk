@@ -17,6 +17,13 @@ const (
 func (e AttachFilesystemFilesystemStorageType) ToPointer() *AttachFilesystemFilesystemStorageType {
 	return &e
 }
+
+// AttachFilesystemFilesystemStorageTypeValues returns every known AttachFilesystemFilesystemStorageType value in schema order.
+func AttachFilesystemFilesystemStorageTypeValues() []AttachFilesystemFilesystemStorageType {
+	return []AttachFilesystemFilesystemStorageType{
+		AttachFilesystemFilesystemStorageTypeFilesystems,
+	}
+}
 func (e *AttachFilesystemFilesystemStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

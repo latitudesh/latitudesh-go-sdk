@@ -16,6 +16,13 @@ const (
 func (e MarketplaceAppDataType) ToPointer() *MarketplaceAppDataType {
 	return &e
 }
+
+// MarketplaceAppDataTypeValues returns every known MarketplaceAppDataType value in schema order.
+func MarketplaceAppDataTypeValues() []MarketplaceAppDataType {
+	return []MarketplaceAppDataType{
+		MarketplaceAppDataTypeMarketplaceApps,
+	}
+}
 func (e *MarketplaceAppDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -75,6 +82,14 @@ const (
 
 func (e DeploymentStrategy) ToPointer() *DeploymentStrategy {
 	return &e
+}
+
+// DeploymentStrategyValues returns every known DeploymentStrategy value in schema order.
+func DeploymentStrategyValues() []DeploymentStrategy {
+	return []DeploymentStrategy{
+		DeploymentStrategyUserData,
+		DeploymentStrategyImage,
+	}
 }
 func (e *DeploymentStrategy) UnmarshalJSON(data []byte) error {
 	var v string

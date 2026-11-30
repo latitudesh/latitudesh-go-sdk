@@ -6,9 +6,13 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
+type GetUserProfileMeta struct {
+}
+
 // GetUserProfileResponseBody - Success
 type GetUserProfileResponseBody struct {
-	Data *components.User `json:"data,omitempty"`
+	Data *components.User    `json:"data,omitempty"`
+	Meta *GetUserProfileMeta `json:"meta,omitempty"`
 }
 
 func (g *GetUserProfileResponseBody) GetData() *components.User {
@@ -16,6 +20,13 @@ func (g *GetUserProfileResponseBody) GetData() *components.User {
 		return nil
 	}
 	return g.Data
+}
+
+func (g *GetUserProfileResponseBody) GetMeta() *GetUserProfileMeta {
+	if g == nil {
+		return nil
+	}
+	return g.Meta
 }
 
 type GetUserProfileResponse struct {

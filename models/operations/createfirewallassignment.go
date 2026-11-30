@@ -17,6 +17,13 @@ const (
 func (e CreateFirewallAssignmentFirewallsAssignmentsType) ToPointer() *CreateFirewallAssignmentFirewallsAssignmentsType {
 	return &e
 }
+
+// CreateFirewallAssignmentFirewallsAssignmentsTypeValues returns every known CreateFirewallAssignmentFirewallsAssignmentsType value in schema order.
+func CreateFirewallAssignmentFirewallsAssignmentsTypeValues() []CreateFirewallAssignmentFirewallsAssignmentsType {
+	return []CreateFirewallAssignmentFirewallsAssignmentsType{
+		CreateFirewallAssignmentFirewallsAssignmentsTypeFirewallAssignments,
+	}
+}
 func (e *CreateFirewallAssignmentFirewallsAssignmentsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

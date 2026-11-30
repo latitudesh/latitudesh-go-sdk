@@ -16,6 +16,13 @@ const (
 func (e LksAllocatableServerDataType) ToPointer() *LksAllocatableServerDataType {
 	return &e
 }
+
+// LksAllocatableServerDataTypeValues returns every known LksAllocatableServerDataType value in schema order.
+func LksAllocatableServerDataTypeValues() []LksAllocatableServerDataType {
+	return []LksAllocatableServerDataType{
+		LksAllocatableServerDataTypeLksAllocatableServers,
+	}
+}
 func (e *LksAllocatableServerDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

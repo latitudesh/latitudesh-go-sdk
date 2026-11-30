@@ -16,6 +16,13 @@ const (
 func (e SignClusterRequirementsType) ToPointer() *SignClusterRequirementsType {
 	return &e
 }
+
+// SignClusterRequirementsTypeValues returns every known SignClusterRequirementsType value in schema order.
+func SignClusterRequirementsTypeValues() []SignClusterRequirementsType {
+	return []SignClusterRequirementsType{
+		SignClusterRequirementsTypeClusterRequirements,
+	}
+}
 func (e *SignClusterRequirementsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,13 @@ const (
 func (e DeployConfigType) ToPointer() *DeployConfigType {
 	return &e
 }
+
+// DeployConfigTypeValues returns every known DeployConfigType value in schema order.
+func DeployConfigTypeValues() []DeployConfigType {
+	return []DeployConfigType{
+		DeployConfigTypeDeployConfig,
+	}
+}
 func (e *DeployConfigType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -40,6 +47,15 @@ const (
 
 func (e DeployConfigRole) ToPointer() *DeployConfigRole {
 	return &e
+}
+
+// DeployConfigRoleValues returns every known DeployConfigRole value in schema order.
+func DeployConfigRoleValues() []DeployConfigRole {
+	return []DeployConfigRole{
+		DeployConfigRoleOs,
+		DeployConfigRoleStorage,
+		DeployConfigRoleRaw,
+	}
 }
 func (e *DeployConfigRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -70,6 +86,15 @@ const (
 func (e DeployConfigRaidLevel) ToPointer() *DeployConfigRaidLevel {
 	return &e
 }
+
+// DeployConfigRaidLevelValues returns every known DeployConfigRaidLevel value in schema order.
+func DeployConfigRaidLevelValues() []DeployConfigRaidLevel {
+	return []DeployConfigRaidLevel{
+		DeployConfigRaidLevelRaid0,
+		DeployConfigRaidLevelRaid1,
+		DeployConfigRaidLevelRaid10,
+	}
+}
 func (e *DeployConfigRaidLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -96,6 +121,13 @@ const (
 
 func (e DeployConfigFilesystem) ToPointer() *DeployConfigFilesystem {
 	return &e
+}
+
+// DeployConfigFilesystemValues returns every known DeployConfigFilesystem value in schema order.
+func DeployConfigFilesystemValues() []DeployConfigFilesystem {
+	return []DeployConfigFilesystem{
+		DeployConfigFilesystemExt4,
+	}
 }
 func (e *DeployConfigFilesystem) UnmarshalJSON(data []byte) error {
 	var v string
@@ -154,32 +186,6 @@ func (d *DiskLayout) GetMountPoint() *string {
 	return d.MountPoint
 }
 
-type DeployConfigBios string
-
-const (
-	DeployConfigBiosEnabled  DeployConfigBios = "enabled"
-	DeployConfigBiosDisabled DeployConfigBios = "disabled"
-)
-
-func (e DeployConfigBios) ToPointer() *DeployConfigBios {
-	return &e
-}
-func (e *DeployConfigBios) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "enabled":
-		fallthrough
-	case "disabled":
-		*e = DeployConfigBios(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for DeployConfigBios: %v", v)
-	}
-}
-
 type DeployConfigAttributes struct {
 	OperatingSystem *string      `json:"operating_system,omitempty"`
 	Hostname        *string      `json:"hostname,omitempty"`
@@ -193,8 +199,6 @@ type DeployConfigAttributes struct {
 	PersistentNetboot *bool   `json:"persistent_netboot,omitempty"`
 	PublicNetwork     *bool   `json:"public_network,omitempty"`
 	PublicNetworkID   *string `json:"public_network_id,omitempty"`
-	// Custom BIOS settings applied on the last reinstall, reapplied on the next one unless it sends `bios`. Keys are BIOS setting names (e.g. `cpu_virtualization`), values are `enabled` or `disabled`.
-	Bios map[string]DeployConfigBios `json:"bios,omitempty"`
 }
 
 func (d *DeployConfigAttributes) GetOperatingSystem() *string {
@@ -272,13 +276,6 @@ func (d *DeployConfigAttributes) GetPublicNetworkID() *string {
 		return nil
 	}
 	return d.PublicNetworkID
-}
-
-func (d *DeployConfigAttributes) GetBios() map[string]DeployConfigBios {
-	if d == nil {
-		return nil
-	}
-	return d.Bios
 }
 
 type DeployConfigData struct {

@@ -1,0 +1,12 @@
+# BucketLogging
+
+Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.
+
+
+## Fields
+
+| Field                                                                                                                  | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `StorageID`                                                                                                            | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | Bucket that receives the access logs.                                                                                  |
+| `Prefix`                                                                                                               | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | Prefix for the log objects.                                                                                            |
+| `KeyFormat`                                                                                                            | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | Format of the log object keys: `SIMPLE_PREFIX`, `PARTITIONED_PREFIX_EVENT_TIME` or `PARTITIONED_PREFIX_DELIVERY_TIME`. |

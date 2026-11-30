@@ -9,30 +9,37 @@ import (
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
-type PostStorageBucketLifecycleRulesType string
+type PostStorageBucketLifecycleRulesObjectStorageType string
 
 const (
-	PostStorageBucketLifecycleRulesTypeLifecycleRules PostStorageBucketLifecycleRulesType = "lifecycle_rules"
+	PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules PostStorageBucketLifecycleRulesObjectStorageType = "lifecycle_rules"
 )
 
-func (e PostStorageBucketLifecycleRulesType) ToPointer() *PostStorageBucketLifecycleRulesType {
+func (e PostStorageBucketLifecycleRulesObjectStorageType) ToPointer() *PostStorageBucketLifecycleRulesObjectStorageType {
 	return &e
 }
-func (e *PostStorageBucketLifecycleRulesType) UnmarshalJSON(data []byte) error {
+
+// PostStorageBucketLifecycleRulesObjectStorageTypeValues returns every known PostStorageBucketLifecycleRulesObjectStorageType value in schema order.
+func PostStorageBucketLifecycleRulesObjectStorageTypeValues() []PostStorageBucketLifecycleRulesObjectStorageType {
+	return []PostStorageBucketLifecycleRulesObjectStorageType{
+		PostStorageBucketLifecycleRulesObjectStorageTypeLifecycleRules,
+	}
+}
+func (e *PostStorageBucketLifecycleRulesObjectStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "lifecycle_rules":
-		*e = PostStorageBucketLifecycleRulesType(v)
+		*e = PostStorageBucketLifecycleRulesObjectStorageType(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for PostStorageBucketLifecycleRulesType: %v", v)
+		return fmt.Errorf("invalid value for PostStorageBucketLifecycleRulesObjectStorageType: %v", v)
 	}
 }
 
-type PostStorageBucketLifecycleRulesAttributes struct {
+type PostStorageBucketLifecycleRulesObjectStorageAttributes struct {
 	// Name of the lifecycle rule
 	Name string `json:"name"`
 	// Whether the rule is active. Defaults to true if not specified.
@@ -47,93 +54,93 @@ type PostStorageBucketLifecycleRulesAttributes struct {
 	AbortMpuDaysAfterInitiation *int64 `json:"abort_mpu_days_after_initiation,omitempty"`
 }
 
-func (p PostStorageBucketLifecycleRulesAttributes) MarshalJSON() ([]byte, error) {
+func (p PostStorageBucketLifecycleRulesObjectStorageAttributes) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(p, "", false)
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) UnmarshalJSON(data []byte) error {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) GetName() string {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) GetName() string {
 	if p == nil {
 		return ""
 	}
 	return p.Name
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) GetEnabled() *bool {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) GetEnabled() *bool {
 	if p == nil {
 		return nil
 	}
 	return p.Enabled
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) GetPrefix() *string {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) GetPrefix() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Prefix
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) GetExpirationDays() int64 {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) GetExpirationDays() int64 {
 	if p == nil {
 		return 0
 	}
 	return p.ExpirationDays
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) GetNoncurrentDays() *int64 {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) GetNoncurrentDays() *int64 {
 	if p == nil {
 		return nil
 	}
 	return p.NoncurrentDays
 }
 
-func (p *PostStorageBucketLifecycleRulesAttributes) GetAbortMpuDaysAfterInitiation() *int64 {
+func (p *PostStorageBucketLifecycleRulesObjectStorageAttributes) GetAbortMpuDaysAfterInitiation() *int64 {
 	if p == nil {
 		return nil
 	}
 	return p.AbortMpuDaysAfterInitiation
 }
 
-type PostStorageBucketLifecycleRulesData struct {
-	Type       PostStorageBucketLifecycleRulesType       `json:"type"`
-	Attributes PostStorageBucketLifecycleRulesAttributes `json:"attributes"`
+type PostStorageBucketLifecycleRulesObjectStorageData struct {
+	Type       PostStorageBucketLifecycleRulesObjectStorageType       `json:"type"`
+	Attributes PostStorageBucketLifecycleRulesObjectStorageAttributes `json:"attributes"`
 }
 
-func (p *PostStorageBucketLifecycleRulesData) GetType() PostStorageBucketLifecycleRulesType {
+func (p *PostStorageBucketLifecycleRulesObjectStorageData) GetType() PostStorageBucketLifecycleRulesObjectStorageType {
 	if p == nil {
-		return PostStorageBucketLifecycleRulesType("")
+		return PostStorageBucketLifecycleRulesObjectStorageType("")
 	}
 	return p.Type
 }
 
-func (p *PostStorageBucketLifecycleRulesData) GetAttributes() PostStorageBucketLifecycleRulesAttributes {
+func (p *PostStorageBucketLifecycleRulesObjectStorageData) GetAttributes() PostStorageBucketLifecycleRulesObjectStorageAttributes {
 	if p == nil {
-		return PostStorageBucketLifecycleRulesAttributes{}
+		return PostStorageBucketLifecycleRulesObjectStorageAttributes{}
 	}
 	return p.Attributes
 }
 
-type PostStorageBucketLifecycleRulesRequestBody struct {
-	Data PostStorageBucketLifecycleRulesData `json:"data"`
+type PostStorageBucketLifecycleRulesObjectStorageRequestBody struct {
+	Data PostStorageBucketLifecycleRulesObjectStorageData `json:"data"`
 }
 
-func (p *PostStorageBucketLifecycleRulesRequestBody) GetData() PostStorageBucketLifecycleRulesData {
+func (p *PostStorageBucketLifecycleRulesObjectStorageRequestBody) GetData() PostStorageBucketLifecycleRulesObjectStorageData {
 	if p == nil {
-		return PostStorageBucketLifecycleRulesData{}
+		return PostStorageBucketLifecycleRulesObjectStorageData{}
 	}
 	return p.Data
 }
 
 type PostStorageBucketLifecycleRulesRequest struct {
 	// The object storage bucket ID
-	BucketID    string                                     `pathParam:"style=simple,explode=false,name=bucket_id"`
-	RequestBody PostStorageBucketLifecycleRulesRequestBody `request:"mediaType=application/vnd.api+json"`
+	BucketID    string                                                  `pathParam:"style=simple,explode=false,name=bucket_id"`
+	RequestBody PostStorageBucketLifecycleRulesObjectStorageRequestBody `request:"mediaType=application/json"`
 }
 
 func (p *PostStorageBucketLifecycleRulesRequest) GetBucketID() string {
@@ -143,9 +150,9 @@ func (p *PostStorageBucketLifecycleRulesRequest) GetBucketID() string {
 	return p.BucketID
 }
 
-func (p *PostStorageBucketLifecycleRulesRequest) GetRequestBody() PostStorageBucketLifecycleRulesRequestBody {
+func (p *PostStorageBucketLifecycleRulesRequest) GetRequestBody() PostStorageBucketLifecycleRulesObjectStorageRequestBody {
 	if p == nil {
-		return PostStorageBucketLifecycleRulesRequestBody{}
+		return PostStorageBucketLifecycleRulesObjectStorageRequestBody{}
 	}
 	return p.RequestBody
 }

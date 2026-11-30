@@ -17,6 +17,13 @@ const (
 func (e UpdateProjectProjectsType) ToPointer() *UpdateProjectProjectsType {
 	return &e
 }
+
+// UpdateProjectProjectsTypeValues returns every known UpdateProjectProjectsType value in schema order.
+func UpdateProjectProjectsTypeValues() []UpdateProjectProjectsType {
+	return []UpdateProjectProjectsType{
+		UpdateProjectProjectsTypeProjects,
+	}
+}
 func (e *UpdateProjectProjectsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,15 @@ const (
 
 func (e UpdateProjectProjectsEnvironment) ToPointer() *UpdateProjectProjectsEnvironment {
 	return &e
+}
+
+// UpdateProjectProjectsEnvironmentValues returns every known UpdateProjectProjectsEnvironment value in schema order.
+func UpdateProjectProjectsEnvironmentValues() []UpdateProjectProjectsEnvironment {
+	return []UpdateProjectProjectsEnvironment{
+		UpdateProjectProjectsEnvironmentDevelopment,
+		UpdateProjectProjectsEnvironmentStaging,
+		UpdateProjectProjectsEnvironmentProduction,
+	}
 }
 func (e *UpdateProjectProjectsEnvironment) UnmarshalJSON(data []byte) error {
 	var v string
@@ -161,9 +177,13 @@ func (u *UpdateProjectRequest) GetRequestBody() *UpdateProjectProjectsRequestBod
 	return u.RequestBody
 }
 
+type UpdateProjectMeta struct {
+}
+
 // UpdateProjectResponseBody - Success
 type UpdateProjectResponseBody struct {
 	Data *components.Project `json:"data,omitempty"`
+	Meta *UpdateProjectMeta  `json:"meta,omitempty"`
 }
 
 func (u *UpdateProjectResponseBody) GetData() *components.Project {
@@ -171,6 +191,13 @@ func (u *UpdateProjectResponseBody) GetData() *components.Project {
 		return nil
 	}
 	return u.Data
+}
+
+func (u *UpdateProjectResponseBody) GetMeta() *UpdateProjectMeta {
+	if u == nil {
+		return nil
+	}
+	return u.Meta
 }
 
 type UpdateProjectResponse struct {

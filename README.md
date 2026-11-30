@@ -245,7 +245,7 @@ func main() {
 
 * [ShowManagedDatabaseMetrics](docs/sdks/manageddatabases/README.md#showmanageddatabasemetrics) - Show managed database metrics
 * [ListManagedDatabases](docs/sdks/manageddatabases/README.md#listmanageddatabases) - List managed databases
-* [CreateManagedDatabase](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database
+* [~~CreateManagedDatabase~~](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database :warning: **Deprecated**
 * [ShowManagedDatabase](docs/sdks/manageddatabases/README.md#showmanageddatabase) - Show a managed database
 * [DestroyManagedDatabase](docs/sdks/manageddatabases/README.md#destroymanageddatabase) - Destroy a managed database
 * [UpdateManagedDatabase](docs/sdks/manageddatabases/README.md#updatemanageddatabase) - Update a managed database
@@ -267,6 +267,7 @@ func main() {
 * [PostStorageBuckets](docs/sdks/objectstorage/README.md#poststoragebuckets) - Create bucket
 * [GetStorageBucket](docs/sdks/objectstorage/README.md#getstoragebucket) - Retrieve bucket
 * [DeleteStorageBuckets](docs/sdks/objectstorage/README.md#deletestoragebuckets) - Delete bucket
+* [PatchStorageBuckets](docs/sdks/objectstorage/README.md#patchstoragebuckets) - Update bucket
 * [GetStorageBucketLifecycleRules](docs/sdks/objectstorage/README.md#getstoragebucketlifecyclerules) - List lifecycle rules
 * [PostStorageBucketLifecycleRules](docs/sdks/objectstorage/README.md#poststoragebucketlifecyclerules) - Create lifecycle rule
 * [GetStorageBucketLifecycleRule](docs/sdks/objectstorage/README.md#getstoragebucketlifecyclerule) - Retrieve lifecycle rule
@@ -449,6 +450,8 @@ func main() {
 * [ListVirtualMachineNetworkAttachments](docs/sdks/virtualmachines/README.md#listvirtualmachinenetworkattachments) - List VM network attachments
 * [CreateVirtualMachineNetworkAttachment](docs/sdks/virtualmachines/README.md#createvirtualmachinenetworkattachment) - Attach a network to a VM
 * [DestroyVirtualMachineNetworkAttachment](docs/sdks/virtualmachines/README.md#destroyvirtualmachinenetworkattachment) - Detach a network from a VM
+* [LockVirtualMachine](docs/sdks/virtualmachines/README.md#lockvirtualmachine) - Lock virtual machine
+* [UnlockVirtualMachine](docs/sdks/virtualmachines/README.md#unlockvirtualmachine) - Unlock virtual machine
 
 ### [VirtualNetworks](docs/sdks/virtualnetworks/README.md)
 

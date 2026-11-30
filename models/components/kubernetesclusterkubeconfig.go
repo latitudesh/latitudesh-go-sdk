@@ -24,7 +24,7 @@ func (k *KubernetesClusterKubeconfigAttributes) GetKubeconfig() *string {
 }
 
 type KubernetesClusterKubeconfigData struct {
-	// The cluster name
+	// The cluster ID in hashed format (kc_<hash>)
 	ID         *string                                `json:"id,omitempty"`
 	Type       *string                                `json:"type,omitempty"`
 	Attributes *KubernetesClusterKubeconfigAttributes `json:"attributes,omitempty"`
