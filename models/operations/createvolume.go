@@ -17,6 +17,13 @@ const (
 func (e CreateVolumeBlockStorageType) ToPointer() *CreateVolumeBlockStorageType {
 	return &e
 }
+
+// CreateVolumeBlockStorageTypeValues returns every known CreateVolumeBlockStorageType value in schema order.
+func CreateVolumeBlockStorageTypeValues() []CreateVolumeBlockStorageType {
+	return []CreateVolumeBlockStorageType{
+		CreateVolumeBlockStorageTypeVolumes,
+	}
+}
 func (e *CreateVolumeBlockStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

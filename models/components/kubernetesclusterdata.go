@@ -26,6 +26,19 @@ func (e KubernetesClusterDataPhase) ToPointer() *KubernetesClusterDataPhase {
 	return &e
 }
 
+// KubernetesClusterDataPhaseValues returns every known KubernetesClusterDataPhase value in schema order.
+func KubernetesClusterDataPhaseValues() []KubernetesClusterDataPhase {
+	return []KubernetesClusterDataPhase{
+		KubernetesClusterDataPhasePending,
+		KubernetesClusterDataPhaseProvisioning,
+		KubernetesClusterDataPhaseProvisioned,
+		KubernetesClusterDataPhaseUpgrading,
+		KubernetesClusterDataPhaseDeleting,
+		KubernetesClusterDataPhaseFailed,
+		KubernetesClusterDataPhaseUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *KubernetesClusterDataPhase) IsExact() bool {
 	if e != nil {
@@ -49,6 +62,16 @@ const (
 
 func (e VersionStatus) ToPointer() *VersionStatus {
 	return &e
+}
+
+// VersionStatusValues returns every known VersionStatus value in schema order.
+func VersionStatusValues() []VersionStatus {
+	return []VersionStatus{
+		VersionStatusUpToDate,
+		VersionStatusUpgradeAvailable,
+		VersionStatusUnsupported,
+		VersionStatusUnknown,
+	}
 }
 func (e *VersionStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -141,6 +164,17 @@ func (e WorkerStatus) ToPointer() *WorkerStatus {
 	return &e
 }
 
+// WorkerStatusValues returns every known WorkerStatus value in schema order.
+func WorkerStatusValues() []WorkerStatus {
+	return []WorkerStatus{
+		WorkerStatusIdle,
+		WorkerStatusReady,
+		WorkerStatusScaling,
+		WorkerStatusUpgrading,
+		WorkerStatusError,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *WorkerStatus) IsExact() bool {
 	if e != nil {
@@ -166,6 +200,16 @@ func (e ControlPlaneStatus) ToPointer() *ControlPlaneStatus {
 	return &e
 }
 
+// ControlPlaneStatusValues returns every known ControlPlaneStatus value in schema order.
+func ControlPlaneStatusValues() []ControlPlaneStatus {
+	return []ControlPlaneStatus{
+		ControlPlaneStatusReady,
+		ControlPlaneStatusScaling,
+		ControlPlaneStatusUpgrading,
+		ControlPlaneStatusError,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ControlPlaneStatus) IsExact() bool {
 	if e != nil {
@@ -188,6 +232,15 @@ const (
 
 func (e KubernetesClusterDataName) ToPointer() *KubernetesClusterDataName {
 	return &e
+}
+
+// KubernetesClusterDataNameValues returns every known KubernetesClusterDataName value in schema order.
+func KubernetesClusterDataNameValues() []KubernetesClusterDataName {
+	return []KubernetesClusterDataName{
+		KubernetesClusterDataNameInfrastructure,
+		KubernetesClusterDataNameControlPlane,
+		KubernetesClusterDataNameWorkers,
+	}
 }
 func (e *KubernetesClusterDataName) UnmarshalJSON(data []byte) error {
 	var v string
@@ -218,6 +271,15 @@ const (
 
 func (e KubernetesClusterDataStatus) ToPointer() *KubernetesClusterDataStatus {
 	return &e
+}
+
+// KubernetesClusterDataStatusValues returns every known KubernetesClusterDataStatus value in schema order.
+func KubernetesClusterDataStatusValues() []KubernetesClusterDataStatus {
+	return []KubernetesClusterDataStatus{
+		KubernetesClusterDataStatusPending,
+		KubernetesClusterDataStatusInProgress,
+		KubernetesClusterDataStatusCompleted,
+	}
 }
 func (e *KubernetesClusterDataStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -269,6 +331,14 @@ const (
 func (e KubernetesClusterDataType) ToPointer() *KubernetesClusterDataType {
 	return &e
 }
+
+// KubernetesClusterDataTypeValues returns every known KubernetesClusterDataType value in schema order.
+func KubernetesClusterDataTypeValues() []KubernetesClusterDataType {
+	return []KubernetesClusterDataType{
+		KubernetesClusterDataTypeControlPlane,
+		KubernetesClusterDataTypeWorker,
+	}
+}
 func (e *KubernetesClusterDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -297,6 +367,16 @@ const (
 
 func (e KubernetesClusterDataAttributesStatus) ToPointer() *KubernetesClusterDataAttributesStatus {
 	return &e
+}
+
+// KubernetesClusterDataAttributesStatusValues returns every known KubernetesClusterDataAttributesStatus value in schema order.
+func KubernetesClusterDataAttributesStatusValues() []KubernetesClusterDataAttributesStatus {
+	return []KubernetesClusterDataAttributesStatus{
+		KubernetesClusterDataAttributesStatusReady,
+		KubernetesClusterDataAttributesStatusPending,
+		KubernetesClusterDataAttributesStatusFailed,
+		KubernetesClusterDataAttributesStatusDeleting,
+	}
 }
 func (e *KubernetesClusterDataAttributesStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -337,6 +417,8 @@ type Nodes struct {
 	InternalIP *string `json:"internal_ip,omitempty"`
 	// External/public IP address
 	ExternalIP *string `json:"external_ip,omitempty"`
+	// The Kubernetes version the node runs
+	Version *string `json:"version,omitempty"`
 }
 
 func (n *Nodes) GetID() *string {
@@ -400,6 +482,13 @@ func (n *Nodes) GetExternalIP() *string {
 		return nil
 	}
 	return n.ExternalIP
+}
+
+func (n *Nodes) GetVersion() *string {
+	if n == nil {
+		return nil
+	}
+	return n.Version
 }
 
 // KubernetesClusterDataProject - The project this cluster belongs to

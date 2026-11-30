@@ -16,6 +16,13 @@ const (
 func (e UserDataPropertiesType) ToPointer() *UserDataPropertiesType {
 	return &e
 }
+
+// UserDataPropertiesTypeValues returns every known UserDataPropertiesType value in schema order.
+func UserDataPropertiesTypeValues() []UserDataPropertiesType {
+	return []UserDataPropertiesType{
+		UserDataPropertiesTypeUserData,
+	}
+}
 func (e *UserDataPropertiesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

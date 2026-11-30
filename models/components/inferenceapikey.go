@@ -18,6 +18,13 @@ const (
 func (e InferenceAPIKeyType) ToPointer() *InferenceAPIKeyType {
 	return &e
 }
+
+// InferenceAPIKeyTypeValues returns every known InferenceAPIKeyType value in schema order.
+func InferenceAPIKeyTypeValues() []InferenceAPIKeyType {
+	return []InferenceAPIKeyType{
+		InferenceAPIKeyTypeInferenceAPIKeys,
+	}
+}
 func (e *InferenceAPIKeyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,16 @@ const (
 
 func (e SyncStatus) ToPointer() *SyncStatus {
 	return &e
+}
+
+// SyncStatusValues returns every known SyncStatus value in schema order.
+func SyncStatusValues() []SyncStatus {
+	return []SyncStatus{
+		SyncStatusPending,
+		SyncStatusSynced,
+		SyncStatusFailed,
+		SyncStatusRevoked,
+	}
 }
 func (e *SyncStatus) UnmarshalJSON(data []byte) error {
 	var v string

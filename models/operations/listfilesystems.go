@@ -3,12 +3,32 @@
 package operations
 
 import (
+	"github.com/latitudesh/latitudesh-go-sdk/internal/utils"
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
 type ListFilesystemsRequest struct {
 	// The project ID or Slug to filter by
 	FilterProject *string `queryParam:"style=form,explode=true,name=filter[project]"`
+	// The name to filter by (case-insensitive exact match)
+	FilterName *string `queryParam:"style=form,explode=true,name=filter[name]"`
+	// Number of items to return per page
+	PageSize *int64 `default:"50" queryParam:"style=form,explode=true,name=page[size]"`
+	// Page number to return (starts at 1)
+	PageNumber *int64 `default:"1" queryParam:"style=form,explode=true,name=page[number]"`
+	// Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
+	StatsTotal *string `queryParam:"style=form,explode=true,name=stats[total]"`
+}
+
+func (l ListFilesystemsRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *ListFilesystemsRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (l *ListFilesystemsRequest) GetFilterProject() *string {
@@ -18,10 +38,40 @@ func (l *ListFilesystemsRequest) GetFilterProject() *string {
 	return l.FilterProject
 }
 
+func (l *ListFilesystemsRequest) GetFilterName() *string {
+	if l == nil {
+		return nil
+	}
+	return l.FilterName
+}
+
+func (l *ListFilesystemsRequest) GetPageSize() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PageSize
+}
+
+func (l *ListFilesystemsRequest) GetPageNumber() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PageNumber
+}
+
+func (l *ListFilesystemsRequest) GetStatsTotal() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StatsTotal
+}
+
 type ListFilesystemsResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Success
 	Filesystems *components.Filesystems
+
+	Next func() (*ListFilesystemsResponse, error)
 }
 
 func (l *ListFilesystemsResponse) GetHTTPMeta() components.HTTPMetadata {

@@ -17,6 +17,13 @@ const (
 func (e PostTeamMembersTeamMembersType) ToPointer() *PostTeamMembersTeamMembersType {
 	return &e
 }
+
+// PostTeamMembersTeamMembersTypeValues returns every known PostTeamMembersTeamMembersType value in schema order.
+func PostTeamMembersTeamMembersTypeValues() []PostTeamMembersTeamMembersType {
+	return []PostTeamMembersTeamMembersType{
+		PostTeamMembersTeamMembersTypeMemberships,
+	}
+}
 func (e *PostTeamMembersTeamMembersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,16 @@ const (
 
 func (e PostTeamMembersRole) ToPointer() *PostTeamMembersRole {
 	return &e
+}
+
+// PostTeamMembersRoleValues returns every known PostTeamMembersRole value in schema order.
+func PostTeamMembersRoleValues() []PostTeamMembersRole {
+	return []PostTeamMembersRole{
+		PostTeamMembersRoleOwner,
+		PostTeamMembersRoleAdministrator,
+		PostTeamMembersRoleCollaborator,
+		PostTeamMembersRoleBilling,
+	}
 }
 func (e *PostTeamMembersRole) UnmarshalJSON(data []byte) error {
 	var v string

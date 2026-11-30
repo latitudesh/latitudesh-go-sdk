@@ -18,6 +18,13 @@ const (
 func (e PublicNetworkDataType) ToPointer() *PublicNetworkDataType {
 	return &e
 }
+
+// PublicNetworkDataTypeValues returns every known PublicNetworkDataType value in schema order.
+func PublicNetworkDataTypeValues() []PublicNetworkDataType {
+	return []PublicNetworkDataType{
+		PublicNetworkDataTypePublicNetworks,
+	}
+}
 func (e *PublicNetworkDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,16 @@ const (
 
 func (e Size) ToPointer() *Size {
 	return &e
+}
+
+// SizeValues returns every known Size value in schema order.
+func SizeValues() []Size {
+	return []Size{
+		SizeTwentySix,
+		SizeTwentySeven,
+		SizeTwentyEight,
+		SizeTwentyNine,
+	}
 }
 func (e *Size) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -79,6 +96,17 @@ const (
 func (e PublicNetworkDataRole) ToPointer() *PublicNetworkDataRole {
 	return &e
 }
+
+// PublicNetworkDataRoleValues returns every known PublicNetworkDataRole value in schema order.
+func PublicNetworkDataRoleValues() []PublicNetworkDataRole {
+	return []PublicNetworkDataRole{
+		PublicNetworkDataRoleGateway,
+		PublicNetworkDataRoleServer,
+		PublicNetworkDataRoleElasticIP,
+		PublicNetworkDataRoleReserved,
+		PublicNetworkDataRoleAvailable,
+	}
+}
 func (e *PublicNetworkDataRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -110,6 +138,14 @@ const (
 
 func (e PublicNetworkDataAttributesType) ToPointer() *PublicNetworkDataAttributesType {
 	return &e
+}
+
+// PublicNetworkDataAttributesTypeValues returns every known PublicNetworkDataAttributesType value in schema order.
+func PublicNetworkDataAttributesTypeValues() []PublicNetworkDataAttributesType {
+	return []PublicNetworkDataAttributesType{
+		PublicNetworkDataAttributesTypeServer,
+		PublicNetworkDataAttributesTypeElasticIP,
+	}
 }
 func (e *PublicNetworkDataAttributesType) UnmarshalJSON(data []byte) error {
 	var v string

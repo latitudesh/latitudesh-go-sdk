@@ -17,6 +17,13 @@ const (
 func (e CreateFirewallFirewallsType) ToPointer() *CreateFirewallFirewallsType {
 	return &e
 }
+
+// CreateFirewallFirewallsTypeValues returns every known CreateFirewallFirewallsType value in schema order.
+func CreateFirewallFirewallsTypeValues() []CreateFirewallFirewallsType {
+	return []CreateFirewallFirewallsType{
+		CreateFirewallFirewallsTypeFirewalls,
+	}
+}
 func (e *CreateFirewallFirewallsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -40,6 +47,14 @@ const (
 
 func (e CreateFirewallProtocol) ToPointer() *CreateFirewallProtocol {
 	return &e
+}
+
+// CreateFirewallProtocolValues returns every known CreateFirewallProtocol value in schema order.
+func CreateFirewallProtocolValues() []CreateFirewallProtocol {
+	return []CreateFirewallProtocol{
+		CreateFirewallProtocolTCP,
+		CreateFirewallProtocolUDP,
+	}
 }
 func (e *CreateFirewallProtocol) UnmarshalJSON(data []byte) error {
 	var v string

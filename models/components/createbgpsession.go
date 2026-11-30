@@ -16,6 +16,13 @@ const (
 func (e CreateBgpSessionType) ToPointer() *CreateBgpSessionType {
 	return &e
 }
+
+// CreateBgpSessionTypeValues returns every known CreateBgpSessionType value in schema order.
+func CreateBgpSessionTypeValues() []CreateBgpSessionType {
+	return []CreateBgpSessionType{
+		CreateBgpSessionTypeBgpSessions,
+	}
+}
 func (e *CreateBgpSessionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

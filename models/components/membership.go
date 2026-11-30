@@ -21,6 +21,16 @@ const (
 func (e MembershipRole) ToPointer() *MembershipRole {
 	return &e
 }
+
+// MembershipRoleValues returns every known MembershipRole value in schema order.
+func MembershipRoleValues() []MembershipRole {
+	return []MembershipRole{
+		MembershipRoleOwner,
+		MembershipRoleAdministrator,
+		MembershipRoleCollaborator,
+		MembershipRoleBilling,
+	}
+}
 func (e *MembershipRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -122,6 +132,7 @@ func (m *MembershipAttributes) GetLastLoginAt() *time.Time {
 type MembershipData struct {
 	ID         *string               `json:"id,omitempty"`
 	Attributes *MembershipAttributes `json:"attributes,omitempty"`
+	Type       *string               `json:"type,omitempty"`
 }
 
 func (m *MembershipData) GetID() *string {
@@ -138,8 +149,19 @@ func (m *MembershipData) GetAttributes() *MembershipAttributes {
 	return m.Attributes
 }
 
+func (m *MembershipData) GetType() *string {
+	if m == nil {
+		return nil
+	}
+	return m.Type
+}
+
+type MembershipMeta struct {
+}
+
 type Membership struct {
 	Data *MembershipData `json:"data,omitempty"`
+	Meta *MembershipMeta `json:"meta,omitempty"`
 }
 
 func (m *Membership) GetData() *MembershipData {
@@ -147,4 +169,11 @@ func (m *Membership) GetData() *MembershipData {
 		return nil
 	}
 	return m.Data
+}
+
+func (m *Membership) GetMeta() *MembershipMeta {
+	if m == nil {
+		return nil
+	}
+	return m.Meta
 }

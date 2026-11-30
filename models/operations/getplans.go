@@ -22,6 +22,17 @@ const (
 func (e FilterStockLevel) ToPointer() *FilterStockLevel {
 	return &e
 }
+
+// FilterStockLevelValues returns every known FilterStockLevel value in schema order.
+func FilterStockLevelValues() []FilterStockLevel {
+	return []FilterStockLevel{
+		FilterStockLevelUnavailable,
+		FilterStockLevelLow,
+		FilterStockLevelMedium,
+		FilterStockLevelHigh,
+		FilterStockLevelUnique,
+	}
+}
 func (e *FilterStockLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -125,22 +136,10 @@ func (g *GetPlansRequest) GetFilterDisk() *int64 {
 	return g.FilterDisk
 }
 
-// GetPlansResponseBody - Success
-type GetPlansResponseBody struct {
-	Data []components.PlanData `json:"data,omitempty"`
-}
-
-func (g *GetPlansResponseBody) GetData() []components.PlanData {
-	if g == nil {
-		return nil
-	}
-	return g.Data
-}
-
 type GetPlansResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Success
-	Object *GetPlansResponseBody
+	Plans *components.Plans
 }
 
 func (g *GetPlansResponse) GetHTTPMeta() components.HTTPMetadata {
@@ -150,9 +149,9 @@ func (g *GetPlansResponse) GetHTTPMeta() components.HTTPMetadata {
 	return g.HTTPMeta
 }
 
-func (g *GetPlansResponse) GetObject() *GetPlansResponseBody {
+func (g *GetPlansResponse) GetPlans() *components.Plans {
 	if g == nil {
 		return nil
 	}
-	return g.Object
+	return g.Plans
 }

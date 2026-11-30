@@ -19,6 +19,15 @@ const (
 func (e BaselineDiskLayoutGroupRole) ToPointer() *BaselineDiskLayoutGroupRole {
 	return &e
 }
+
+// BaselineDiskLayoutGroupRoleValues returns every known BaselineDiskLayoutGroupRole value in schema order.
+func BaselineDiskLayoutGroupRoleValues() []BaselineDiskLayoutGroupRole {
+	return []BaselineDiskLayoutGroupRole{
+		BaselineDiskLayoutGroupRoleOs,
+		BaselineDiskLayoutGroupRoleStorage,
+		BaselineDiskLayoutGroupRoleRaw,
+	}
+}
 func (e *BaselineDiskLayoutGroupRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -49,6 +58,15 @@ const (
 func (e RaidLevel) ToPointer() *RaidLevel {
 	return &e
 }
+
+// RaidLevelValues returns every known RaidLevel value in schema order.
+func RaidLevelValues() []RaidLevel {
+	return []RaidLevel{
+		RaidLevelRaid0,
+		RaidLevelRaid1,
+		RaidLevelRaid10,
+	}
+}
 func (e *RaidLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -76,6 +94,13 @@ const (
 
 func (e Filesystem) ToPointer() *Filesystem {
 	return &e
+}
+
+// FilesystemValues returns every known Filesystem value in schema order.
+func FilesystemValues() []Filesystem {
+	return []Filesystem{
+		FilesystemExt4,
+	}
 }
 func (e *Filesystem) UnmarshalJSON(data []byte) error {
 	var v string

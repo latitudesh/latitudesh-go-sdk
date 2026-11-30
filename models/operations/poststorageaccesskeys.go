@@ -17,6 +17,13 @@ const (
 func (e PostStorageAccessKeysType) ToPointer() *PostStorageAccessKeysType {
 	return &e
 }
+
+// PostStorageAccessKeysTypeValues returns every known PostStorageAccessKeysType value in schema order.
+func PostStorageAccessKeysTypeValues() []PostStorageAccessKeysType {
+	return []PostStorageAccessKeysType{
+		PostStorageAccessKeysTypeAccessKeys,
+	}
+}
 func (e *PostStorageAccessKeysType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -28,218 +35,6 @@ func (e *PostStorageAccessKeysType) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for PostStorageAccessKeysType: %v", v)
-	}
-}
-
-// AccessKeyStorageClass - Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
-type AccessKeyStorageClass string
-
-const (
-	AccessKeyStorageClassStandard        AccessKeyStorageClass = "standard"
-	AccessKeyStorageClassHighPerformance AccessKeyStorageClass = "high_performance"
-)
-
-func (e AccessKeyStorageClass) ToPointer() *AccessKeyStorageClass {
-	return &e
-}
-func (e *AccessKeyStorageClass) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "standard":
-		fallthrough
-	case "high_performance":
-		*e = AccessKeyStorageClass(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for AccessKeyStorageClass: %v", v)
-	}
-}
-
-// AccessScope - `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
-type AccessScope string
-
-const (
-	AccessScopeFullaccess    AccessScope = "fullaccess"
-	AccessScopeLimitedAccess AccessScope = "limited_access"
-)
-
-func (e AccessScope) ToPointer() *AccessScope {
-	return &e
-}
-func (e *AccessScope) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "fullaccess":
-		fallthrough
-	case "limited_access":
-		*e = AccessScope(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for AccessScope: %v", v)
-	}
-}
-
-// Permission - `readonly` grants read-only access; `rw` grants read and write access.
-type Permission string
-
-const (
-	PermissionReadonly Permission = "readonly"
-	PermissionRw       Permission = "rw"
-)
-
-func (e Permission) ToPointer() *Permission {
-	return &e
-}
-func (e *Permission) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "readonly":
-		fallthrough
-	case "rw":
-		*e = Permission(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Permission: %v", v)
-	}
-}
-
-type BucketPermissions struct {
-	// Bucket (object storage) ID to grant access to.
-	BucketID string `json:"bucket_id"`
-	// `readonly` grants read-only access; `rw` grants read and write access.
-	Permission Permission `json:"permission"`
-}
-
-func (b *BucketPermissions) GetBucketID() string {
-	if b == nil {
-		return ""
-	}
-	return b.BucketID
-}
-
-func (b *BucketPermissions) GetPermission() Permission {
-	if b == nil {
-		return Permission("")
-	}
-	return b.Permission
-}
-
-type PostStorageAccessKeysAttributes struct {
-	// Project ID or slug the access key belongs to.
-	Project string `json:"project"`
-	// Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
-	AccessKeyStorageClass AccessKeyStorageClass `json:"storage_class"`
-	// Name for the access key. Normalized server-side (lowercased, with special characters replaced by hyphens).
-	Name string `json:"name"`
-	// `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
-	AccessScope AccessScope `json:"access_scope"`
-	// Region slug (e.g., `DAL`, `SAO2`). Selects the VAST cluster for `high_performance` storage. Required for all requests.
-	Region string `json:"region"`
-	// Per-bucket permissions. Required when `access_scope` is `limited_access`; ignored for `fullaccess`.
-	BucketPermissions []BucketPermissions `json:"bucket_permissions,omitempty"`
-}
-
-func (p *PostStorageAccessKeysAttributes) GetProject() string {
-	if p == nil {
-		return ""
-	}
-	return p.Project
-}
-
-func (p *PostStorageAccessKeysAttributes) GetAccessKeyStorageClass() AccessKeyStorageClass {
-	if p == nil {
-		return AccessKeyStorageClass("")
-	}
-	return p.AccessKeyStorageClass
-}
-
-func (p *PostStorageAccessKeysAttributes) GetName() string {
-	if p == nil {
-		return ""
-	}
-	return p.Name
-}
-
-func (p *PostStorageAccessKeysAttributes) GetAccessScope() AccessScope {
-	if p == nil {
-		return AccessScope("")
-	}
-	return p.AccessScope
-}
-
-func (p *PostStorageAccessKeysAttributes) GetRegion() string {
-	if p == nil {
-		return ""
-	}
-	return p.Region
-}
-
-func (p *PostStorageAccessKeysAttributes) GetBucketPermissions() []BucketPermissions {
-	if p == nil {
-		return nil
-	}
-	return p.BucketPermissions
-}
-
-type PostStorageAccessKeysData struct {
-	Type       PostStorageAccessKeysType       `json:"type"`
-	Attributes PostStorageAccessKeysAttributes `json:"attributes"`
-}
-
-func (p *PostStorageAccessKeysData) GetType() PostStorageAccessKeysType {
-	if p == nil {
-		return PostStorageAccessKeysType("")
-	}
-	return p.Type
-}
-
-func (p *PostStorageAccessKeysData) GetAttributes() PostStorageAccessKeysAttributes {
-	if p == nil {
-		return PostStorageAccessKeysAttributes{}
-	}
-	return p.Attributes
-}
-
-type PostStorageAccessKeysRequestBody struct {
-	Data PostStorageAccessKeysData `json:"data"`
-}
-
-func (p *PostStorageAccessKeysRequestBody) GetData() PostStorageAccessKeysData {
-	if p == nil {
-		return PostStorageAccessKeysData{}
-	}
-	return p.Data
-}
-
-type PostStorageAccessKeysObjectStorageType string
-
-const (
-	PostStorageAccessKeysObjectStorageTypeAccessKeys PostStorageAccessKeysObjectStorageType = "access_keys"
-)
-
-func (e PostStorageAccessKeysObjectStorageType) ToPointer() *PostStorageAccessKeysObjectStorageType {
-	return &e
-}
-func (e *PostStorageAccessKeysObjectStorageType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "access_keys":
-		*e = PostStorageAccessKeysObjectStorageType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for PostStorageAccessKeysObjectStorageType: %v", v)
 	}
 }
 
@@ -310,31 +105,71 @@ func (a *AccessKey) GetUsername() *string {
 	return a.Username
 }
 
-type PostStorageAccessKeysObjectStorageAttributes struct {
-	// The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`.
-	AccessKey *AccessKey `json:"access_key,omitempty"`
+// User - Provider-side IAM user the access key belongs to.
+type User struct {
+	// Provider user ID (a string for Wasabi, an integer for VAST).
+	UserID any `json:"user_id,omitempty"`
+	// Provider user name.
+	Username *string `json:"username,omitempty"`
+	// Provider user ARN or identifier.
+	Arn *string `json:"arn,omitempty"`
 }
 
-func (p *PostStorageAccessKeysObjectStorageAttributes) GetAccessKey() *AccessKey {
+func (u *User) GetUserID() any {
+	if u == nil {
+		return nil
+	}
+	return u.UserID
+}
+
+func (u *User) GetUsername() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Username
+}
+
+func (u *User) GetArn() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Arn
+}
+
+type PostStorageAccessKeysAttributes struct {
+	// The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`.
+	AccessKey *AccessKey `json:"access_key,omitempty"`
+	// Provider-side IAM user the access key belongs to.
+	User *User `json:"user,omitempty"`
+}
+
+func (p *PostStorageAccessKeysAttributes) GetAccessKey() *AccessKey {
 	if p == nil {
 		return nil
 	}
 	return p.AccessKey
 }
 
-type PostStorageAccessKeysObjectStorageData struct {
-	Type       *PostStorageAccessKeysObjectStorageType       `json:"type,omitempty"`
-	Attributes *PostStorageAccessKeysObjectStorageAttributes `json:"attributes,omitempty"`
+func (p *PostStorageAccessKeysAttributes) GetUser() *User {
+	if p == nil {
+		return nil
+	}
+	return p.User
 }
 
-func (p *PostStorageAccessKeysObjectStorageData) GetType() *PostStorageAccessKeysObjectStorageType {
+type PostStorageAccessKeysData struct {
+	Type       *PostStorageAccessKeysType       `json:"type,omitempty"`
+	Attributes *PostStorageAccessKeysAttributes `json:"attributes,omitempty"`
+}
+
+func (p *PostStorageAccessKeysData) GetType() *PostStorageAccessKeysType {
 	if p == nil {
 		return nil
 	}
 	return p.Type
 }
 
-func (p *PostStorageAccessKeysObjectStorageData) GetAttributes() *PostStorageAccessKeysObjectStorageAttributes {
+func (p *PostStorageAccessKeysData) GetAttributes() *PostStorageAccessKeysAttributes {
 	if p == nil {
 		return nil
 	}
@@ -343,10 +178,10 @@ func (p *PostStorageAccessKeysObjectStorageData) GetAttributes() *PostStorageAcc
 
 // PostStorageAccessKeysResponseBody - Created
 type PostStorageAccessKeysResponseBody struct {
-	Data *PostStorageAccessKeysObjectStorageData `json:"data,omitempty"`
+	Data *PostStorageAccessKeysData `json:"data,omitempty"`
 }
 
-func (p *PostStorageAccessKeysResponseBody) GetData() *PostStorageAccessKeysObjectStorageData {
+func (p *PostStorageAccessKeysResponseBody) GetData() *PostStorageAccessKeysData {
 	if p == nil {
 		return nil
 	}

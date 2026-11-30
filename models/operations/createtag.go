@@ -17,6 +17,13 @@ const (
 func (e CreateTagTagsType) ToPointer() *CreateTagTagsType {
 	return &e
 }
+
+// CreateTagTagsTypeValues returns every known CreateTagTagsType value in schema order.
+func CreateTagTagsTypeValues() []CreateTagTagsType {
+	return []CreateTagTagsType{
+		CreateTagTagsTypeTags,
+	}
+}
 func (e *CreateTagTagsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

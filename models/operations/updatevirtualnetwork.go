@@ -17,6 +17,13 @@ const (
 func (e UpdateVirtualNetworkPrivateNetworksType) ToPointer() *UpdateVirtualNetworkPrivateNetworksType {
 	return &e
 }
+
+// UpdateVirtualNetworkPrivateNetworksTypeValues returns every known UpdateVirtualNetworkPrivateNetworksType value in schema order.
+func UpdateVirtualNetworkPrivateNetworksTypeValues() []UpdateVirtualNetworkPrivateNetworksType {
+	return []UpdateVirtualNetworkPrivateNetworksType{
+		UpdateVirtualNetworkPrivateNetworksTypeVirtualNetworks,
+	}
+}
 func (e *UpdateVirtualNetworkPrivateNetworksType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,13 @@ const (
 func (e LksKubernetesVersionDataType) ToPointer() *LksKubernetesVersionDataType {
 	return &e
 }
+
+// LksKubernetesVersionDataTypeValues returns every known LksKubernetesVersionDataType value in schema order.
+func LksKubernetesVersionDataTypeValues() []LksKubernetesVersionDataType {
+	return []LksKubernetesVersionDataType{
+		LksKubernetesVersionDataTypeLksKubernetesVersions,
+	}
+}
 func (e *LksKubernetesVersionDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

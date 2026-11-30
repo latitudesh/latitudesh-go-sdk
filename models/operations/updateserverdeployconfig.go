@@ -17,6 +17,13 @@ const (
 func (e UpdateServerDeployConfigServersType) ToPointer() *UpdateServerDeployConfigServersType {
 	return &e
 }
+
+// UpdateServerDeployConfigServersTypeValues returns every known UpdateServerDeployConfigServersType value in schema order.
+func UpdateServerDeployConfigServersTypeValues() []UpdateServerDeployConfigServersType {
+	return []UpdateServerDeployConfigServersType{
+		UpdateServerDeployConfigServersTypeDeployConfig,
+	}
+}
 func (e *UpdateServerDeployConfigServersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -57,6 +64,31 @@ const (
 
 func (e UpdateServerDeployConfigServersOperatingSystem) ToPointer() *UpdateServerDeployConfigServersOperatingSystem {
 	return &e
+}
+
+// UpdateServerDeployConfigServersOperatingSystemValues returns every known UpdateServerDeployConfigServersOperatingSystem value in schema order.
+func UpdateServerDeployConfigServersOperatingSystemValues() []UpdateServerDeployConfigServersOperatingSystem {
+	return []UpdateServerDeployConfigServersOperatingSystem{
+		UpdateServerDeployConfigServersOperatingSystemAlmalinux10,
+		UpdateServerDeployConfigServersOperatingSystemAlmalinux9,
+		UpdateServerDeployConfigServersOperatingSystemCentos9Stream,
+		UpdateServerDeployConfigServersOperatingSystemDebian12,
+		UpdateServerDeployConfigServersOperatingSystemDebian13,
+		UpdateServerDeployConfigServersOperatingSystemFedora44,
+		UpdateServerDeployConfigServersOperatingSystemIpxe,
+		UpdateServerDeployConfigServersOperatingSystemOpensuse15,
+		UpdateServerDeployConfigServersOperatingSystemOraclelinux10,
+		UpdateServerDeployConfigServersOperatingSystemOraclelinux9,
+		UpdateServerDeployConfigServersOperatingSystemProxmox9,
+		UpdateServerDeployConfigServersOperatingSystemProxmoxBackupServer4,
+		UpdateServerDeployConfigServersOperatingSystemRocky10,
+		UpdateServerDeployConfigServersOperatingSystemRocky9,
+		UpdateServerDeployConfigServersOperatingSystemUbuntu24MlInABox,
+		UpdateServerDeployConfigServersOperatingSystemUbuntu24MlInABoxSxm,
+		UpdateServerDeployConfigServersOperatingSystemUbuntu26MlInABox,
+		UpdateServerDeployConfigServersOperatingSystemUbuntu2404X64Lts,
+		UpdateServerDeployConfigServersOperatingSystemUbuntu2604X64Lts,
+	}
 }
 func (e *UpdateServerDeployConfigServersOperatingSystem) UnmarshalJSON(data []byte) error {
 	var v string
@@ -120,6 +152,15 @@ const (
 func (e UpdateServerDeployConfigServersRaid) ToPointer() *UpdateServerDeployConfigServersRaid {
 	return &e
 }
+
+// UpdateServerDeployConfigServersRaidValues returns every known UpdateServerDeployConfigServersRaid value in schema order.
+func UpdateServerDeployConfigServersRaidValues() []UpdateServerDeployConfigServersRaid {
+	return []UpdateServerDeployConfigServersRaid{
+		UpdateServerDeployConfigServersRaidRaid0,
+		UpdateServerDeployConfigServersRaidRaid1,
+		UpdateServerDeployConfigServersRaidRaid10,
+	}
+}
 func (e *UpdateServerDeployConfigServersRaid) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -148,6 +189,15 @@ const (
 
 func (e UpdateServerDeployConfigServersRole) ToPointer() *UpdateServerDeployConfigServersRole {
 	return &e
+}
+
+// UpdateServerDeployConfigServersRoleValues returns every known UpdateServerDeployConfigServersRole value in schema order.
+func UpdateServerDeployConfigServersRoleValues() []UpdateServerDeployConfigServersRole {
+	return []UpdateServerDeployConfigServersRole{
+		UpdateServerDeployConfigServersRoleOs,
+		UpdateServerDeployConfigServersRoleStorage,
+		UpdateServerDeployConfigServersRoleRaw,
+	}
 }
 func (e *UpdateServerDeployConfigServersRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -178,6 +228,15 @@ const (
 func (e UpdateServerDeployConfigServersRaidLevel) ToPointer() *UpdateServerDeployConfigServersRaidLevel {
 	return &e
 }
+
+// UpdateServerDeployConfigServersRaidLevelValues returns every known UpdateServerDeployConfigServersRaidLevel value in schema order.
+func UpdateServerDeployConfigServersRaidLevelValues() []UpdateServerDeployConfigServersRaidLevel {
+	return []UpdateServerDeployConfigServersRaidLevel{
+		UpdateServerDeployConfigServersRaidLevelRaid0,
+		UpdateServerDeployConfigServersRaidLevelRaid1,
+		UpdateServerDeployConfigServersRaidLevelRaid10,
+	}
+}
 func (e *UpdateServerDeployConfigServersRaidLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -196,35 +255,42 @@ func (e *UpdateServerDeployConfigServersRaidLevel) UnmarshalJSON(data []byte) er
 	}
 }
 
-type UpdateServerDeployConfigServersFilesystem string
+type UpdateServerDeployConfigFilesystem string
 
 const (
-	UpdateServerDeployConfigServersFilesystemExt4 UpdateServerDeployConfigServersFilesystem = "ext4"
+	UpdateServerDeployConfigFilesystemExt4 UpdateServerDeployConfigFilesystem = "ext4"
 )
 
-func (e UpdateServerDeployConfigServersFilesystem) ToPointer() *UpdateServerDeployConfigServersFilesystem {
+func (e UpdateServerDeployConfigFilesystem) ToPointer() *UpdateServerDeployConfigFilesystem {
 	return &e
 }
-func (e *UpdateServerDeployConfigServersFilesystem) UnmarshalJSON(data []byte) error {
+
+// UpdateServerDeployConfigFilesystemValues returns every known UpdateServerDeployConfigFilesystem value in schema order.
+func UpdateServerDeployConfigFilesystemValues() []UpdateServerDeployConfigFilesystem {
+	return []UpdateServerDeployConfigFilesystem{
+		UpdateServerDeployConfigFilesystemExt4,
+	}
+}
+func (e *UpdateServerDeployConfigFilesystem) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "ext4":
-		*e = UpdateServerDeployConfigServersFilesystem(v)
+		*e = UpdateServerDeployConfigFilesystem(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for UpdateServerDeployConfigServersFilesystem: %v", v)
+		return fmt.Errorf("invalid value for UpdateServerDeployConfigFilesystem: %v", v)
 	}
 }
 
 type UpdateServerDeployConfigServersDiskLayout struct {
-	Count      int64                                      `json:"count"`
-	Role       UpdateServerDeployConfigServersRole        `json:"role"`
-	RaidLevel  *UpdateServerDeployConfigServersRaidLevel  `json:"raid_level,omitempty"`
-	Filesystem *UpdateServerDeployConfigServersFilesystem `json:"filesystem,omitempty"`
-	MountPoint *string                                    `json:"mount_point,omitempty"`
+	Count      int64                                     `json:"count"`
+	Role       UpdateServerDeployConfigServersRole       `json:"role"`
+	RaidLevel  *UpdateServerDeployConfigServersRaidLevel `json:"raid_level,omitempty"`
+	Filesystem *UpdateServerDeployConfigFilesystem       `json:"filesystem,omitempty"`
+	MountPoint *string                                   `json:"mount_point,omitempty"`
 }
 
 func (u *UpdateServerDeployConfigServersDiskLayout) GetCount() int64 {
@@ -248,7 +314,7 @@ func (u *UpdateServerDeployConfigServersDiskLayout) GetRaidLevel() *UpdateServer
 	return u.RaidLevel
 }
 
-func (u *UpdateServerDeployConfigServersDiskLayout) GetFilesystem() *UpdateServerDeployConfigServersFilesystem {
+func (u *UpdateServerDeployConfigServersDiskLayout) GetFilesystem() *UpdateServerDeployConfigFilesystem {
 	if u == nil {
 		return nil
 	}

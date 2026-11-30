@@ -1,0 +1,9 @@
+# CreateInferenceEndpointData
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `Type`                                                                                                       | [components.CreateInferenceEndpointType](../../models/components/createinferenceendpointtype.md)             | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `Attributes`                                                                                                 | [components.CreateInferenceEndpointAttributes](../../models/components/createinferenceendpointattributes.md) | :heavy_check_mark:                                                                                           | N/A                                                                                                          |

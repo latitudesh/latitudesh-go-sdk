@@ -207,12 +207,12 @@ func (s *Plans) List(ctx context.Context, request operations.GetPlansRequest, op
 				return nil, err
 			}
 
-			var out operations.GetPlansResponseBody
+			var out components.Plans
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.Object = &out
+			res.Plans = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {

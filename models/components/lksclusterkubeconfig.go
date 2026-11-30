@@ -16,6 +16,13 @@ const (
 func (e LksClusterKubeconfigType) ToPointer() *LksClusterKubeconfigType {
 	return &e
 }
+
+// LksClusterKubeconfigTypeValues returns every known LksClusterKubeconfigType value in schema order.
+func LksClusterKubeconfigTypeValues() []LksClusterKubeconfigType {
+	return []LksClusterKubeconfigType{
+		LksClusterKubeconfigTypeLksClusterKubeconfigs,
+	}
+}
 func (e *LksClusterKubeconfigType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

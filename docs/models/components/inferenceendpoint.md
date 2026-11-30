@@ -1,0 +1,10 @@
+# InferenceEndpoint
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `ID`                                                                                              | `*string`                                                                                         | :heavy_minus_sign:                                                                                | N/A                                                                                               |
+| `Type`                                                                                            | [*components.InferenceEndpointType](../../models/components/inferenceendpointtype.md)             | :heavy_minus_sign:                                                                                | N/A                                                                                               |
+| `Attributes`                                                                                      | [*components.InferenceEndpointAttributes](../../models/components/inferenceendpointattributes.md) | :heavy_minus_sign:                                                                                | N/A                                                                                               |

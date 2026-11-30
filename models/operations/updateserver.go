@@ -17,6 +17,13 @@ const (
 func (e UpdateServerServersType) ToPointer() *UpdateServerServersType {
 	return &e
 }
+
+// UpdateServerServersTypeValues returns every known UpdateServerServersType value in schema order.
+func UpdateServerServersTypeValues() []UpdateServerServersType {
+	return []UpdateServerServersType{
+		UpdateServerServersTypeServers,
+	}
+}
 func (e *UpdateServerServersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -42,6 +49,15 @@ const (
 
 func (e UpdateServerServersBilling) ToPointer() *UpdateServerServersBilling {
 	return &e
+}
+
+// UpdateServerServersBillingValues returns every known UpdateServerServersBilling value in schema order.
+func UpdateServerServersBillingValues() []UpdateServerServersBilling {
+	return []UpdateServerServersBilling{
+		UpdateServerServersBillingHourly,
+		UpdateServerServersBillingMonthly,
+		UpdateServerServersBillingYearly,
+	}
 }
 func (e *UpdateServerServersBilling) UnmarshalJSON(data []byte) error {
 	var v string

@@ -1,0 +1,9 @@
+# UpdateInferenceEndpointData
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `Type`                                                                                                       | [components.UpdateInferenceEndpointType](../../models/components/updateinferenceendpointtype.md)             | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `Attributes`                                                                                                 | [components.UpdateInferenceEndpointAttributes](../../models/components/updateinferenceendpointattributes.md) | :heavy_check_mark:                                                                                           | N/A                                                                                                          |

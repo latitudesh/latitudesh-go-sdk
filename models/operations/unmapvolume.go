@@ -17,6 +17,13 @@ const (
 func (e UnmapVolumeBlockStorageType) ToPointer() *UnmapVolumeBlockStorageType {
 	return &e
 }
+
+// UnmapVolumeBlockStorageTypeValues returns every known UnmapVolumeBlockStorageType value in schema order.
+func UnmapVolumeBlockStorageTypeValues() []UnmapVolumeBlockStorageType {
+	return []UnmapVolumeBlockStorageType{
+		UnmapVolumeBlockStorageTypeVolumes,
+	}
+}
 func (e *UnmapVolumeBlockStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,13 @@ const (
 func (e ManagedDatabasePlanAttributesType) ToPointer() *ManagedDatabasePlanAttributesType {
 	return &e
 }
+
+// ManagedDatabasePlanAttributesTypeValues returns every known ManagedDatabasePlanAttributesType value in schema order.
+func ManagedDatabasePlanAttributesTypeValues() []ManagedDatabasePlanAttributesType {
+	return []ManagedDatabasePlanAttributesType{
+		ManagedDatabasePlanAttributesTypeManagedDatabasePlans,
+	}
+}
 func (e *ManagedDatabasePlanAttributesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

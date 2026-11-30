@@ -3,12 +3,32 @@
 package operations
 
 import (
+	"github.com/latitudesh/latitudesh-go-sdk/internal/utils"
 	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 )
 
 type ListVolumesRequest struct {
 	// The project ID or Slug to filter by
 	FilterProject *string `queryParam:"style=form,explode=true,name=filter[project]"`
+	// The name to filter by (case-insensitive exact match)
+	FilterName *string `queryParam:"style=form,explode=true,name=filter[name]"`
+	// Number of items to return per page
+	PageSize *int64 `default:"50" queryParam:"style=form,explode=true,name=page[size]"`
+	// Page number to return (starts at 1)
+	PageNumber *int64 `default:"1" queryParam:"style=form,explode=true,name=page[number]"`
+	// Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
+	StatsTotal *string `queryParam:"style=form,explode=true,name=stats[total]"`
+}
+
+func (l ListVolumesRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *ListVolumesRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (l *ListVolumesRequest) GetFilterProject() *string {
@@ -18,9 +38,41 @@ func (l *ListVolumesRequest) GetFilterProject() *string {
 	return l.FilterProject
 }
 
+func (l *ListVolumesRequest) GetFilterName() *string {
+	if l == nil {
+		return nil
+	}
+	return l.FilterName
+}
+
+func (l *ListVolumesRequest) GetPageSize() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PageSize
+}
+
+func (l *ListVolumesRequest) GetPageNumber() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.PageNumber
+}
+
+func (l *ListVolumesRequest) GetStatsTotal() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StatsTotal
+}
+
+type ListVolumesMeta struct {
+}
+
 // ListVolumesResponseBody - Success
 type ListVolumesResponseBody struct {
 	Data []components.VolumeData `json:"data,omitempty"`
+	Meta *ListVolumesMeta        `json:"meta,omitempty"`
 }
 
 func (l *ListVolumesResponseBody) GetData() []components.VolumeData {
@@ -30,10 +82,19 @@ func (l *ListVolumesResponseBody) GetData() []components.VolumeData {
 	return l.Data
 }
 
+func (l *ListVolumesResponseBody) GetMeta() *ListVolumesMeta {
+	if l == nil {
+		return nil
+	}
+	return l.Meta
+}
+
 type ListVolumesResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Success
 	Object *ListVolumesResponseBody
+
+	Next func() (*ListVolumesResponse, error)
 }
 
 func (l *ListVolumesResponse) GetHTTPMeta() components.HTTPMetadata {

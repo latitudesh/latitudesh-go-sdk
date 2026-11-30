@@ -18,6 +18,13 @@ const (
 func (e BgpSessionDataType) ToPointer() *BgpSessionDataType {
 	return &e
 }
+
+// BgpSessionDataTypeValues returns every known BgpSessionDataType value in schema order.
+func BgpSessionDataTypeValues() []BgpSessionDataType {
+	return []BgpSessionDataType{
+		BgpSessionDataTypeBgpSessions,
+	}
+}
 func (e *BgpSessionDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,17 @@ const (
 
 func (e BgpSessionDataStatus) ToPointer() *BgpSessionDataStatus {
 	return &e
+}
+
+// BgpSessionDataStatusValues returns every known BgpSessionDataStatus value in schema order.
+func BgpSessionDataStatusValues() []BgpSessionDataStatus {
+	return []BgpSessionDataStatus{
+		BgpSessionDataStatusPending,
+		BgpSessionDataStatusConfiguring,
+		BgpSessionDataStatusActive,
+		BgpSessionDataStatusRemoving,
+		BgpSessionDataStatusError,
+	}
 }
 func (e *BgpSessionDataStatus) UnmarshalJSON(data []byte) error {
 	var v string

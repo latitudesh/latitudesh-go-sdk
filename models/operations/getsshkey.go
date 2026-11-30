@@ -17,9 +17,13 @@ func (g *GetSSHKeyRequest) GetSSHKeyID() string {
 	return g.SSHKeyID
 }
 
+type GetSSHKeyMeta struct {
+}
+
 // GetSSHKeyResponseBody - Success
 type GetSSHKeyResponseBody struct {
 	Data *components.SSHKeyData `json:"data,omitempty"`
+	Meta *GetSSHKeyMeta         `json:"meta,omitempty"`
 }
 
 func (g *GetSSHKeyResponseBody) GetData() *components.SSHKeyData {
@@ -27,6 +31,13 @@ func (g *GetSSHKeyResponseBody) GetData() *components.SSHKeyData {
 		return nil
 	}
 	return g.Data
+}
+
+func (g *GetSSHKeyResponseBody) GetMeta() *GetSSHKeyMeta {
+	if g == nil {
+		return nil
+	}
+	return g.Meta
 }
 
 type GetSSHKeyResponse struct {

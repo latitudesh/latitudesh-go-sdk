@@ -16,6 +16,13 @@ const (
 func (e TrafficQuotaType) ToPointer() *TrafficQuotaType {
 	return &e
 }
+
+// TrafficQuotaTypeValues returns every known TrafficQuotaType value in schema order.
+func TrafficQuotaTypeValues() []TrafficQuotaType {
+	return []TrafficQuotaType{
+		TrafficQuotaTypeTrafficQuota,
+	}
+}
 func (e *TrafficQuotaType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

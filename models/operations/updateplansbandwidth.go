@@ -17,6 +17,13 @@ const (
 func (e UpdatePlansBandwidthPlansType) ToPointer() *UpdatePlansBandwidthPlansType {
 	return &e
 }
+
+// UpdatePlansBandwidthPlansTypeValues returns every known UpdatePlansBandwidthPlansType value in schema order.
+func UpdatePlansBandwidthPlansTypeValues() []UpdatePlansBandwidthPlansType {
+	return []UpdatePlansBandwidthPlansType{
+		UpdatePlansBandwidthPlansTypeBandwidthPackages,
+	}
+}
 func (e *UpdatePlansBandwidthPlansType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,13 @@ const (
 func (e ProjectType) ToPointer() *ProjectType {
 	return &e
 }
+
+// ProjectTypeValues returns every known ProjectType value in schema order.
+func ProjectTypeValues() []ProjectType {
+	return []ProjectType{
+		ProjectTypeProjects,
+	}
+}
 func (e *ProjectType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +54,17 @@ func (e BillingType) ToPointer() *BillingType {
 	return &e
 }
 
+// BillingTypeValues returns every known BillingType value in schema order.
+func BillingTypeValues() []BillingType {
+	return []BillingType{
+		BillingTypeYearly,
+		BillingTypeMonthly,
+		BillingTypeHourly,
+		BillingTypeNormal,
+		BillingTypeCustom,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BillingType) IsExact() bool {
 	if e != nil {
@@ -67,6 +85,14 @@ const (
 
 func (e BillingMethod) ToPointer() *BillingMethod {
 	return &e
+}
+
+// BillingMethodValues returns every known BillingMethod value in schema order.
+func BillingMethodValues() []BillingMethod {
+	return []BillingMethod{
+		BillingMethodNormal,
+		BillingMethodNinetyFivethPercentile,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -90,6 +116,15 @@ const (
 
 func (e Environment) ToPointer() *Environment {
 	return &e
+}
+
+// EnvironmentValues returns every known Environment value in schema order.
+func EnvironmentValues() []Environment {
+	return []Environment{
+		EnvironmentDevelopment,
+		EnvironmentStaging,
+		EnvironmentProduction,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

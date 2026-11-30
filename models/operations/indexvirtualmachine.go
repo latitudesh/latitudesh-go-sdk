@@ -14,7 +14,7 @@ type IndexVirtualMachineRequest struct {
 	FilterTags *string `queryParam:"style=form,explode=true,name=filter[tags]"`
 	// Comma-separated extra attributes that are lazy-loaded. Supported values: `credentials`, `pending_restart`. Example: `extra_fields[virtual_machines]=credentials,pending_restart`.
 	ExtraFieldsVirtualMachines *string `queryParam:"style=form,explode=true,name=extra_fields[virtual_machines]"`
-	// Comma-separated sort fields. Prefix a field with `-` for descending order. Supported fields: created_at, name, hostname, status. Example: `sort=status,-created_at` sorts by status ascending, then by creation date descending.
+	// Comma-separated sort fields. Prefix a field with `-` for descending order. Supported fields: created_at, status, name, hostname. Example: `sort=status,-created_at` sorts by status ascending, then by creation date descending.
 	Sort *string `queryParam:"style=form,explode=true,name=sort"`
 	// Number of items to return per page
 	PageSize *int64 `default:"20" queryParam:"style=form,explode=true,name=page[size]"`

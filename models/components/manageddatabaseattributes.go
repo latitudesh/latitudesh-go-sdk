@@ -16,6 +16,13 @@ const (
 func (e ManagedDatabaseAttributesType) ToPointer() *ManagedDatabaseAttributesType {
 	return &e
 }
+
+// ManagedDatabaseAttributesTypeValues returns every known ManagedDatabaseAttributesType value in schema order.
+func ManagedDatabaseAttributesTypeValues() []ManagedDatabaseAttributesType {
+	return []ManagedDatabaseAttributesType{
+		ManagedDatabaseAttributesTypeManagedDatabases,
+	}
+}
 func (e *ManagedDatabaseAttributesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -247,6 +254,7 @@ func (m *ManagedDatabaseAttributesCredentials) GetPassword() *string {
 	return m.Password
 }
 
+// Recovery - Omitted on list.
 type Recovery struct {
 	Enabled *bool `json:"enabled,omitempty"`
 }
@@ -270,8 +278,9 @@ func (s *Supabase) GetEnabled() *bool {
 }
 
 type ManagedDatabaseAttributesAttributes struct {
-	Name      *string                          `json:"name,omitempty"`
-	Engine    *string                          `json:"engine,omitempty"`
+	Name   *string `json:"name,omitempty"`
+	Engine *string `json:"engine,omitempty"`
+	// On show, derived from database health: `running` (all instances ready), `degraded` (some instances ready), `restoring` (restore from backup in progress), `provisioning`, `error` (no instance ready), `deleting`, `not_found` or `unknown`. On list, derived from the inventory status: `running`, `provisioning`, `stopped` or `error`. Treat as an open string; new values may be added.
 	Status    *string                          `json:"status,omitempty"`
 	Namespace *string                          `json:"namespace,omitempty"`
 	CreatedAt *string                          `json:"created_at,omitempty"`
@@ -284,14 +293,15 @@ type ManagedDatabaseAttributesAttributes struct {
 	TrustedSources []string                              `json:"trusted_sources,omitempty"`
 	PlayURL        *string                               `json:"play_url,omitempty"`
 	Credentials    *ManagedDatabaseAttributesCredentials `json:"credentials,omitempty"`
-	// Custom PostgreSQL parameters
+	// Custom PostgreSQL parameters. Omitted on list.
 	Parameters map[string]string `json:"parameters,omitempty"`
-	// PgBouncer pooler configuration
+	// PgBouncer pooler configuration. Omitted on list.
 	Pooler map[string]any `json:"pooler,omitempty"`
-	// Scheduled backup configuration
-	Backup   map[string]any `json:"backup,omitempty"`
-	Recovery *Recovery      `json:"recovery,omitempty"`
-	Supabase *Supabase      `json:"supabase,omitempty"`
+	// Scheduled backup configuration. On list, only `enabled` is returned.
+	Backup map[string]any `json:"backup,omitempty"`
+	// Omitted on list.
+	Recovery *Recovery `json:"recovery,omitempty"`
+	Supabase *Supabase `json:"supabase,omitempty"`
 }
 
 func (m *ManagedDatabaseAttributesAttributes) GetName() *string {

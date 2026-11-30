@@ -17,6 +17,13 @@ const (
 func (e CreateLksNodePoolType) ToPointer() *CreateLksNodePoolType {
 	return &e
 }
+
+// CreateLksNodePoolTypeValues returns every known CreateLksNodePoolType value in schema order.
+func CreateLksNodePoolTypeValues() []CreateLksNodePoolType {
+	return []CreateLksNodePoolType{
+		CreateLksNodePoolTypeLksNodePools,
+	}
+}
 func (e *CreateLksNodePoolType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -39,6 +46,13 @@ const (
 
 func (e CreateLksNodePoolDataType) ToPointer() *CreateLksNodePoolDataType {
 	return &e
+}
+
+// CreateLksNodePoolDataTypeValues returns every known CreateLksNodePoolDataType value in schema order.
+func CreateLksNodePoolDataTypeValues() []CreateLksNodePoolDataType {
+	return []CreateLksNodePoolDataType{
+		CreateLksNodePoolDataTypeBareMetal,
+	}
 }
 func (e *CreateLksNodePoolDataType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -64,6 +78,14 @@ const (
 
 func (e CreateLksNodePoolMode) ToPointer() *CreateLksNodePoolMode {
 	return &e
+}
+
+// CreateLksNodePoolModeValues returns every known CreateLksNodePoolMode value in schema order.
+func CreateLksNodePoolModeValues() []CreateLksNodePoolMode {
+	return []CreateLksNodePoolMode{
+		CreateLksNodePoolModeOnDemand,
+		CreateLksNodePoolModeAllocated,
+	}
 }
 func (e *CreateLksNodePoolMode) UnmarshalJSON(data []byte) error {
 	var v string

@@ -16,6 +16,13 @@ const (
 func (e LksClusterDataType) ToPointer() *LksClusterDataType {
 	return &e
 }
+
+// LksClusterDataTypeValues returns every known LksClusterDataType value in schema order.
+func LksClusterDataTypeValues() []LksClusterDataType {
+	return []LksClusterDataType{
+		LksClusterDataTypeLksClusters,
+	}
+}
 func (e *LksClusterDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

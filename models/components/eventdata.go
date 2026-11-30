@@ -16,6 +16,13 @@ const (
 func (e EventDataType) ToPointer() *EventDataType {
 	return &e
 }
+
+// EventDataTypeValues returns every known EventDataType value in schema order.
+func EventDataTypeValues() []EventDataType {
+	return []EventDataType{
+		EventDataTypeEvents,
+	}
+}
 func (e *EventDataType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -122,10 +129,6 @@ func (t *Target) GetName() *string {
 	return t.Name
 }
 
-// Properties - Additional event-specific data
-type Properties struct {
-}
-
 type EventDataAttributes struct {
 	Action    *string           `json:"action,omitempty"`
 	CreatedAt *string           `json:"created_at,omitempty"`
@@ -133,8 +136,6 @@ type EventDataAttributes struct {
 	Project   *EventDataProject `json:"project,omitempty"`
 	Team      *EventDataTeam    `json:"team,omitempty"`
 	Target    *Target           `json:"target,omitempty"`
-	// Additional event-specific data
-	Properties *Properties `json:"properties,omitempty"`
 }
 
 func (e *EventDataAttributes) GetAction() *string {
@@ -177,13 +178,6 @@ func (e *EventDataAttributes) GetTarget() *Target {
 		return nil
 	}
 	return e.Target
-}
-
-func (e *EventDataAttributes) GetProperties() *Properties {
-	if e == nil {
-		return nil
-	}
-	return e.Properties
 }
 
 type EventData struct {

@@ -18,6 +18,13 @@ const (
 func (e CreateFilesystemFilesystemStorageType) ToPointer() *CreateFilesystemFilesystemStorageType {
 	return &e
 }
+
+// CreateFilesystemFilesystemStorageTypeValues returns every known CreateFilesystemFilesystemStorageType value in schema order.
+func CreateFilesystemFilesystemStorageTypeValues() []CreateFilesystemFilesystemStorageType {
+	return []CreateFilesystemFilesystemStorageType{
+		CreateFilesystemFilesystemStorageTypeFilesystems,
+	}
+}
 func (e *CreateFilesystemFilesystemStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,14 @@ const (
 
 func (e CreateFilesystemProtocols) ToPointer() *CreateFilesystemProtocols {
 	return &e
+}
+
+// CreateFilesystemProtocolsValues returns every known CreateFilesystemProtocols value in schema order.
+func CreateFilesystemProtocolsValues() []CreateFilesystemProtocols {
+	return []CreateFilesystemProtocols{
+		CreateFilesystemProtocolsNfs3,
+		CreateFilesystemProtocolsNfs4,
+	}
 }
 func (e *CreateFilesystemProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -82,6 +82,14 @@ const (
 func (e BillingUsageType) ToPointer() *BillingUsageType {
 	return &e
 }
+
+// BillingUsageTypeValues returns every known BillingUsageType value in schema order.
+func BillingUsageTypeValues() []BillingUsageType {
+	return []BillingUsageType{
+		BillingUsageTypePercent,
+		BillingUsageTypeAmount,
+	}
+}
 func (e *BillingUsageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -140,6 +148,16 @@ const (
 func (e BillingUsageUnit) ToPointer() *BillingUsageUnit {
 	return &e
 }
+
+// BillingUsageUnitValues returns every known BillingUsageUnit value in schema order.
+func BillingUsageUnitValues() []BillingUsageUnit {
+	return []BillingUsageUnit{
+		BillingUsageUnitQuantity,
+		BillingUsageUnitHour,
+		BillingUsageUnitMinute,
+		BillingUsageUnitGb,
+	}
+}
 func (e *BillingUsageUnit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -169,6 +187,14 @@ const (
 
 func (e UsageType) ToPointer() *UsageType {
 	return &e
+}
+
+// UsageTypeValues returns every known UsageType value in schema order.
+func UsageTypeValues() []UsageType {
+	return []UsageType{
+		UsageTypeLicensed,
+		UsageTypeMetered,
+	}
 }
 func (e *UsageType) UnmarshalJSON(data []byte) error {
 	var v string

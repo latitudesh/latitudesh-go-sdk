@@ -55,6 +55,15 @@ const (
 func (e IpmiStatus) ToPointer() *IpmiStatus {
 	return &e
 }
+
+// IpmiStatusValues returns every known IpmiStatus value in schema order.
+func IpmiStatusValues() []IpmiStatus {
+	return []IpmiStatus{
+		IpmiStatusUnavailable,
+		IpmiStatusIntermittent,
+		IpmiStatusNormal,
+	}
+}
 func (e *IpmiStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -335,6 +344,16 @@ const (
 func (e ServerDataRole) ToPointer() *ServerDataRole {
 	return &e
 }
+
+// ServerDataRoleValues returns every known ServerDataRole value in schema order.
+func ServerDataRoleValues() []ServerDataRole {
+	return []ServerDataRole{
+		ServerDataRoleExternal,
+		ServerDataRoleInternal,
+		ServerDataRoleIpmi,
+		ServerDataRoleUnknown,
+	}
+}
 func (e *ServerDataRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -515,6 +534,34 @@ func (c *Credentials) GetExpiresAt() *time.Time {
 	return c.ExpiresAt
 }
 
+// Vpc - **Preview.** The VPC this server is in, or null.
+type Vpc struct {
+	ID          *string `json:"id,omitempty"`
+	PrivateIpv4 *string `json:"private_ipv4,omitempty"`
+	Name        *string `json:"name,omitempty"`
+}
+
+func (v *Vpc) GetID() *string {
+	if v == nil {
+		return nil
+	}
+	return v.ID
+}
+
+func (v *Vpc) GetPrivateIpv4() *string {
+	if v == nil {
+		return nil
+	}
+	return v.PrivateIpv4
+}
+
+func (v *Vpc) GetName() *string {
+	if v == nil {
+		return nil
+	}
+	return v.Name
+}
+
 type ServerDataAttributes struct {
 	Tags     []ServerDataTags `json:"tags,omitempty"`
 	Hostname *string          `json:"hostname,omitempty"`
@@ -553,8 +600,9 @@ type ServerDataAttributes struct {
 	// Whether the server is attached to a legacy network.
 	LegacyNetwork *bool `json:"legacy_network,omitempty"`
 	// Feature slugs supported by the server hardware (e.g. `direct_remote_access`).
-	Features            []string                  `json:"features,omitempty"`
-	RescueAllowed       *bool                     `json:"rescue_allowed,omitempty"`
+	Features      []string `json:"features,omitempty"`
+	RescueAllowed *bool    `json:"rescue_allowed,omitempty"`
+	// The public IPv4. For a server in a VPC, its floating public IP, or null without one.
 	PrimaryIpv4         *string                   `json:"primary_ipv4,omitempty"`
 	PrimaryIpv6         *string                   `json:"primary_ipv6,omitempty"`
 	CreatedAt           *string                   `json:"created_at,omitempty"`
@@ -568,6 +616,8 @@ type ServerDataAttributes struct {
 	Credentials *Credentials    `json:"credentials,omitempty"`
 	Project     *ProjectInclude `json:"project,omitempty"`
 	Team        *TeamInclude    `json:"team,omitempty"`
+	// **Preview.** The VPC this server is in, or null.
+	Vpc *Vpc `json:"vpc,omitempty"`
 }
 
 func (s *ServerDataAttributes) GetTags() []ServerDataTags {
@@ -764,6 +814,13 @@ func (s *ServerDataAttributes) GetTeam() *TeamInclude {
 		return nil
 	}
 	return s.Team
+}
+
+func (s *ServerDataAttributes) GetVpc() *Vpc {
+	if s == nil {
+		return nil
+	}
+	return s.Vpc
 }
 
 type ServerData struct {

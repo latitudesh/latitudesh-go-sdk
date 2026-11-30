@@ -16,6 +16,13 @@ const (
 func (e KubernetesClusterUpdateResponseType) ToPointer() *KubernetesClusterUpdateResponseType {
 	return &e
 }
+
+// KubernetesClusterUpdateResponseTypeValues returns every known KubernetesClusterUpdateResponseType value in schema order.
+func KubernetesClusterUpdateResponseTypeValues() []KubernetesClusterUpdateResponseType {
+	return []KubernetesClusterUpdateResponseType{
+		KubernetesClusterUpdateResponseTypeKubernetesClusters,
+	}
+}
 func (e *KubernetesClusterUpdateResponseType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,15 @@ const (
 
 func (e KubernetesClusterUpdateResponseStatus) ToPointer() *KubernetesClusterUpdateResponseStatus {
 	return &e
+}
+
+// KubernetesClusterUpdateResponseStatusValues returns every known KubernetesClusterUpdateResponseStatus value in schema order.
+func KubernetesClusterUpdateResponseStatusValues() []KubernetesClusterUpdateResponseStatus {
+	return []KubernetesClusterUpdateResponseStatus{
+		KubernetesClusterUpdateResponseStatusScaling,
+		KubernetesClusterUpdateResponseStatusUpgrading,
+		KubernetesClusterUpdateResponseStatusUnchanged,
+	}
 }
 func (e *KubernetesClusterUpdateResponseStatus) UnmarshalJSON(data []byte) error {
 	var v string

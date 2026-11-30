@@ -17,6 +17,13 @@ const (
 func (e CreateElasticIPType) ToPointer() *CreateElasticIPType {
 	return &e
 }
+
+// CreateElasticIPTypeValues returns every known CreateElasticIPType value in schema order.
+func CreateElasticIPTypeValues() []CreateElasticIPType {
+	return []CreateElasticIPType{
+		CreateElasticIPTypeElasticIps,
+	}
+}
 func (e *CreateElasticIPType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,14 @@ const (
 
 func (e CreateElasticIPMode) ToPointer() *CreateElasticIPMode {
 	return &e
+}
+
+// CreateElasticIPModeValues returns every known CreateElasticIPMode value in schema order.
+func CreateElasticIPModeValues() []CreateElasticIPMode {
+	return []CreateElasticIPMode{
+		CreateElasticIPModeRouted,
+		CreateElasticIPModeBgp,
+	}
 }
 func (e *CreateElasticIPMode) UnmarshalJSON(data []byte) error {
 	var v string

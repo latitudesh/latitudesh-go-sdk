@@ -17,6 +17,13 @@ const (
 func (e UpdateFirewallFirewallsType) ToPointer() *UpdateFirewallFirewallsType {
 	return &e
 }
+
+// UpdateFirewallFirewallsTypeValues returns every known UpdateFirewallFirewallsType value in schema order.
+func UpdateFirewallFirewallsTypeValues() []UpdateFirewallFirewallsType {
+	return []UpdateFirewallFirewallsType{
+		UpdateFirewallFirewallsTypeFirewalls,
+	}
+}
 func (e *UpdateFirewallFirewallsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -40,6 +47,14 @@ const (
 
 func (e UpdateFirewallFirewallsProtocol) ToPointer() *UpdateFirewallFirewallsProtocol {
 	return &e
+}
+
+// UpdateFirewallFirewallsProtocolValues returns every known UpdateFirewallFirewallsProtocol value in schema order.
+func UpdateFirewallFirewallsProtocolValues() []UpdateFirewallFirewallsProtocol {
+	return []UpdateFirewallFirewallsProtocol{
+		UpdateFirewallFirewallsProtocolTCP,
+		UpdateFirewallFirewallsProtocolUDP,
+	}
 }
 func (e *UpdateFirewallFirewallsProtocol) UnmarshalJSON(data []byte) error {
 	var v string

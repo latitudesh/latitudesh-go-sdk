@@ -16,6 +16,13 @@ const (
 func (e ClusterRequirementSignoffsType) ToPointer() *ClusterRequirementSignoffsType {
 	return &e
 }
+
+// ClusterRequirementSignoffsTypeValues returns every known ClusterRequirementSignoffsType value in schema order.
+func ClusterRequirementSignoffsTypeValues() []ClusterRequirementSignoffsType {
+	return []ClusterRequirementSignoffsType{
+		ClusterRequirementSignoffsTypeClusterRequirementSignoffs,
+	}
+}
 func (e *ClusterRequirementSignoffsType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

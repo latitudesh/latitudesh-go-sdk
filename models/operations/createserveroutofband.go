@@ -17,6 +17,13 @@ const (
 func (e CreateServerOutOfBandServersType) ToPointer() *CreateServerOutOfBandServersType {
 	return &e
 }
+
+// CreateServerOutOfBandServersTypeValues returns every known CreateServerOutOfBandServersType value in schema order.
+func CreateServerOutOfBandServersTypeValues() []CreateServerOutOfBandServersType {
+	return []CreateServerOutOfBandServersType{
+		CreateServerOutOfBandServersTypeOutOfBand,
+	}
+}
 func (e *CreateServerOutOfBandServersType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

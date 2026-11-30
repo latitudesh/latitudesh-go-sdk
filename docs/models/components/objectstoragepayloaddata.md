@@ -1,0 +1,9 @@
+# ObjectStoragePayloadData
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `Type`                                                                                                 | [components.ObjectStoragePayloadType](../../models/components/objectstoragepayloadtype.md)             | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `Attributes`                                                                                           | [components.ObjectStoragePayloadAttributes](../../models/components/objectstoragepayloadattributes.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |

@@ -16,6 +16,13 @@ const (
 func (e VirtualMachineBackupAttributesType) ToPointer() *VirtualMachineBackupAttributesType {
 	return &e
 }
+
+// VirtualMachineBackupAttributesTypeValues returns every known VirtualMachineBackupAttributesType value in schema order.
+func VirtualMachineBackupAttributesTypeValues() []VirtualMachineBackupAttributesType {
+	return []VirtualMachineBackupAttributesType{
+		VirtualMachineBackupAttributesTypeVirtualMachineBackups,
+	}
+}
 func (e *VirtualMachineBackupAttributesType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -41,6 +48,16 @@ const (
 
 func (e VirtualMachineBackupAttributesStatus) ToPointer() *VirtualMachineBackupAttributesStatus {
 	return &e
+}
+
+// VirtualMachineBackupAttributesStatusValues returns every known VirtualMachineBackupAttributesStatus value in schema order.
+func VirtualMachineBackupAttributesStatusValues() []VirtualMachineBackupAttributesStatus {
+	return []VirtualMachineBackupAttributesStatus{
+		VirtualMachineBackupAttributesStatusCreating,
+		VirtualMachineBackupAttributesStatusReady,
+		VirtualMachineBackupAttributesStatusFailed,
+		VirtualMachineBackupAttributesStatusArchived,
+	}
 }
 func (e *VirtualMachineBackupAttributesStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -90,6 +107,8 @@ type VirtualMachineBackupAttributesAttributes struct {
 	VirtualMachine *VirtualMachineBackupAttributesVirtualMachine `json:"virtual_machine,omitempty"`
 	Team           *TeamInclude                                  `json:"team,omitempty"`
 	Project        *ProjectInclude                               `json:"project,omitempty"`
+	// Backup completion percentage (0-100) reported by the hypervisor. Null until the first progress update is recorded.
+	Progress *int64 `json:"progress,omitempty"`
 }
 
 func (v *VirtualMachineBackupAttributesAttributes) GetStatus() *VirtualMachineBackupAttributesStatus {
@@ -146,6 +165,13 @@ func (v *VirtualMachineBackupAttributesAttributes) GetProject() *ProjectInclude 
 		return nil
 	}
 	return v.Project
+}
+
+func (v *VirtualMachineBackupAttributesAttributes) GetProgress() *int64 {
+	if v == nil {
+		return nil
+	}
+	return v.Progress
 }
 
 type VirtualMachineBackupAttributes struct {

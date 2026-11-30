@@ -21,6 +21,16 @@ const (
 func (e Metric) ToPointer() *Metric {
 	return &e
 }
+
+// MetricValues returns every known Metric value in schema order.
+func MetricValues() []Metric {
+	return []Metric{
+		MetricCPU,
+		MetricMemory,
+		MetricNetwork,
+		MetricDisk,
+	}
+}
 func (e *Metric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -53,6 +63,16 @@ const (
 func (e Range) ToPointer() *Range {
 	return &e
 }
+
+// RangeValues returns every known Range value in schema order.
+func RangeValues() []Range {
+	return []Range{
+		RangeFivem,
+		RangeFifteenm,
+		RangeOneh,
+		RangeTwentyFourh,
+	}
+}
 func (e *Range) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -83,6 +103,14 @@ const (
 
 func (e Unit) ToPointer() *Unit {
 	return &e
+}
+
+// UnitValues returns every known Unit value in schema order.
+func UnitValues() []Unit {
+	return []Unit{
+		UnitPercent,
+		UnitBytesPerSecond,
+	}
 }
 func (e *Unit) UnmarshalJSON(data []byte) error {
 	var v string

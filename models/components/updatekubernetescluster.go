@@ -16,6 +16,13 @@ const (
 func (e UpdateKubernetesClusterType) ToPointer() *UpdateKubernetesClusterType {
 	return &e
 }
+
+// UpdateKubernetesClusterTypeValues returns every known UpdateKubernetesClusterType value in schema order.
+func UpdateKubernetesClusterTypeValues() []UpdateKubernetesClusterType {
+	return []UpdateKubernetesClusterType{
+		UpdateKubernetesClusterTypeKubernetesClusters,
+	}
+}
 func (e *UpdateKubernetesClusterType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -40,6 +47,8 @@ type UpdateKubernetesClusterAttributes struct {
 	WorkerPlan *string `json:"worker_plan,omitempty"`
 	// Target Kubernetes version for upgrade (e.g., v1.35.0+rke2r1). Mutually exclusive with scaling operations. Must be one minor version higher than current.
 	KubernetesVersion *string `json:"kubernetes_version,omitempty"`
+	// Operating system slug for worker nodes when scaling from 0. Falls back to the worker plan default (auto-resolves to ubuntu24_ml_in_a_box for GPU plans).
+	WorkerOperatingSystem *string `json:"worker_operating_system,omitempty"`
 }
 
 func (u *UpdateKubernetesClusterAttributes) GetWorkerCount() *int64 {
@@ -68,6 +77,13 @@ func (u *UpdateKubernetesClusterAttributes) GetKubernetesVersion() *string {
 		return nil
 	}
 	return u.KubernetesVersion
+}
+
+func (u *UpdateKubernetesClusterAttributes) GetWorkerOperatingSystem() *string {
+	if u == nil {
+		return nil
+	}
+	return u.WorkerOperatingSystem
 }
 
 type UpdateKubernetesClusterData struct {

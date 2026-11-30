@@ -16,6 +16,13 @@ const (
 func (e CreateInferenceAPIKeyType) ToPointer() *CreateInferenceAPIKeyType {
 	return &e
 }
+
+// CreateInferenceAPIKeyTypeValues returns every known CreateInferenceAPIKeyType value in schema order.
+func CreateInferenceAPIKeyTypeValues() []CreateInferenceAPIKeyType {
+	return []CreateInferenceAPIKeyType{
+		CreateInferenceAPIKeyTypeInferenceAPIKeys,
+	}
+}
 func (e *CreateInferenceAPIKeyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

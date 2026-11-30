@@ -18,6 +18,15 @@ const (
 func (e StoragePlanStorageType) ToPointer() *StoragePlanStorageType {
 	return &e
 }
+
+// StoragePlanStorageTypeValues returns every known StoragePlanStorageType value in schema order.
+func StoragePlanStorageTypeValues() []StoragePlanStorageType {
+	return []StoragePlanStorageType{
+		StoragePlanStorageTypeFilesystem,
+		StoragePlanStorageTypeObject,
+		StoragePlanStorageTypeVolume,
+	}
+}
 func (e *StoragePlanStorageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

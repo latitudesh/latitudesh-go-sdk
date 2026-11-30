@@ -8,7 +8,7 @@ Managed database instances (PostgreSQL, ClickHouse)
 
 * [ShowManagedDatabaseMetrics](#showmanageddatabasemetrics) - Show managed database metrics
 * [ListManagedDatabases](#listmanageddatabases) - List managed databases
-* [CreateManagedDatabase](#createmanageddatabase) - Create a managed database
+* [~~CreateManagedDatabase~~](#createmanageddatabase) - Create a managed database :warning: **Deprecated**
 * [ShowManagedDatabase](#showmanageddatabase) - Show a managed database
 * [DestroyManagedDatabase](#destroymanageddatabase) - Destroy a managed database
 * [UpdateManagedDatabase](#updatemanageddatabase) - Update a managed database
@@ -121,13 +121,15 @@ func main() {
 | ------------------- | ------------------- | ------------------- |
 | components.APIError | 4XX, 5XX            | \*/\*               |
 
-## CreateManagedDatabase
+## ~~CreateManagedDatabase~~
 
-Create a managed database
+Managed Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require `recovery.sourceDatabaseName` pointing to an existing database in the project.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
-<!-- UsageSnippet language="go" operationID="create-managed-database" method="post" path="/managed_databases" -->
+<!-- UsageSnippet language="go" operationID="create-managed-database" method="post" path="/managed_databases" example="New databases are no longer accepted" -->
 ```go
 package main
 
@@ -150,11 +152,14 @@ func main() {
         Data: &components.ManagedDatabasePayloadData{
             Type: components.ManagedDatabasePayloadTypeManagedDatabases.ToPointer(),
             Attributes: &components.ManagedDatabasePayloadAttributes{
-                Name: "my-postgres-db",
+                Name: "my-restored-db",
                 ProjectID: "proj_ABC123",
                 Region: "ASH",
                 Plan: "db.psql.small",
                 Engine: "postgres",
+                Recovery: components.ManagedDatabasePayloadRecovery{
+                    SourceDatabaseName: "my-postgres-db",
+                },
             },
         },
     })
@@ -181,9 +186,10 @@ func main() {
 
 ### Errors
 
-| Error Type          | Status Code         | Content Type        |
-| ------------------- | ------------------- | ------------------- |
-| components.APIError | 4XX, 5XX            | \*/\*               |
+| Error Type               | Status Code              | Content Type             |
+| ------------------------ | ------------------------ | ------------------------ |
+| components.ErrorObject   | 403                      | application/vnd.api+json |
+| components.APIError      | 4XX, 5XX                 | \*/\*                    |
 
 ## ShowManagedDatabase
 
