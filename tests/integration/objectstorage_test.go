@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/latitudesh/latitudesh-go-sdk/models/components"
 	"github.com/latitudesh/latitudesh-go-sdk/models/operations"
 	"github.com/latitudesh/latitudesh-go-sdk/tests/integration/helpers"
 )
@@ -27,7 +28,9 @@ func TestObjectStorageIntegration(t *testing.T) {
 
 			// Act
 			projectID := "project_test123"
-			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), &projectID)
+			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), operations.GetStorageBucketsRequest{
+				FilterProject: &projectID,
+			})
 
 			// Assert
 			require.NoError(t, err)
@@ -51,7 +54,9 @@ func TestObjectStorageIntegration(t *testing.T) {
 
 			// Act
 			projectID := "project_test123"
-			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), &projectID)
+			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), operations.GetStorageBucketsRequest{
+				FilterProject: &projectID,
+			})
 
 			// Assert
 			require.NoError(t, err)
@@ -69,7 +74,9 @@ func TestObjectStorageIntegration(t *testing.T) {
 
 			// Act
 			projectID := "project_test123"
-			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), &projectID)
+			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), operations.GetStorageBucketsRequest{
+				FilterProject: &projectID,
+			})
 
 			// Assert
 			require.NoError(t, err)
@@ -93,7 +100,9 @@ func TestObjectStorageIntegration(t *testing.T) {
 
 			// Act
 			projectID := "project_test123"
-			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), &projectID)
+			result, err := testClient.SDK.ObjectStorage.GetStorageBuckets(context.Background(), operations.GetStorageBucketsRequest{
+				FilterProject: &projectID,
+			})
 
 			// Assert
 			assert.Error(t, err)
@@ -114,7 +123,7 @@ func TestObjectStorageIntegration(t *testing.T) {
 			})
 
 			// Act
-			result, err := testClient.SDK.ObjectStorage.GetStorageBucket(context.Background(), "bucket_test123")
+			result, err := testClient.SDK.ObjectStorage.GetStorageBucket(context.Background(), "bucket_test123", nil)
 
 			// Assert
 			require.NoError(t, err)
@@ -135,7 +144,7 @@ func TestObjectStorageIntegration(t *testing.T) {
 			})
 
 			// Act
-			result, err := testClient.SDK.ObjectStorage.GetStorageBucket(context.Background(), "nonexistent")
+			result, err := testClient.SDK.ObjectStorage.GetStorageBucket(context.Background(), "nonexistent", nil)
 
 			// Assert
 			assert.Error(t, err)
@@ -158,10 +167,10 @@ func TestObjectStorageIntegration(t *testing.T) {
 			// Act
 			result, err := testClient.SDK.ObjectStorage.PostStorageBuckets(
 				context.Background(),
-				operations.PostStorageBucketsRequestBody{
-					Data: operations.PostStorageBucketsData{
-						Type: operations.PostStorageBucketsTypeObjects,
-						Attributes: operations.PostStorageBucketsAttributes{
+				components.ObjectStoragePayload{
+					Data: components.ObjectStoragePayloadData{
+						Type: components.ObjectStoragePayloadTypeObjects,
+						Attributes: components.ObjectStoragePayloadAttributes{
 							Project: "project_test123",
 							Name:    "my-bucket",
 							Region:  "DAL",
@@ -196,10 +205,10 @@ func TestObjectStorageIntegration(t *testing.T) {
 			customer := "acme-corp"
 			result, err := testClient.SDK.ObjectStorage.PostStorageBuckets(
 				context.Background(),
-				operations.PostStorageBucketsRequestBody{
-					Data: operations.PostStorageBucketsData{
-						Type: operations.PostStorageBucketsTypeObjects,
-						Attributes: operations.PostStorageBucketsAttributes{
+				components.ObjectStoragePayload{
+					Data: components.ObjectStoragePayloadData{
+						Type: components.ObjectStoragePayloadTypeObjects,
+						Attributes: components.ObjectStoragePayloadAttributes{
 							Project:  "project_test123",
 							Name:     "customer-bucket",
 							Region:   "DAL",
@@ -227,10 +236,10 @@ func TestObjectStorageIntegration(t *testing.T) {
 			// Act
 			result, err := testClient.SDK.ObjectStorage.PostStorageBuckets(
 				context.Background(),
-				operations.PostStorageBucketsRequestBody{
-					Data: operations.PostStorageBucketsData{
-						Type: operations.PostStorageBucketsTypeObjects,
-						Attributes: operations.PostStorageBucketsAttributes{
+				components.ObjectStoragePayload{
+					Data: components.ObjectStoragePayloadData{
+						Type: components.ObjectStoragePayloadTypeObjects,
+						Attributes: components.ObjectStoragePayloadAttributes{
 							Project: "project_test123",
 							Name:    "",
 							Region:  "DAL",
