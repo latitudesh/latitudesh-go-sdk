@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 1d2b49ca-e692-4590-b2f5-07027618048a
 management:
-  docChecksum: d95bb7bdd2748c85bbd7bd2ae1882e47
+  docChecksum: fe009ef88cb562cc33cbc441b071a6da
   docVersion: "2023-06-01"
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 1.22.1
-  configChecksum: 8f1f1a0349db3984372610744829efc5
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 1.22.2
+  configChecksum: 1c6d4c9b90e625b43d4b6322a7547aea
   repoURL: https://github.com/latitudesh/latitudesh-go-sdk.git
   installationURL: https://github.com/latitudesh/latitudesh-go-sdk
 persistentEdits:
-  generation_id: 5a31ed50-2683-4d88-a04c-0e6cb8db5f95
-  pristine_commit_hash: 8fb548c6d6d579e7bffb908605c9813fbc470e05
-  pristine_tree_hash: bfd29e40e3684d798c66e64dc38d8c4ad617722d
+  generation_id: b2a29797-e200-4caf-b11e-c07eb0cb3c50
+  pristine_commit_hash: 60a35016f1a32fdc997532a98d750357675f37ea
+  pristine_tree_hash: 1def0c9e304e0bbb530a41986856923ed4b4b063
 features:
   go:
     additionalDependencies: 0.1.0
@@ -6300,8 +6300,8 @@ trackedFiles:
     pristine_git_object: d4da3b33322abf1556ed8a3666ce9eb655d26bbc
   latitudesh.go:
     id: 6de3069a054f
-    last_write_checksum: sha1:8040514bf991db82a1b23f0f5fc879f3c338f2d0
-    pristine_git_object: b31bfbeaebeb66a847c6de7e6d313ca2b708356f
+    last_write_checksum: sha1:16d865aae3ee13ffa837c5f4da6666ac0229bbf7
+    pristine_git_object: 8ede7fd9a80decfe4b99930d663a0ebf269eb8ef
   latitudeshprojectssshkeys.go:
     id: 5417ed774d17
     last_write_checksum: sha1:98fadb4114b8e46f9bbdcdd2148e494bf76d351c
@@ -9461,7 +9461,7 @@ examples:
         application/vnd.api+json: {"data": {"type": "out_of_band", "attributes": {"ssh_key_id": "ssh_3YjJOLMydvZ87"}}}
       responses:
         "201":
-          application/vnd.api+json: {"data": {"id": "obc_mw49QDB5qagKb", "type": "out_of_band", "attributes": {"ssh_key": {"id": "ssh_3YjJOLMydvZ87", "description": "wisozk-gislason.example", "fingerprint": "14:e2:8e:b3:9e:f5:08:31:b6:c7:43:6d:f5:1e:6d:b2"}, "created_at": "2026-01-14T15:56:58+00:00", "username": "server-1", "credentials": {"user": "donn", "password": "398ig362ci"}, "port": "2222", "access_ip": "189.1.2.0", "server_id": "sv_8NkvdyGKDeLpx", "status": "connected"}}, "meta": {}}
+          application/vnd.api+json: {"data": {"id": "obc_mw49QDB5qagKb", "type": "out_of_band", "attributes": {"ssh_key": {"id": "ssh_3YjJOLMydvZ87", "description": "wisozk-gislason.example", "fingerprint": "14:e2:8e:b3:9e:f5:08:31:b6:c7:43:6d:f5:1e:6d:b2"}, "created_at": "2026-01-14T15:56:58+00:00", "username": "sv_GnzRD5j2OM5yw", "credentials": {"user": "donn", "password": "398ig362ci"}, "port": "2222", "access_ip": "189.1.2.0", "server_id": "sv_8NkvdyGKDeLpx", "status": "connected"}}, "meta": {}}
     Forbidden:
       parameters:
         path:
@@ -13677,12 +13677,6 @@ examples:
           application/vnd.api+json: {"data": {"id": "vm_0MoLqJZ0q57pY", "type": "virtual_machines", "attributes": {"name": "my-vm", "created_at": "2026-11-27T16:45:10+00:00", "status": "Starting", "primary_ipv4": null, "operating_system": null, "site": "SYD1024", "billing": "hourly", "user_data": null, "marketplace_app": null, "plan": {"id": "plan_W6Q2D94EqKLpr", "name": "g3.a100.small-1112", "slug": "g3-a100-small-1112"}, "specs": {"vcpu": 14, "ram": "16 GB", "storage": "150 GB", "nic": "1 x 1 Gbps", "gpu": "1 x NVIDIA H100 Tensor Core GPU"}, "tags": [], "team": {"id": "team_zgKlyMy0lWf3Na0p5o5YH1NwQ05R", "name": "3202 Team", "slug": "3202-team", "description": "3202 Team", "address": "Apt. 677 3060 Veola Stream, East Manuelamouth, IN 54109-5800", "currency": {"id": "cur_AW6Q2D9lqKLpr", "code": "BRL", "name": "Brazilian Real", "currency_id": null}, "status": "verified"}, "project": {"id": "proj_8NkvdynP1qeLp", "name": "Awesome Copper Plate n2271", "slug": "awesome-copper-plate-n2271", "description": "Practical Concrete Coat", "billing_type": "Normal", "billing_method": "Normal", "bandwidth_alert": false, "environment": null, "billing": {"subscription_id": null, "type": "Normal", "method": "Normal"}, "stats": {"databases": 0, "ip_addresses": 0, "prefixes": 0, "servers": 0, "storages": 0, "virtual_machines": 1, "vlans": 0}}, "apply_network_on_boot": false, "public_ip_type": null, "vpc": null, "locked": false}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Latitudesh.Inference.GetInferenceEndpoints()`:  `response.Meta.Stats` **Added**
-  * `Latitudesh.ObjectStorage.GetStorageBuckets()`:  `response.Meta.Stats` **Added**
-  * `Latitudesh.FilesystemStorage.ListFilesystems()`:  `response.Meta.Stats` **Added**
-  * `Latitudesh.BlockStorage.ListVolumes()`:  `response.Meta.Stats` **Added**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
