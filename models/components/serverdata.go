@@ -602,7 +602,7 @@ type ServerDataAttributes struct {
 	// Feature slugs supported by the server hardware (e.g. `direct_remote_access`).
 	Features      []string `json:"features,omitempty"`
 	RescueAllowed *bool    `json:"rescue_allowed,omitempty"`
-	// The public IPv4. For a server in a VPC, its floating public IP, or null without one.
+	// The public IPv4. For a server in a VPC, its floating public IP, or its private VPC IPv4 without one.
 	PrimaryIpv4         *string                   `json:"primary_ipv4,omitempty"`
 	PrimaryIpv6         *string                   `json:"primary_ipv6,omitempty"`
 	CreatedAt           *string                   `json:"created_at,omitempty"`

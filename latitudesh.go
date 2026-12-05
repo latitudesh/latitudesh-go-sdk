@@ -180,10 +180,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Latitudesh {
 	sdk := &Latitudesh{
-		SDKVersion: "1.22.2",
+		SDKVersion: "1.22.3",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 1.22.2 2.969.7 2023-06-01 github.com/latitudesh/latitudesh-go-sdk",
-			SDKVersion:        "1.22.2",
+			UserAgent:         "speakeasy-sdk/go 1.22.3 2.969.7 2023-06-01 github.com/latitudesh/latitudesh-go-sdk",
+			SDKVersion:        "1.22.3",
 			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "2023-06-01",
 			ServerList:        ServerList,

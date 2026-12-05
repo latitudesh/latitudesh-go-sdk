@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 1d2b49ca-e692-4590-b2f5-07027618048a
 management:
-  docChecksum: fe009ef88cb562cc33cbc441b071a6da
+  docChecksum: 869573f0a28abcb13848885ccba51cae
   docVersion: "2023-06-01"
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 1.22.2
-  configChecksum: 1c6d4c9b90e625b43d4b6322a7547aea
+  releaseVersion: 1.22.3
+  configChecksum: a5e9272ca911b68aecbd727ea3765bcf
   repoURL: https://github.com/latitudesh/latitudesh-go-sdk.git
   installationURL: https://github.com/latitudesh/latitudesh-go-sdk
 persistentEdits:
-  generation_id: b2a29797-e200-4caf-b11e-c07eb0cb3c50
-  pristine_commit_hash: 60a35016f1a32fdc997532a98d750357675f37ea
-  pristine_tree_hash: 1def0c9e304e0bbb530a41986856923ed4b4b063
+  generation_id: af7bbdba-9c4c-40ca-b57a-199fca0d6ada
+  pristine_commit_hash: 287f4d60464f901ed5dde221629b3c37be3656f0
+  pristine_tree_hash: c0c54cee195c890f89ea6d956edd26ad4fc9735b
 features:
   go:
     additionalDependencies: 0.1.0
@@ -2192,8 +2192,8 @@ trackedFiles:
     pristine_git_object: 4f699c33ed4717cb276bbb6ae846828481e8cf8f
   docs/models/components/serverdataattributes.md:
     id: db014613735a
-    last_write_checksum: sha1:ed831812800d94ad6e2ac12b5616bd31581963e3
-    pristine_git_object: da41b01460958117acb429a1e2415a23b9481fb7
+    last_write_checksum: sha1:913b84fa7bc50704877eb163173f63c9ee2c7c5a
+    pristine_git_object: 5d75ec6f4710bbaaedb201cef4b0c6a6e359ccca
   docs/models/components/serverdatafeatures.md:
     id: a159b1fec8b7
     last_write_checksum: sha1:e022044a1285a64c5090f19d9ca8d39dc71ff60a
@@ -6300,8 +6300,8 @@ trackedFiles:
     pristine_git_object: d4da3b33322abf1556ed8a3666ce9eb655d26bbc
   latitudesh.go:
     id: 6de3069a054f
-    last_write_checksum: sha1:16d865aae3ee13ffa837c5f4da6666ac0229bbf7
-    pristine_git_object: 8ede7fd9a80decfe4b99930d663a0ebf269eb8ef
+    last_write_checksum: sha1:4f3caf9230e5af02d8485bb2fbe452b8c730c699
+    pristine_git_object: 8d806cdd21f149013b168b2e1918d2978638164b
   latitudeshprojectssshkeys.go:
     id: 5417ed774d17
     last_write_checksum: sha1:98fadb4114b8e46f9bbdcdd2148e494bf76d351c
@@ -6864,8 +6864,8 @@ trackedFiles:
     pristine_git_object: b4b66b3251119aec29dcde828b464c8b0b356e7e
   models/components/serverdata.go:
     id: d109f00ea97c
-    last_write_checksum: sha1:cfc8fae2edb54bacd69283c1689e6e485872c643
-    pristine_git_object: 33862b66c73883294b21cab0535c55596935ad06
+    last_write_checksum: sha1:0393ee525e8a938afda9791ff9c4c2f3c6a231f8
+    pristine_git_object: 71eb95ae043b43ec2a2708214d1e782b61233d59
   models/components/serverregionresourcedata.go:
     id: e692ae58dc90
     last_write_checksum: sha1:002d0e06cbb83c8261847d4d19a38f4700b426c5
