@@ -2,8 +2,8 @@ speakeasyVersion: 1.813.4
 sources:
     Latitudesh-OAS:
         sourceNamespace: latitudesh-oas
-        sourceRevisionDigest: sha256:41e7aa0e6c3e40ac3fc501dd793d50019baa8e706b867d2cb77465d1288362cc
-        sourceBlobDigest: sha256:612287c81698ce2b39f77e9f9d2ce424d70bbb80a62080cc2cefe32fef6f6976
+        sourceRevisionDigest: sha256:ce29108c25a23a87f189cc7e47f39173ecce587476c25f26d815a607cba5e3c5
+        sourceBlobDigest: sha256:7c001228ccc58f5edf1514020a5d7d465acc70b2e73831cc071c175f68420533
         tags:
             - latest
             - "2023-06-01"
@@ -11,10 +11,10 @@ targets:
     latitudesh:
         source: Latitudesh-OAS
         sourceNamespace: latitudesh-oas
-        sourceRevisionDigest: sha256:41e7aa0e6c3e40ac3fc501dd793d50019baa8e706b867d2cb77465d1288362cc
-        sourceBlobDigest: sha256:612287c81698ce2b39f77e9f9d2ce424d70bbb80a62080cc2cefe32fef6f6976
+        sourceRevisionDigest: sha256:ce29108c25a23a87f189cc7e47f39173ecce587476c25f26d815a607cba5e3c5
+        sourceBlobDigest: sha256:7c001228ccc58f5edf1514020a5d7d465acc70b2e73831cc071c175f68420533
         codeSamplesNamespace: latitudesh-oas-go-code-samples
-        codeSamplesRevisionDigest: sha256:327afc33916c9df4263ad1106e1fcf0f734b2bcc6bad1dfa672fc0225558f69c
+        codeSamplesRevisionDigest: sha256:9fafee9fd4776c363189a8fdac0c7eb0a13cd1a3896c95d96aecd5d2beb939db
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
